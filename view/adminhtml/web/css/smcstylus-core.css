@@ -1,0 +1,273 @@
+/**
+ * SMCstylus_MainCore – Admin Core Styles.
+ *
+ * Shared, minimal styling used across SMCstylus admin pages.
+ * Includes:
+ *  • Fake section header styling for non-clickable menu items
+ *  • Generic card/grid system for info pages
+ *  • Badges, chip lines, code blocks and small helpers
+ *
+ * Safe to load globally in Admin. Uses Magento backend variables
+ * where available and falls back gracefully otherwise.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-main-core
+ */
+
+/* ============================================================
+ * SMCstylus_MainCore – Admin Menu Icon
+ * ============================================================
+ * Injects vector icon for "SMCstylus Tools" in admin sidebar.
+ * Selector uses menu-smcstylus-maincore-root (top-level node)
+ * ============================================================ */
+
+#menu-smcstylus-maincore-root > a:before {
+  content: "";
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-image: url(../images/smcstylus-m2-tools-light.svg);
+  }
+
+/* ============================================================
+   MENU: visual header for dummy (non-clickable) items
+   The .smc-menu-section-title class is applied by our JS.
+   ============================================================ */
+a.smc-menu-section-title {
+  pointer-events: none !important;
+  cursor: default !important;
+  color: #6b7280 !important;              /* neutral-500 */
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  opacity: .9;
+}
+a.smc-menu-section-title:hover {
+  color: #6b7280 !important;
+  text-decoration: none !important;
+}
+.admin__menu .item-smcstylus > a:before {
+  /* Make sure the root icon aligns nicely */
+  margin-right: 6px;
+}
+
+/* ============================================================
+   LAYOUT HELPERS
+   ============================================================ */
+.smc-core.wrap {
+  /* full-width sections stacked with 10px gap */
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px; /* << spacing între Installed, Available, Authors, Disclaimer */
+}
+.smc-core.wrap > .smc-card,
+.smc-core.wrap > .smc-grid {
+  width: 100%;
+}
+.smc-muted {
+  color: #6b7280;
+  font-style: italic;
+}
+.smc-header{display:flex;align-items:center;gap:12px}
+.smc-header .page-title{margin:0}
+.smc-header .page-actions-buttons{margin-left:auto}
+
+/* ============================================================
+   GRID (for module cards)
+   ============================================================ */
+.smc-grid {
+  display: grid;
+  gap: 10px; /* << 10px spațiu între carduri */
+}
+
+/* Folosit pentru grila de carduri de module (Installed/Available) */
+.smc-grid.smc-grid--cards {
+  grid-template-columns: repeat(3, 1fr); /* << maxim 3 pe rând */
+}
+
+/* Grilele generice (ex. Authors/Disclaimer) trebuie să fie pe toată lățimea, stivuite */
+.smc-core.wrap > .smc-grid:not(.smc-grid--cards) {
+  display: block; /* rupe layout-ul pe coloane aici */
+}
+.smc-core.wrap > .smc-grid:not(.smc-grid--cards) .smc-card {
+  margin-bottom: 10px; /* spațiu între Authors și Disclaimer */
+}
+
+/* ============================================================
+   CARDS
+   ============================================================ */
+.smc-card {
+  border: 1px solid #e5e7eb;              /* neutral-200 */
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 1px 2px rgba(0,0,0,.04);
+
+  /* pentru înălțimi egale ale cardurilor de module */
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+.smc-card__header {
+  padding: 10px; /* << 10px uniform */
+  border-bottom: 1px solid #f1f5f9;       /* slate-100 */
+}
+.smc-card__title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+.smc-card__subtitle {
+  margin: 6px 0 0 0;
+  font-size: 12px;
+  color: #6b7280;
+}
+.smc-card__body {
+  padding: 10px;      /* << 10px uniform */
+  flex: 1 1 auto;     /* << umple spațiul – înălțimi egale */
+}
+.smc-card__footer {
+  padding: 10px; /* << 10px uniform */
+  border-top: 1px solid #f1f5f9;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+/* Module card variant */
+.smc-card--module .smc-card__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+/* ============================================================
+   LISTS & DESCRIPTIONS
+   ============================================================ */
+.smc-list {
+  margin: 0;
+  padding-left: 18px;
+}
+.smc-list--inline {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.smc-dl {
+  margin: 10px 0 0 0;
+}
+.smc-dl__row {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 8px;
+  margin: 6px 0;
+}
+.smc-dl__row dt {
+  color: #6b7280;
+  font-weight: 600;
+}
+.smc-dl__row dd {
+  margin: 0;
+}
+
+/* ============================================================
+   BADGES & CHIPS
+   ============================================================ */
+.smc-chipline {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.smc-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  font-size: 11px;
+  line-height: 1.6;
+  border: 1px solid transparent;
+}
+.smc-badge--info {
+  background: #e0f2fe;     /* sky-100 */
+  color: #0369a1;          /* sky-700 */
+  border-color: #bae6fd;   /* sky-200 */
+}
+.smc-badge--neutral {
+  background: #f3f4f6;     /* gray-100 */
+  color: #374151;          /* gray-700 */
+  border-color: #e5e7eb;   /* gray-200 */
+}
+
+/* ============================================================
+   CODE & INLINE MONO
+   ============================================================ */
+.smc-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  background: #f8fafc;     /* slate-50 */
+  border: 1px solid #e5e7eb;
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+/* ============================================================
+   MAGENTO MESSAGE ALIGNMENT WITHIN OUR BLOCKS
+   ============================================================ */
+.smc-card .message.info,
+.smc-card .message.warning,
+.smc-card .message.error,
+.smc-card .message.success {
+  margin: 10px; /* sincronizat cu padding-ul cardului */
+}
+
+/* ============================================================
+   BUTTON COMPAT (uses Magento action-* classes)
+   ============================================================ */
+.action-primary,
+.action-default {
+  border-radius: 6px;
+}
+
+/* ============================================================
+   RESPONSIVE TWEAKS
+   ============================================================ */
+@media (max-width: 1200px) {
+  .smc-grid.smc-grid--cards {
+    grid-template-columns: repeat(2, 1fr); /* 2 pe rând */
+  }
+}
+@media (max-width: 768px) {
+  .smc-grid.smc-grid--cards {
+    grid-template-columns: 1fr; /* 1 pe rând pe mobile */
+  }
+  .smc-dl__row {
+    grid-template-columns: 1fr;
+  }
+}
+/* === SECTION: Admin Menu Icon for SMCstylus Tools === */
+/* Target the root menu item by its data-ui-id attribute */
+a[data-ui-id="menu-item-SMCstylus_MainCore::root"]::before {
+    content: "";
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    margin-right: 8px;
+    vertical-align: text-bottom;
+    background-repeat: no-repeat;
+    background-size: contain;
+    /* Replace with your actual SVG path if needed */
+    background-image: url('../images/smcstylus-m2-tools.svg');
+}
+
+
+/* === SECTION: Data grid links cursor === */
+.admin__data-grid-wrap a,
+.data-grid a {
+    cursor: pointer;
+}

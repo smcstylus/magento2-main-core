@@ -1,0 +1,182 @@
+SMCstylus MainCore - Help,SMCstylus MainCore - Ajutor
+SMCstylus Modules,Module SMCstylus
+SMCstylus,SMCstylus
+Modules,Module
+Version %1,Versiunea %1
+Configure,Configurare
+Help,Ajutor
+What it does,Ce face
+Set it up,Configurare inițială
+Open,Deschide
+Technical,Tehnic
+Need a hand?,Ai nevoie de ajutor?
+Documentation,Documentație
+Support,Suport
+Repository,Repository
+Changelog,Jurnal de modificări
+Authors,Autori
+Before you install on production,Înainte de instalarea în producție
+"Use these modules on staging first. Keep regular backups, and verify compatibility with your Magento version, your PHP version and any third party extensions you run.","Folosește aceste module mai întâi pe staging. Fă copii de siguranță regulate și verifică compatibilitatea cu versiunea ta de Magento, versiunea de PHP și orice extensii terțe pe care le rulezi."
+"How to use %1, from first setup to the settings that catch people out.","Cum se folosește %1, de la prima configurare până la setările care îi încurcă pe cei mai mulți."
+About,Despre
+On this page,Pe această pagină
+SMCstylus Tools,SMCstylus Tools
+"Every module from this vendor on this installation, the version each one runs and where its repository lives.","Toate modulele acestui furnizor de pe această instalare, versiunea fiecăruia și locul unde se află repository-ul lui."
+%1 enabled,%1 active
+%1 disabled,%1 dezactivate
+%1 available,%1 disponibile
+Refresh,Reîmprospătează
+Disabled,Dezactivat
+Not installed,Neinstalat
+Magento %1,Magento %1
+PHP %1,PHP %1
+Required by every module,Necesar tuturor modulelor
+Core %1+,Core %1+
+Settings,Setări
+Installed and enabled,Instalate și active
+%1 modules,%1 module
+Installed but disabled,"Instalate, dar dezactivate"
+"%1 modules, code present, not loaded","%1 module, cod prezent, neîncărcate"
+Available to install,Disponibile pentru instalare
+%1 modules from the catalogue,%1 module din catalog
+Everything in the catalogue is already installed on this store.,Tot ce se află în catalog este deja instalat în acest magazin.
+SMCstylus Dev Team,Echipa de dezvoltare SMCstylus
+Repositories,Repository-uri
+Unsafe path detected: %1,Cale nesigură detectată: %1
+Path exists and is not a directory: %1,Calea există și nu este un director: %1
+Cannot create directory: %1,Directorul nu poate fi creat: %1
+Cannot write to file: %1,Nu se poate scrie în fișierul: %1
+File not found: %1,Fișierul nu a fost găsit: %1
+Cannot read file: %1,Fișierul nu poate fi citit: %1
+Cannot delete file: %1,Fișierul nu poate fi șters: %1
+Unsafe parent directory reference in path.,Referință nesigură la directorul părinte în cale.
+HTTP %1 for %2,HTTP %1 pentru %2
+Invalid JSON from %1,JSON invalid de la %1
+Unsupported HTTP method: %1,Metodă HTTP neacceptată: %1
+JSON encode failed: %1,Codificarea JSON a eșuat: %1
+JSON decode failed: %1,Decodarea JSON a eșuat: %1
+Default (All Store Views),Implicit (toate vizualizările magazinului)
+MainCore Infrastructure,Infrastructură MainCore
+SMCstylus Modules Page,Pagina modulelor SMCstylus
+Store Views JSON,JSON vizualizări magazin
+Help Page,Pagina de ajutor
+About SMCstylus,Despre SMCstylus
+Module,Modul
+Version,Versiune
+Licence,Licență
+Requires,Necesită
+Nothing beyond Magento,Nimic în afară de Magento
+Magento,Magento
+PHP,PHP
+Released,Lansat
+Insert attribute:,Inserează atribut:
+-- choose product attribute --,-- alege atributul produsului --
+Insert,Inserează
+No icon,Fără pictogramă
+Icon:,Pictogramă:
+Browse all icons…,Răsfoiește toate pictogramele…
+Search icons…,Caută pictograme…
+Choose an icon,Alege o pictogramă
+Close,Închide
+All libraries,Toate bibliotecile
+No icon matches that search.,Nicio pictogramă nu corespunde căutării.
+Show more,Afișează mai multe
+"Signing needs an encryption key in app/etc/env.php.","Semnarea are nevoie de o cheie de criptare în app/etc/env.php."
+What MainCore provides,Ce oferă MainCore
+"SMCstylus_MainCore is the shared foundation every other SMCstylus module depends on. It has no feature an administrator turns on by itself; it is used through the other modules' menus, and through the `SMCstylus Tools > About SMCstylus > SMCstylus Modules` dashboard this page belongs next to.","SMCstylus_MainCore este fundația comună de care depinde fiecare alt modul SMCstylus. Nu are nicio funcție pe care un administrator să o activeze separat; se folosește prin meniurile celorlalte module și prin panoul `SMCstylus Tools > About SMCstylus > SMCstylus Modules`, lângă care se află această pagină."
+"The **SMCstylus Tools** admin menu root and the **SMCstylus** tab under `Stores > Configuration`, so every module attaches to one place instead of creating its own top-level entry.","Rădăcina de meniu admin **SMCstylus Tools** și fila **SMCstylus** din `Stores > Configuration`, astfel încât fiecare modul să se atașeze într-un singur loc, în loc să își creeze propria intrare de nivel superior."
+"`LoggerManager`, one logging channel per module, so each module's log lines land in their own file instead of Magento's general `system.log`.","`LoggerManager`, un canal de jurnal pentru fiecare modul, astfel încât liniile de jurnal ale fiecărui modul ajung în propriul fișier, nu în `system.log`-ul general al Magento."
+"`ModuleMeta` and `PluginFeed`, which read the installed modules' versions and compare them against the remote module catalogue.","`ModuleMeta` și `PluginFeed`, care citesc versiunile modulelor instalate și le compară cu catalogul de module de la distanță."
+"The shared **About** and **Help** page machinery — `AbstractAbout`, `AbstractHelp`, the `about.phtml`/`help.phtml` templates and the `smc_admin_page` layout handle — that renders this very page.","Mecanismul comun al paginilor **Despre** și **Ajutor** — `AbstractAbout`, `AbstractHelp`, șabloanele `about.phtml`/`help.phtml` și handle-ul de layout `smc_admin_page` — care generează chiar această pagină."
+`IconFontProvider` and the form-widgets JS/CSS: an icon picker and an attribute inserter any module's edit form can turn on.,`IconFontProvider` și JS/CSS-ul widgeturilor de formular: un selector de pictograme și un inserator de atribute pe care formularul de editare al oricărui modul le poate activa.
+"The bundled icon fonts — Font Awesome 4.7, Font Awesome 6 Free (solid, regular, brands), Bootstrap Icons and Remix Icon — available to every module and to the storefront. All but Remix are scoped under their own classes (`smc-fa47`, `smc-fa6s`, `smc-fa6r`, `smc-fa6b`, `smc-bi`) with renamed font families, so they work next to whatever Font Awesome or Bootstrap the theme loads.","Fonturile de pictograme incluse — Font Awesome 4.7, Font Awesome 6 Free (solid, regular, brands), Bootstrap Icons și Remix Icon — disponibile tuturor modulelor și magazinului. Toate în afară de Remix sunt izolate sub clase proprii (`smc-fa47`, `smc-fa6s`, `smc-fa6r`, `smc-fa6b`, `smc-bi`), cu familii de fonturi redenumite, deci funcționează alături de orice Font Awesome sau Bootstrap încarcă tema."
+"`Security\SvgSanitizer` (cleans uploaded SVGs) and `Security\SignedToken` (HMAC-SHA256 signatures with a key per purpose, derived from the install's crypt key; nothing is signed or verified without one).","`Security\SvgSanitizer` (curăță SVG-urile încărcate) și `Security\SignedToken` (semnături HMAC-SHA256 cu o cheie pentru fiecare scop, derivată din cheia de criptare a instalării; fără ea nu se semnează și nu se verifică nimic)."
+"Every other SMCstylus module declares a `<sequence>` dependency on `SMCstylus_MainCore` in its `module.xml`, so MainCore is always installed and enabled before any module that needs it.","Fiecare alt modul SMCstylus declară o dependență `<sequence>` față de `SMCstylus_MainCore` în `module.xml`, astfel că MainCore este întotdeauna instalat și activat înaintea oricărui modul care îl necesită."
+The Modules dashboard,Panoul Modules
+"`SMCstylus Tools > About SMCstylus > SMCstylus Modules` (`smcmaincore/modules/index`) is the single place that shows every SMCstylus module on this installation, split into three groups.","`SMCstylus Tools > About SMCstylus > SMCstylus Modules` (`smcmaincore/modules/index`) este singurul loc care afișează toate modulele SMCstylus de pe această instalare, împărțite în trei grupuri."
+Group,Grup
+What it means,Ce înseamnă
+The module's code is present and Magento has it switched on.,"Codul modulului este prezent, iar Magento îl are activat."
+"Code present on disk, but the module is not loaded. Usually `bin/magento module:disable` was run, or the module failed to enable.","Cod prezent pe disc, dar modulul nu este încărcat. De obicei s-a rulat `bin/magento module:disable` sau activarea modulului a eșuat."
+Modules in the catalogue that are not yet on this installation at all.,Module din catalog care nu se află încă deloc pe această instalare.
+"Every installed and enabled module links, after its repository, to its own **Help**, **About** and **Settings** pages: those it has, taken from its admin menu entries, and only those the current admin role may open.","Fiecare modul instalat și activ trimite, după repository, către paginile proprii **Ajutor**, **Despre** și **Setări**: cele pe care le are, luate din intrările sale de meniu admin, și doar cele pe care rolul de admin curent le poate deschide."
+Where the catalogue comes from,De unde provine catalogul
+Shared admin pages,Pagini de admin comune
+"A module gets an About or Help page by supplying content, not by building a page from scratch. Both pages share one template each and one CSS file, all shipped by MainCore, so every module's About and Help page looks and behaves the same.","Un modul primește o pagină About sau Help furnizând conținut, nu construind o pagină de la zero. Ambele pagini folosesc câte un șablon și un fișier CSS comune, livrate de MainCore, astfel că paginile About și Help ale tuturor modulelor arată și se comportă la fel."
+"Extend `SMCstylus\MainCore\Block\Adminhtml\AbstractAbout` for an About page, or `SMCstylus\MainCore\Block\Adminhtml\AbstractHelp` for a Help page (which itself extends `AbstractAbout`).",Extinde `SMCstylus\MainCore\Block\Adminhtml\AbstractAbout` pentru o pagină About sau `SMCstylus\MainCore\Block\Adminhtml\AbstractHelp` pentru o pagină Help (care extinde la rândul ei `AbstractAbout`).
+"Override `getModuleSystemName()` with the module's name, and for a Help page, `getDocSections()` with the manual. `AbstractHelp`'s class docblock defines the exact shape a section and a block must have.","Suprascrie `getModuleSystemName()` cu numele modulului și, pentru o pagină Help, `getDocSections()` cu manualul. Docblock-ul clasei `AbstractHelp` definește forma exactă pe care trebuie să o aibă o secțiune și un bloc."
+"Add a controller extending `Magento\Backend\App\Action` whose `execute()` builds a `Magento\Framework\View\Result\Page`, sets the active menu and prepends the page title.","Adaugă un controller care extinde `Magento\Backend\App\Action`, al cărui `execute()` construiește un `Magento\Framework\View\Result\Page`, setează meniul activ și adaugă titlul paginii."
+"Point a layout XML file at the shared template and include the `smc_admin_page` handle, which brings in the Remix Icon font and the shared page CSS.","Indică un fișier XML de layout către șablonul comun și include handle-ul `smc_admin_page`, care aduce fontul Remix Icon și CSS-ul comun al paginii."
+"This page is built exactly that way: `SMCstylus\MainCore\Block\Adminhtml\Help\Index` extends `AbstractHelp`, its layout is `smcmaincore_help_index.xml`, and its controller is `SMCstylus\MainCore\Controller\Adminhtml\Help\Index`.","Această pagină este construită exact așa: `SMCstylus\MainCore\Block\Adminhtml\Help\Index` extinde `AbstractHelp`, layout-ul ei este `smcmaincore_help_index.xml`, iar controllerul ei este `SMCstylus\MainCore\Controller\Adminhtml\Help\Index`."
+Shared form widgets,Widgeturi de formular comune
+`Block\Adminhtml\FormWidgets` and `view/adminhtml/web/js/form-widgets.js` provide two building blocks any module's edit form can use without writing its own JavaScript.,`Block\Adminhtml\FormWidgets` și `view/adminhtml/web/js/form-widgets.js` oferă două elemente de bază pe care formularul de editare al oricărui modul le poate folosi fără a-și scrie propriul JavaScript.
+The icon picker,Selectorul de pictograme
+"Controls above an `icon_class` field: open a searchable modal, browse every icon class across the configured icon font libraries (Remix Icon, plus whatever the active theme already ships, such as Font Awesome), pick one, clear it, or preview whatever value is currently set. `IconFontProvider` reads the class lists straight out of each library's stylesheet, so nothing is hardcoded and upgrading a font changes the list with it.","Controale deasupra unui câmp `icon_class`: deschid o fereastră modală cu căutare, în care poți parcurge toate clasele de pictograme din bibliotecile de fonturi configurate (Remix Icon, plus ce livrează deja tema activă, cum ar fi Font Awesome), alege una, o ștergi sau previzualizezi valoarea setată în acel moment. `IconFontProvider` citește listele de clase direct din foaia de stil a fiecărei biblioteci, deci nimic nu este scris fix în cod, iar actualizarea unui font schimbă și lista."
+The attribute inserter,Inseratorul de atribute
+"An ""Insert attribute"" bar above a content editor (TinyMCE or a plain textarea) that drops a directive at the cursor, so an editor can reference a per-record value without memorising its code. `FormWidgets` builds an empty bar by default; a module supplies its own items and directive by overriding `getInserterItems()` and `getInserterDirective()`.","O bară ""Insert attribute"" deasupra unui editor de conținut (TinyMCE sau un textarea simplu) care inserează o directivă la cursor, astfel încât un editor poate face referire la o valoare specifică înregistrării fără a-i memora codul. `FormWidgets` construiește implicit o bară goală; un modul își furnizează propriile elemente și directivă suprascriind `getInserterItems()` și `getInserterDirective()`."
+"The same JS file also wires real collapse/expand behaviour onto Magento's per-scope fieldsets, which otherwise render inert because the admin theme does not ship the Bootstrap JS their markup expects.","Același fișier JS adaugă și comportament real de restrângere/extindere fieldset-urilor Magento pe fiecare scope, care altfel apar inerte deoarece tema admin nu livrează JS-ul Bootstrap pe care îl așteaptă markup-ul lor."
+Logging,Jurnalizare
+"`LoggerManager` hands out one Monolog channel per module name, cached for the request, instead of every module writing to Magento's shared `system.log`.","`LoggerManager` oferă un canal Monolog pentru fiecare nume de modul, păstrat în cache pe durata cererii, în loc ca fiecare modul să scrie în `system.log`-ul comun al Magento."
+"Each channel writes to `var/log/smcstylus_<channel>.log`, for example `var/log/smcstylus_maincore.log` for MainCore's own channel.","Fiecare canal scrie în `var/log/smcstylus_<channel>.log`, de exemplu `var/log/smcstylus_maincore.log` pentru canalul propriu al MainCore."
+"The channel name is sanitized to lowercase `a-z0-9_-`; anything else is dropped, and an empty result falls back to `maincore`.","Numele canalului este curățat la litere mici `a-z0-9_-`; orice altceva este eliminat, iar un rezultat gol revine la `maincore`."
+"In **developer** mode the file receives everything from `DEBUG` up. In **default** mode it receives `INFO` and up. In **production** mode it receives `WARNING` and up, so the errors of a live store are kept while routine lines are not written.","În modul **developer** fișierul primește totul de la `DEBUG` în sus. În modul **default** primește `INFO` și mai sus. În modul **production** primește `WARNING` și mai sus, astfel că erorile unui magazin live sunt păstrate, iar liniile de rutină nu sunt scrise."
+"Every line also carries the calling file and line for `WARNING` and above, and the current admin user's id and username when one is logged in.","Fiecare linie conține și fișierul și linia apelantului pentru `WARNING` și mai sus, precum și id-ul și numele de utilizator ale adminului curent, când unul este autentificat."
+"A module obtains its channel by injecting `LoggerManager` and calling `->get('channel')` with its own short name (`Modules.php` and `PluginFeed.php` both use `'maincore'`), or `->getForModule('SMCstylus_ModuleName')`, which derives the channel from the module name automatically. Classes that prefer not to inject `LoggerManager` directly can instead use the `ModuleLoggerTrait`, which derives the module name from its own namespace and exposes `logInfo()`, `logWarning()`, `logError()`, `logDebug()` and `logException()` helpers.","Un modul își obține canalul injectând `LoggerManager` și apelând `->get('channel')` cu propriul nume scurt (`Modules.php` și `PluginFeed.php` folosesc ambele `'maincore'`), sau `->getForModule('SMCstylus_ModuleName')`, care deduce automat canalul din numele modulului. Clasele care preferă să nu injecteze direct `LoggerManager` pot folosi în schimb `ModuleLoggerTrait`, care deduce numele modulului din propriul namespace și expune ajutoarele `logInfo()`, `logWarning()`, `logError()`, `logDebug()` și `logException()`."
+XML check on staging,Verificare XML pe staging
+"In **developer** mode, which a staging installation runs in, MainCore checks the XML files of every SMCstylus module when one of them changes: no byte order mark, valid UTF-8, well formed, and valid against the XSD the file declares. Only problems are written, to `var/log/smcstylus_xml_check.log`.","În modul **developer**, în care rulează o instalare de staging, MainCore verifică fișierele XML ale fiecărui modul SMCstylus când unul dintre ele se modifică: fără byte order mark, UTF-8 valid, bine format și valid conform XSD-ului pe care îl declară fișierul. Se scriu doar problemele, în `var/log/smcstylus_xml_check.log`."
+"In **production** mode the check never runs, so it costs a live store nothing.","În modul **production** verificarea nu rulează niciodată, deci nu costă nimic un magazin live."
+Requirements and versioning,Cerințe și versionare
+"Every SMCstylus module that needs MainCore declares a floor version for it, for example `SMCstylus_MainCore>=1.8.4` in its `composer.json` `extra.smcstylus.requires` (or the catalogue's `requires` array), so an administrator installing that module also gets a MainCore new enough to support it.","Fiecare modul SMCstylus care are nevoie de MainCore declară pentru acesta o versiune minimă, de exemplu `SMCstylus_MainCore>=1.8.4` în `extra.smcstylus.requires` din `composer.json` (sau în array-ul `requires` al catalogului), astfel că un administrator care instalează acel modul primește și un MainCore suficient de nou pentru a-l susține."
+"A module's own version must be identical in `composer.json` (`version`) and in `etc/module.xml` (`setup_version`). The dashboard and the About/Help pages prefer the `composer.json` value when both are readable; if the two disagree, whichever one gets displayed will not match the other, and the mismatch usually means a release step was skipped.","Versiunea proprie a unui modul trebuie să fie identică în `composer.json` (`version`) și în `etc/module.xml` (`setup_version`). Panoul și paginile About/Help preferă valoarea din `composer.json` când ambele sunt lizibile; dacă cele două diferă, oricare ar fi afișată nu va corespunde celeilalte, iar discrepanța înseamnă de obicei că a fost omis un pas din lansare."
+"MainCore declares no dependency on any other SMCstylus module: it is the one every other module requires, not the other way round. Its own version is shown at the top of this page.","MainCore nu declară nicio dependență de alt modul SMCstylus: el este cel de care au nevoie toate celelalte, nu invers. Versiunea lui este afișată în partea de sus a acestei pagini."
+Troubleshooting,Depanare
+Symptom,Simptom
+Cause and fix,Cauză și remediere
+A module is missing from the dashboard entirely,Un modul lipsește complet din panou
+The dashboard only lists modules whose name starts with `SMCstylus_`. Confirm the module is actually registered (`bin/magento module:status`) and that its `registration.php` uses that vendor prefix.,Panoul listează doar modulele al căror nume începe cu `SMCstylus_`. Confirmă că modulul este înregistrat efectiv (`bin/magento module:status`) și că `registration.php` folosește acest prefix de furnizor.
+"A module shows as ""Installed but disabled""","Un modul apare ca ""Instalate, dar dezactivate"""
+Its code is present but Magento has it switched off. Enable it with `bin/magento module:enable <Vendor_Module>` and run setup upgrade.,"Codul lui este prezent, dar Magento îl are dezactivat. Activează-l cu `bin/magento module:enable <Vendor_Module>` și rulează setup upgrade."
+"The catalogue looks stale, or a module you know was just published is missing from ""Available to install""","Catalogul pare învechit sau un modul despre care știi că tocmai a fost publicat lipsește din ""Disponibile pentru instalare"""
+"The feed is cached for 15 minutes; use **Refresh** on the dashboard to force a re-fetch. If neither GitHub nor `smcstylus.com` can be reached the page is silently serving the bundled `etc/smcstylus_magento_modules.json`, which is only as current as MainCore's own last release.","Feed-ul este păstrat în cache 15 minute; folosește **Reîmprospătează** în panou pentru a forța o nouă preluare. Dacă nici GitHub, nici `smcstylus.com` nu pot fi accesate, pagina servește în tăcere fișierul inclus `etc/smcstylus_magento_modules.json`, care este actual doar cât ultima lansare a MainCore."
+"Icons are not rendering on an About, Help or Modules page","Pictogramele nu apar pe o pagină About, Help sau Modules"
+"The page is missing the `smc_admin_page` layout handle, so the bundled Remix Icon stylesheet was never loaded. Add `<update handle=""smc_admin_page""/>` to the page's layout XML.","Paginii îi lipsește handle-ul de layout `smc_admin_page`, deci foaia de stil Remix Icon inclusă nu a fost încărcată niciodată. Adaugă `<update handle=""smc_admin_page""/>` în XML-ul de layout al paginii."
+"A module's custom admin page renders unstyled, with no panels or spacing","Pagina de admin personalizată a unui modul apare fără stil, fără panouri sau spațiere"
+"Same cause as above: the layout is missing `<update handle=""smc_admin_page""/>`, so `admin-pages.css` was never included.","Aceeași cauză ca mai sus: layout-ului îi lipsește `<update handle=""smc_admin_page""/>`, deci `admin-pages.css` nu a fost inclus niciodată."
+The icon picker or attribute inserter does not appear on a form,Selectorul de pictograme sau inseratorul de atribute nu apare într-un formular
+"`FormWidgets::getInserterItems()` returns an empty array by default, which tells the JS not to build the bar at all. A module must override it (and usually `getInserterDirective()`) to supply its own items.","`FormWidgets::getInserterItems()` returnează implicit un array gol, ceea ce îi spune JS-ului să nu construiască deloc bara. Un modul trebuie să îl suprascrie (și, de obicei, `getInserterDirective()`) pentru a-și furniza propriile elemente."
+A module's log file never appears under `var/log`,Fișierul de jurnal al unui modul nu apare niciodată în `var/log`
+"The file is created on the first line written. In **production** mode only warnings and errors are written, so a module that had none has no file yet; informational lines appear only in **default** or **developer** mode.","Fișierul se creează la prima linie scrisă. În modul **production** se scriu doar avertismentele și erorile, deci un modul care nu a avut niciuna nu are încă fișier; liniile informative apar doar în modul **default** sau **developer**."
+User Guide,Ghid de utilizare
+FAQs,Întrebări frecvente
+Check Latest Version,Verifică ultima versiune
+The SVG must be between 1 byte and %1 KB.,SVG-ul trebuie să aibă între 1 octet și %1 KB.
+"The SVG has a DOCTYPE or is not UTF-8 text, it is refused.","SVG-ul are un DOCTYPE sau nu este text UTF-8, este refuzat."
+The file is not a readable SVG image.,Fișierul nu este o imagine SVG lizibilă.
+SMCstylus Main Core,SMCstylus Main Core
+Module registry,Registrul de module
+"The list of SMCstylus modules shown on the Modules and About pages is downloaded from the public repo-status repository (github.com/smcstylus/repo-status), kept in var/smcstylus/maincore/plugin_feed.json for offline use, and refreshed at setup:upgrade and by this schedule.","Lista modulelor SMCstylus afișată pe paginile Module și Despre este descărcată din depozitul public repo-status (github.com/smcstylus/repo-status), păstrată în var/smcstylus/maincore/plugin_feed.json pentru folosire offline și reîmprospătată la setup:upgrade și după acest program."
+Refresh Schedule,Program de reîmprospătare
+"Off keeps the last downloaded copy, or the one bundled with the module, until the next setup:upgrade. Needs Magento's cron.","Oprit păstrează ultima copie descărcată, sau pe cea inclusă în modul, până la următorul setup:upgrade. Necesită cron-ul Magento."
+Daily (04:00),Zilnic (04:00)
+Weekly (Sunday 04:00),Săptămânal (duminică 04:00)
+Off,Oprit
+"The registry refresh schedule must be daily, weekly or off.","Programul de reîmprospătare a registrului trebuie să fie zilnic, săptămânal sau oprit."
+Configuration,Configurare
+"Catalogue from github.com/smcstylus/repo-status or www.smcstylus.com, cached. The last downloaded copy, then the bundled one, are used when neither can be reached.","Catalog preluat de pe github.com/smcstylus/repo-status sau www.smcstylus.com, păstrat în cache. Când niciunul nu poate fi accesat se folosește ultima copie descărcată, apoi cea inclusă."
+"The ""Available to install"" group, the version/description/licence shown for every module and the icon of each card come from the **module registry**, a JSON list published in the public `repo-status` repository: `https://raw.githubusercontent.com/smcstylus/repo-status/main/magento2/smcstylus_magento_modules.json` (with `smcstylus.com` as the second source).","Grupul ""Disponibile pentru instalare"", versiunea/descrierea/licența afișate pentru fiecare modul și iconița fiecărui card provin din **registrul de module**, o listă JSON publicată în depozitul public `repo-status`: `https://raw.githubusercontent.com/smcstylus/repo-status/main/magento2/smcstylus_magento_modules.json` (cu `smcstylus.com` ca a doua sursă)."
+"`PluginFeed` keeps a local copy at `var/smcstylus/maincore/plugin_feed.json` and serves it for 15 minutes before asking the remote again. When neither source can be reached, that local copy is served whatever its age, unless the copy bundled with the module at `etc/smcstylus_magento_modules.json` is newer (it records a higher Main Core version, as after an upgrade) or there is no local copy at all: then the bundled copy is served.","`PluginFeed` păstrează o copie locală în `var/smcstylus/maincore/plugin_feed.json` și o servește timp de 15 minute înainte de a întreba din nou sursa de la distanță. Când niciuna dintre surse nu poate fi accesată, acea copie locală este servită indiferent de vechime, cu excepția cazului în care copia inclusă în modul, la `etc/smcstylus_magento_modules.json`, este mai nouă (înregistrează o versiune Main Core mai mare, ca după un upgrade) sau nu există deloc o copie locală: atunci este servită copia inclusă."
+"The local copy is downloaded at every `setup:upgrade` and by a cron job whose schedule is set in `Stores > Configuration > SMCstylus > SMCstylus Main Core > Module registry > Refresh Schedule`: daily (04:00, the default), weekly (Sunday 04:00) or off. Needs Magento's cron.","Copia locală este descărcată la fiecare `setup:upgrade` și de un job cron al cărui program se setează în `Stores > Configuration > SMCstylus > SMCstylus Main Core > Module registry > Refresh Schedule`: zilnic (04:00, implicit), săptămânal (duminică 04:00) sau oprit. Necesită cron-ul Magento."
+"Offline, the dashboard keeps working from the last downloaded copy, or the bundled one, so the list it shows can be older than what is actually published.","Offline, panoul continuă să funcționeze cu ultima copie descărcată, sau cu cea inclusă, deci lista afișată poate fi mai veche decât ce este publicat efectiv."
+Services for other modules,Servicii pentru alte module
+"MainCore ships small services that any SMCstylus module can inject (`SMCstylus\MainCore\Model` classes and `LoggerManager`, none needs configuration). Each does one job and returns a result instead of throwing, so a cron job or a CLI command can run them unattended.","MainCore livrează servicii mici pe care orice modul SMCstylus le poate injecta (clasele din `SMCstylus\MainCore\Model` și `LoggerManager`, niciuna nu necesită configurare). Fiecare face o singură treabă și întoarce un rezultat în loc să arunce o excepție, deci un cron sau o comandă CLI le poate rula nesupravegheat."
+"`Image\MediaPathGuard` (`isValidRelative()`, `confine()`, `inspect()`) decides what a public media image is: a plain png/jpeg/webp path under `pub/media`, outside Magento's private roots (`customer`, `customer_address`, `downloadable`, `custom_options`, `import`, `tmp`, `captcha`) and hidden folders, no symlink out of it, and a declared size of at most 6000 px a side and 36 MP.","`Image\MediaPathGuard` (`isValidRelative()`, `confine()`, `inspect()`) hotărăște ce este o imagine media publică: o cale simplă png/jpeg/webp în `pub/media`, în afara rădăcinilor private ale Magento (`customer`, `customer_address`, `downloadable`, `custom_options`, `import`, `tmp`, `captcha`) și a folderelor ascunse, fără legătură simbolică spre exterior, cu dimensiunea declarată de cel mult 6000 px pe latură și 36 MP."
+"`Image\WebpConverter::convert($source, $target, $quality, $cwebpBinary)` writes a WebP copy of a JPEG or PNG (quality 40-95) with cwebp when a binary is given, otherwise with GD, and returns a `ConvertResult` (`status` done, not_smaller, refused or failed, bytes in and out, encoder, error). The copy goes to a temporary file first and is kept only when it is under 95 % of the source.","`Image\WebpConverter::convert($source, $target, $quality, $cwebpBinary)` scrie o copie WebP a unui JPEG sau PNG (calitate 40-95) cu cwebp când se dă un binar, altfel cu GD, și întoarce un `ConvertResult` (`status` done, not_smaller, refused sau failed, octeți la intrare și la ieșire, encoder, eroare). Copia se scrie întâi într-un fișier temporar și se păstrează doar dacă are sub 95 % din sursă."
+"`Process\Runner::run($argv, $timeout, $cwd)` runs one child process from an argument list: no shell, a fixed PATH, `nice -n 19`, output capped at 1 MB per stream, killed at the deadline. It returns `exit`, `stdout`, `stderr` and `timedOut`; `isAvailable()` tells whether `proc_open` is allowed on this server.","`Process\Runner::run($argv, $timeout, $cwd)` rulează un proces copil dintr-o listă de argumente: fără shell, cu un PATH fix, `nice -n 19`, ieșirea limitată la 1 MB pe flux, oprit forțat la termen. Întoarce `exit`, `stdout`, `stderr` și `timedOut`; `isAvailable()` spune dacă `proc_open` este permis pe acest server."
+"`Process\ManagedBinary`: `locate()` returns the first usable binary (a system path, then a managed or custom path whose SHA-256 matches; never one under `pub/` or `vendor/`); `install()` downloads pinned candidates into a folder under `var/smcstylus/`, verifies the checksums, runs the caller's self-test on a staged copy and only then replaces the target. It returns an `InstallResult` (`ok`, `path`, `version`, `attempts`).","`Process\ManagedBinary`: `locate()` întoarce primul binar utilizabil (o cale de sistem, apoi o cale gestionată sau personalizată al cărei SHA-256 se potrivește; niciodată una din `pub/` sau `vendor/`); `install()` descarcă candidații fixați într-un folder din `var/smcstylus/`, verifică sumele de control, rulează testul propriu al apelantului pe o copie intermediară și abia apoi înlocuiește ținta. Întoarce un `InstallResult` (`ok`, `path`, `version`, `attempts`)."
+"`Job\BoundedRun::execute($lockName, $budgetSeconds, $claimBatch, $processItem, $preflight, $onFailure)` is a time-boxed batch loop under a lock. It returns a `RunSummary` (`claimed`, `processed`, `failed`, `stoppedBy` lock, budget, preflight or empty, `seconds`); one failing item is reported to `$onFailure` and does not stop the run.","`Job\BoundedRun::execute($lockName, $budgetSeconds, $claimBatch, $processItem, $preflight, $onFailure)` este o buclă de loturi limitată în timp, sub un lock. Întoarce un `RunSummary` (`claimed`, `processed`, `failed`, `stoppedBy` lock, budget, preflight sau empty, `seconds`); un element care eșuează este raportat la `$onFailure` și nu oprește rularea."
+"`Fs\DiskFreeGuard::hasAtLeastMb($path, $mb)` says whether a path has at least that much free disk space.","`Fs\DiskFreeGuard::hasAtLeastMb($path, $mb)` spune dacă o cale are cel puțin atâta spațiu liber pe disc."
+"`LoggerManager::once($channel, $level, $key, $message)` logs a message once per key and per process (at most 50 keys per channel are remembered), so a loop over many bad records cannot flood a log.","`LoggerManager::once($channel, $level, $key, $message)` scrie un mesaj o singură dată pentru fiecare cheie și proces (se rețin cel mult 50 de chei pe canal), deci o buclă peste multe înregistrări greșite nu poate inunda un jurnal."
+"Use `Runner`, `ManagedBinary` and `BoundedRun` from cron or the CLI, never inside a storefront request.","Folosiți `Runner`, `ManagedBinary` și `BoundedRun` din cron sau din CLI, niciodată în interiorul unei cereri din magazin."
+"Module icons","Pictogramele modulelor"
+"An installed module brings its own icon: its `composer.json` declares `extra.smcstylus.icon_class` (a Remix Icon class, lowercase letters, digits, space, dash and underscore, at most 64 characters; anything else is ignored). The card shows that icon first, then the registry's `assets.icon_class`, then Main Core's built-in list, then a puzzle piece. New modules should declare it, so they look right even when they are missing from the registry.","Un modul instalat își aduce propria pictogramă: `composer.json` declară `extra.smcstylus.icon_class` (o clasă Remix Icon, litere mici, cifre, spațiu, minus și liniuță jos, cel mult 64 de caractere; orice altceva este ignorat). Cardul afișează întâi această pictogramă, apoi `assets.icon_class` din registru, apoi lista internă din Main Core, apoi o piesă de puzzle. Modulele noi ar trebui să o declare, ca să arate bine chiar și când lipsesc din registru."
+"Main Core","Main Core"

@@ -1,0 +1,127 @@
+<?php
+/**
+ * SMCstylus_MainCore – Shared Help page.
+ *
+ * One layout for the Help page of every SMCstylus module. The block
+ * supplies the manual as data; this template renders it with a sticky
+ * table of contents built from the section headings.
+ *
+ * @var \SMCstylus\MainCore\Block\Adminhtml\AbstractHelp $block
+ * @var \Magento\Framework\Escaper $escaper
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-main-core
+ */
+
+$sections = $block->getDocSections();
+$aboutUrl = $block->getAboutUrl();
+$cfgUrl   = $block->getConfigUrl();
+?>
+<div class="smc-page smc-help">
+
+    <div class="smc-panel smc-identity">
+        <div class="smc-identity__mark"><i class="<?= $escaper->escapeHtmlAttr($block->getIconClass()) ?>"></i></div>
+        <div>
+            <p class="smc-identity__lede"><?= $escaper->escapeHtml(__('How to use %1, from first setup to the settings that catch people out.', $block->getModuleTitle())) ?></p>
+            <div class="smc-identity__meta">
+                <span class="smc-chip smc-chip--strong">
+                    <i class="ri-price-tag-3-line"></i><?= $escaper->escapeHtml(__('Version %1', $block->getModuleVersion())) ?>
+                </span>
+            </div>
+        </div>
+        <div class="smc-identity__actions">
+            <?php if ($cfgUrl): ?>
+                <a class="smc-btn smc-btn--primary" href="<?= $escaper->escapeUrl($cfgUrl) ?>">
+                    <i class="ri-settings-3-line"></i><?= $escaper->escapeHtml(__('Configure')) ?>
+                </a>
+            <?php endif; ?>
+            <?php if ($aboutUrl): ?>
+                <a class="smc-btn" href="<?= $escaper->escapeUrl($aboutUrl) ?>">
+                    <i class="ri-information-line"></i><?= $escaper->escapeHtml(__('About')) ?>
+                </a>
+            <?php endif; ?>
+        </div>
+    </div>
+
+    <div class="smc-doc">
+        <nav class="smc-panel smc-toc">
+            <h4><?= $escaper->escapeHtml(__('On this page')) ?></h4>
+            <?php foreach ($sections as $i => $section): ?>
+                <a class="<?= $i === 0 ? 'smc-on' : '' ?>" href="#<?= $escaper->escapeHtmlAttr($section['id'] ?? '') ?>">
+                    <?= $escaper->escapeHtml($section['title'] ?? '') ?>
+                </a>
+            <?php endforeach; ?>
+        </nav>
+
+        <article class="smc-panel smc-docbody">
+            <?php foreach ($sections as $section): ?>
+                <h2 id="<?= $escaper->escapeHtmlAttr($section['id'] ?? '') ?>">
+                    <?= $escaper->escapeHtml($section['title'] ?? '') ?>
+                </h2>
+
+                <?php foreach ($section['blocks'] ?? [] as $doc): ?>
+                    <?php switch ($doc['type'] ?? 'p'):
+                        case 'h3': ?>
+                            <h3><?= /* @noEscape */ $block->inline((string)($doc['text'] ?? '')) ?></h3>
+                            <?php break;
+
+                        case 'ul':
+                        case 'ol': ?>
+                            <<?= $doc['type'] === 'ol' ? 'ol' : 'ul' ?>>
+                                <?php foreach ($doc['items'] ?? [] as $item): ?>
+                                    <li><?= /* @noEscape */ $block->inline((string)$item) ?></li>
+                                <?php endforeach; ?>
+                            </<?= $doc['type'] === 'ol' ? 'ol' : 'ul' ?>>
+                            <?php break;
+
+                        case 'code': ?>
+                            <pre><?= $escaper->escapeHtml((string)($doc['text'] ?? '')) ?></pre>
+                            <?php break;
+
+                        case 'note':
+                        case 'warn': ?>
+                            <div class="smc-callout">
+                                <i class="<?= $doc['type'] === 'warn' ? 'ri-alert-line' : 'ri-information-line' ?>"></i>
+                                <p><?= /* @noEscape */ $block->inline((string)($doc['text'] ?? '')) ?></p>
+                            </div>
+                            <?php break;
+
+                        case 'table': ?>
+                            <table class="smc-doctable">
+                                <?php if (!empty($doc['head'])): ?>
+                                    <thead>
+                                        <tr>
+                                            <?php foreach ($doc['head'] as $cell): ?>
+                                                <th><?= $escaper->escapeHtml((string)$cell) ?></th>
+                                            <?php endforeach; ?>
+                                        </tr>
+                                    </thead>
+                                <?php endif; ?>
+                                <tbody>
+                                    <?php foreach ($doc['rows'] ?? [] as $row): ?>
+                                        <tr>
+                                            <?php foreach ($row as $cell): ?>
+                                                <td><?= /* @noEscape */ $block->inline((string)$cell) ?></td>
+                                            <?php endforeach; ?>
+                                        </tr>
+                                    <?php endforeach; ?>
+                                </tbody>
+                            </table>
+                            <?php break;
+
+                        default: ?>
+                            <p><?= /* @noEscape */ $block->inline((string)($doc['text'] ?? '')) ?></p>
+                            <?php break;
+                    endswitch; ?>
+                <?php endforeach; ?>
+            <?php endforeach; ?>
+        </article>
+    </div>
+
+</div>
+
+<script type="text/x-magento-init">
+{"*": {"SMCstylus_MainCore/js/help-toc": {}}}
+</script>

@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_MainCore – Cron Jobs.
+ *
+ * The registry refresh has no fixed <schedule>: its expression comes from
+ * the config path only, so "Off" in the settings leaves the job unscheduled.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-main-core
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Cron:etc/crontab.xsd">
+    <group id="default">
+        <job name="smcstylus_maincore_registry_refresh" instance="SMCstylus\MainCore\Cron\RegistryRefresh" method="execute">
+            <config_path>crontab/default/jobs/smcstylus_maincore_registry_refresh/schedule/cron_expr</config_path>
+        </job>
+    </group>
+</config>

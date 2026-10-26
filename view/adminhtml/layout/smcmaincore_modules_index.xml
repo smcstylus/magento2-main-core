@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_MainCore – Layout: smcmaincore_modules_index.
+ *
+ * Renders the “SMCstylus Modules” admin page:
+ *  • Block: SMCstylus\MainCore\Block\Adminhtml\Modules
+ *  • Template: view/adminhtml/templates/modules/index.phtml
+ *
+ *  • Page title is set in the controller (Modules\Index).
+ *  • Shared CSS/JS are loaded via default.xml and requirejs-config.js.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-main-core
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <update handle="smc_admin_page"/>
+
+    <body>
+        <referenceContainer name="content">
+            <block class="SMCstylus\MainCore\Block\Adminhtml\Modules"
+                   name="smc.maincore.modules"
+                   template="SMCstylus_MainCore::modules/index.phtml"
+                   cacheable="false">
+                <arguments>
+                    <argument name="data" xsi:type="array">
+                        <!-- Optional UI hints for the block/template -->
+                        <item name="section_label" xsi:type="string" translate="true">SMCstylus Modules</item>
+                    </argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

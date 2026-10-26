@@ -1,0 +1,195 @@
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="media/readme/logo-light.svg">
+  <img src="media/readme/logo.svg" alt="SMCstylus" width="72">
+</picture>
+
+# Main Core
+
+**The shared foundation of every SMCstylus Magento module: one admin menu, one modules page, one logger.**
+
+[![Magento](https://img.shields.io/badge/Magento-2.4.5%20–%202.4.6--p15-EE672F?logo=magento&logoColor=white)](#requirements)
+[![PHP](https://img.shields.io/badge/PHP-8.1%20–%208.2-777BB4?logo=php&logoColor=white)](#requirements)
+[![License: MIT](https://img.shields.io/badge/License-MIT-2ea44f)](LICENSE)
+[![Languages](https://img.shields.io/badge/i18n-en%20·%20ro%20·%20fr%20·%20de%20·%20it-0a7bbb)](#highlights)
+
+[Highlights](#highlights) · [Logging](#logging) · [Screenshots](#screenshots) · [Install](#install) · [Documentation](https://github.com/smcstylus/magento2-main-core#readme)
+
+<br>
+
+<a href="media/readme/modules.png"><img src="media/readme/modules.png" alt="The SMCstylus Modules page" width="900"></a>
+
+<sub>SMCstylus Modules: every module on the installation with its version, requirements, repository and its Help, About and Settings pages.</sub>
+
+</div>
+
+---
+
+## Why
+
+Every SMCstylus module needs the same things: a place in the admin menu, Help and About pages,
+a log file of its own, small helpers. MainCore holds them once, so each module stays small and
+they all look and behave the same.
+
+## Highlights
+
+<table>
+<tr>
+<td width="33%" valign="top">
+
+### 🧭 One admin menu
+**SMCstylus Tools** is the menu root every module hangs its pages under.
+
+</td>
+<td width="33%" valign="top">
+
+### 📦 Modules page
+Installed modules — enabled or not — with version, requirements, license, repository and
+quick links to Help, About and Settings.
+
+</td>
+<td width="33%" valign="top">
+
+### 🛒 Available modules
+The module registry from the public repo-status repository (or smcstylus.com) lists the modules
+not installed yet, with a local copy for when neither can be reached.
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+### 📝 A log file per module
+`var/log/smcstylus_<module>.log`, with the level set by Magento's mode.
+
+</td>
+<td valign="top">
+
+### 🧪 XML check on staging
+In developer mode, the XML of every SMCstylus module is checked when it changes. Production
+never runs it.
+
+</td>
+<td valign="top">
+
+### 🧰 Shared helpers
+Config, JSON, HTTP, media, store, validation and URL-key helpers, the Help/About page blocks,
+an SVG sanitizer, signed tokens, image/process/job services and the icon fonts: Font Awesome 4.7 and 6 Free, Bootstrap Icons
+(scoped, so they work next to the theme's own copies; see `view/base/web/icons/NOTICE.txt`) and
+Remix Icon.
+
+</td>
+</tr>
+</table>
+
+## Logging
+
+```php
+use SMCstylus\MainCore\Logger\LoggerManager;
+
+public function __construct(LoggerManager $loggerManager)
+{
+    // var/log/smcstylus_syncstoreimages.log
+    $this->logger = $loggerManager->getForModule('SMCstylus_SyncStoreImages');
+}
+```
+
+| Magento mode | Written to the module's log |
+| --- | --- |
+| developer | DEBUG and above |
+| default | INFO and above |
+| production | WARNING and above |
+
+## Services for other modules
+
+Small services any SMCstylus module can inject (the classes under `SMCstylus\MainCore\Model` and
+`LoggerManager`; none needs configuration). Each does one job and returns a result instead of throwing, so cron and CLI code can run
+them unattended. Use `Runner`, `ManagedBinary` and `BoundedRun` from cron or the CLI, never in a storefront request.
+
+| Class | Contract |
+| --- | --- |
+| `Image\MediaPathGuard` | `isValidRelative()`, `confine()`, `inspect()`: a public media image is a plain png/jpeg/webp path under `pub/media`, outside the private roots (`customer`, `customer_address`, `downloadable`, `custom_options`, `import`, `tmp`, `captcha`) and hidden folders, with no symlink out of it and a declared size of at most 6000 px a side and 36 MP. |
+| `Image\WebpConverter` | `convert($source, $target, $quality, $cwebpBinary)` writes a WebP copy of a JPEG or PNG (quality 40-95) with cwebp when a binary is given, otherwise with GD, and returns a `ConvertResult` (`status` done, not_smaller, refused or failed, bytes in and out, encoder, error). Written to a temporary file first, kept only when under 95 % of the source. |
+| `Process\Runner` | `run($argv, $timeout, $cwd)` runs one child process from an argument list: no shell, fixed PATH, `nice -n 19`, output capped at 1 MB per stream, killed at the deadline; returns `exit`, `stdout`, `stderr`, `timedOut`. `isAvailable()` tells whether `proc_open` is allowed. |
+| `Process\ManagedBinary` | `locate()` returns the first usable binary (system path, then a managed or custom path whose SHA-256 matches; never under `pub/` or `vendor/`). `install()` downloads pinned candidates into a folder under `var/smcstylus/`, verifies the checksums, runs the caller's self-test on a staged copy and only then replaces the target; returns an `InstallResult` (`ok`, `path`, `version`, `attempts`). |
+| `Job\BoundedRun` | `execute($lockName, $budgetSeconds, $claimBatch, $processItem, $preflight, $onFailure)` is a time-boxed batch loop under a lock; returns a `RunSummary` (`claimed`, `processed`, `failed`, `stoppedBy` lock, budget, preflight or empty, `seconds`). A failing item goes to `$onFailure` and does not stop the run. |
+| `Fs\DiskFreeGuard` | `hasAtLeastMb($path, $mb)`: whether a path has at least that much free disk space. |
+| `Logger\LoggerManager::once()` | `once($channel, $level, $key, $message)` logs once per key and per process (at most 50 keys per channel), so a loop over many bad records cannot flood a log. |
+
+## XML check
+
+In **developer** mode only, MainCore checks the XML files of every SMCstylus module after a
+request, and only the modules whose files changed since the last check: byte order mark,
+UTF-8, well-formedness and the XSD each file declares. Problems go to
+`var/log/smcstylus_xml_check.log`. Default and production modes skip it entirely.
+
+## Screenshots
+
+Click any screenshot to view it at full size.
+
+**The SMCstylus Tools menu**
+
+<a href="media/readme/menu.png"><img src="media/readme/menu.png" alt="The SMCstylus Tools admin menu" width="900"></a>
+
+<sub>Every module adds its pages under the same menu root.</sub>
+
+## Requirements
+
+- Magento Open Source 2.4.5 – 2.4.6-p15
+- PHP 8.1 – 8.2
+
+## Install
+
+```bash
+bin/magento module:enable SMCstylus_MainCore
+bin/magento setup:upgrade
+bin/magento cache:flush
+```
+
+In the admin: **SMCstylus Tools → About SMCstylus → SMCstylus Modules** and **Help**.
+
+From the command line:
+
+```bash
+bin/magento smc:modules:inspect   # platform, installed and available modules, as JSON
+bin/magento smc:csvlog:test       # write a test entry into an SMCstylus log file
+```
+
+## Module registry
+
+The **SMCstylus Modules** and About pages read a JSON list of every SMCstylus module (title, version,
+licence, links, icon):
+
+- Source: `https://raw.githubusercontent.com/smcstylus/repo-status/main/magento2/smcstylus_magento_modules.json`,
+  then `https://smcstylus.com/dev/magento/smcstylus_magento_plugins.json`.
+- Local copy: `var/smcstylus/maincore/plugin_feed.json`, served for 15 minutes between downloads.
+- Refresh: at every `bin/magento setup:upgrade` and by the cron job `smcstylus_maincore_registry_refresh`,
+  whose schedule is set in **Stores → Configuration → SMCstylus → Main Core → Module registry**:
+  daily at 04:00 (default), weekly (Sunday 04:00) or off. Needs Magento's cron.
+- Offline: the last downloaded copy is served whatever its age, unless the copy bundled in
+  `etc/smcstylus_magento_modules.json` is newer (it records a higher Main Core version, as after an upgrade)
+  or there is no local copy at all; the remote is retried once per 15 minutes.
+
+### Module icon
+
+An installed module brings its own icon to the **SMCstylus Modules** page, with no registry entry needed:
+declare a Remix Icon class in the module's `composer.json`.
+
+```json
+"extra": { "smcstylus": { "icon_class": "ri-image-2-line" } }
+```
+
+Lowercase letters, digits, space, `-` and `_`, at most 64 characters (`^[a-z0-9][a-z0-9 _-]{0,63}$`);
+anything else is ignored with a warning in the `maincore` log. Card icon priority: the module's own
+`icon_class`, then the registry's `assets.icon_class`, then Main Core's built-in list, then `ri-puzzle-line`.
+
+## Links
+
+- [Repository](https://github.com/smcstylus/magento2-main-core)
+- [Documentation](https://github.com/smcstylus/magento2-main-core#readme)
+- [Changelog](https://github.com/smcstylus/magento2-main-core/blob/main/CHANGELOG.md)
+
+## License
+
+[MIT](LICENSE) © Mihai Calin Simion · [simion.mihai.calin@gmail.com](mailto:simion.mihai.calin@gmail.com) · [smcstylus.com](https://smcstylus.com) · [github.com/smcstylus](https://github.com/smcstylus)

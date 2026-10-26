@@ -1,0 +1,168 @@
+<?php
+/**
+ * SMCstylus_MainCore – Shared About page.
+ *
+ * One layout for the About page of every SMCstylus module. The block
+ * supplies the content: the catalogue entry covers name, description,
+ * licence and platform ranges, while the module itself describes its
+ * features and its setup steps.
+ *
+ * @var \SMCstylus\MainCore\Block\Adminhtml\AbstractAbout $block
+ * @var \Magento\Framework\Escaper $escaper
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-main-core
+ */
+
+$groups   = $block->getCapabilityGroups();
+$steps    = $block->getSetupSteps();
+$specs    = $block->getSpecRows();
+$repoUrl  = $block->getRepositoryUrl();
+$helpUrl  = $block->getHelpUrl();
+$cfgUrl   = $block->getConfigUrl();
+$logUrl   = $block->getChangelogUrl();
+?>
+<div class="smc-page smc-about">
+
+    <div class="smc-panel smc-identity">
+        <div class="smc-identity__mark"><i class="<?= $escaper->escapeHtmlAttr($block->getIconClass()) ?>"></i></div>
+        <div>
+            <?php if ($block->getSummary() !== ''): ?>
+                <p class="smc-identity__lede"><?= $escaper->escapeHtml($block->getSummary()) ?></p>
+            <?php endif; ?>
+            <div class="smc-identity__meta">
+                <span class="smc-chip smc-chip--strong">
+                    <i class="ri-price-tag-3-line"></i><?= $escaper->escapeHtml(__('Version %1', $block->getModuleVersion())) ?>
+                </span>
+                <?php foreach (['Licence' => 'ri-copyright-line', 'Magento' => 'ri-shopping-bag-3-line', 'PHP' => 'ri-terminal-box-line'] as $label => $icon): ?>
+                    <?php $value = $specs[(string)__($label)] ?? ''; ?>
+                    <?php if ($value !== ''): ?>
+                        <span class="smc-chip"><i class="<?= $escaper->escapeHtmlAttr($icon) ?>"></i><?= $escaper->escapeHtml($value) ?></span>
+                    <?php endif; ?>
+                <?php endforeach; ?>
+            </div>
+        </div>
+        <div class="smc-identity__actions">
+            <?php if ($cfgUrl): ?>
+                <a class="smc-btn smc-btn--primary" href="<?= $escaper->escapeUrl($cfgUrl) ?>">
+                    <i class="ri-settings-3-line"></i><?= $escaper->escapeHtml(__('Configure')) ?>
+                </a>
+            <?php endif; ?>
+            <?php if ($helpUrl): ?>
+                <a class="smc-btn" href="<?= $escaper->escapeUrl($helpUrl) ?>">
+                    <i class="ri-book-2-line"></i><?= $escaper->escapeHtml(__('Help')) ?>
+                </a>
+            <?php endif; ?>
+        </div>
+    </div>
+
+    <?php if ($groups): ?>
+        <div class="smc-section">
+            <h3><?= $escaper->escapeHtml(__('What it does')) ?></h3>
+            <div class="smc-panel smc-groups">
+                <?php foreach ($groups as $group): ?>
+                    <div class="smc-group">
+                        <h4><?= $escaper->escapeHtml($group['label'] ?? '') ?></h4>
+                        <?php foreach ($group['items'] ?? [] as $item): ?>
+                            <div class="smc-feat">
+                                <i class="<?= $escaper->escapeHtmlAttr($item['icon'] ?? 'ri-checkbox-circle-line') ?>"></i>
+                                <div>
+                                    <b><?= $escaper->escapeHtml($item['title'] ?? '') ?></b>
+                                    <span><?= $escaper->escapeHtml($item['text'] ?? '') ?></span>
+                                </div>
+                            </div>
+                        <?php endforeach; ?>
+                    </div>
+                <?php endforeach; ?>
+            </div>
+        </div>
+    <?php endif; ?>
+
+    <?php if ($steps): ?>
+        <div class="smc-section">
+            <h3><?= $escaper->escapeHtml(__('Set it up')) ?></h3>
+            <div class="smc-panel smc-steps">
+                <?php foreach ($steps as $i => $step): ?>
+                    <div class="smc-step">
+                        <div class="smc-step__n"><?= /* @noEscape */ (int)$i + 1 ?></div>
+                        <b><?= $escaper->escapeHtml($step['title'] ?? '') ?></b>
+                        <p><?= $escaper->escapeHtml($step['text'] ?? '') ?></p>
+                        <?php if (!empty($step['url'])): ?>
+                            <a href="<?= $escaper->escapeUrl($step['url']) ?>">
+                                <?= $escaper->escapeHtml($step['link'] ?? __('Open')) ?> <i class="ri-arrow-right-line"></i>
+                            </a>
+                        <?php endif; ?>
+                    </div>
+                <?php endforeach; ?>
+            </div>
+        </div>
+    <?php endif; ?>
+
+    <?php if ($specs): ?>
+        <div class="smc-section">
+            <h3><?= $escaper->escapeHtml(__('Technical')) ?></h3>
+            <dl class="smc-spec">
+                <?php foreach ($specs as $label => $value): ?>
+                    <div>
+                        <dt><?= $escaper->escapeHtml($label) ?></dt>
+                        <dd><?= $escaper->escapeHtml($value) ?></dd>
+                    </div>
+                <?php endforeach; ?>
+            </dl>
+        </div>
+    <?php endif; ?>
+
+    <div class="smc-section">
+        <div class="smc-panel smc-support">
+            <span class="smc-support__label"><?= $escaper->escapeHtml(__('Need a hand?')) ?></span>
+            <a href="<?= $escaper->escapeUrl($block->getDocUrl()) ?>" target="_blank" rel="noopener">
+                <i class="ri-book-2-line"></i><?= $escaper->escapeHtml(__('Documentation')) ?>
+            </a>
+            <a href="<?= $escaper->escapeUrl($block->getSupportUrl()) ?>" target="_blank" rel="noopener">
+                <i class="ri-lifebuoy-line"></i><?= $escaper->escapeHtml(__('Support')) ?>
+            </a>
+            <?php if ($repoUrl): ?>
+                <a href="<?= $escaper->escapeUrl($repoUrl) ?>" target="_blank" rel="noopener">
+                    <i class="ri-github-line"></i><?= $escaper->escapeHtml(__('Repository')) ?>
+                </a>
+            <?php endif; ?>
+            <?php if ($logUrl): ?>
+                <a href="<?= $escaper->escapeUrl($logUrl) ?>" target="_blank" rel="noopener">
+                    <i class="ri-history-line"></i><?= $escaper->escapeHtml(__('Changelog')) ?>
+                </a>
+            <?php endif; ?>
+        </div>
+    </div>
+
+    <div class="smc-section">
+        <div class="smc-colophon">
+            <div>
+                <h4><?= $escaper->escapeHtml(__('Authors')) ?></h4>
+                <?php foreach ($block->getAuthors() as $author): ?>
+                    <div class="smc-person">
+                        <b><?= $escaper->escapeHtml($author['name']) ?></b>
+                        <a href="<?= $escaper->escapeUrl($author['url']) ?>"><?= $escaper->escapeHtml($author['label']) ?></a>
+                    </div>
+                <?php endforeach; ?>
+                <?php if ($repoUrl): ?>
+                    <div class="smc-person">
+                        <span><?= $escaper->escapeHtml(__('Repository')) ?></span>
+                        <a href="<?= $escaper->escapeUrl($repoUrl) ?>" target="_blank" rel="noopener">
+                            <?= $escaper->escapeHtml(preg_replace('#^https?://#', '', $repoUrl)) ?>
+                        </a>
+                    </div>
+                <?php endif; ?>
+            </div>
+            <div>
+                <h4><?= $escaper->escapeHtml(__('Before you install on production')) ?></h4>
+                <div class="smc-caution">
+                    <i class="ri-alert-line"></i>
+                    <p><?= $escaper->escapeHtml(__('Use these modules on staging first. Keep regular backups, and verify compatibility with your Magento version, your PHP version and any third party extensions you run.')) ?></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

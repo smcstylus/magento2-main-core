@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_MainCore – Admin Routes Configuration.
+ *
+ * Declares backend routes for MainCore:
+ *   • smcmaincore/*         → primary admin controllers
+ *   • smcdummymenutitle/*   → non-clickable menu section target
+ *
+ *   • 'after="Magento_Backend"' ensures admin router is ready.
+ *   • These routes are NOT added to the menu automatically.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-main-core
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:App/etc/routes.xsd">
+        
+        
+	<router id="admin">
+		<!-- ===================================================== -->
+		<!-- MainCore primary admin route                          -->
+		<!-- URL examples:                                         -->
+		<!--   /admin_<hash>/smcmaincore/modules/index             -->
+		<!-- ===================================================== -->
+		<route id="smcmaincore" frontName="smcmaincore">
+			<module name="SMCstylus_MainCore" after="Magento_Backend"/>
+		</route>
+
+		<!-- ===================================================== -->
+		<!-- Dummy menu title route (non-clickable section anchor) -->
+		<!-- Used by menu.xml: action="smcdummymenutitle/index/index" -->
+		<!-- ===================================================== -->
+		<route id="smcdummymenutitle" frontName="smcdummymenutitle">
+			<module name="SMCstylus_MainCore" after="Magento_Backend"/>
+		</route>
+	</router>
+</config>

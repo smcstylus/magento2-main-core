@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_MainCore – Default Configuration.
+ *
+ * The registry refresh runs daily on a fresh install, before anyone saves
+ * the setting: both the select and the cron expression default to daily.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-main-core
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <smc_main_core>
+            <registry>
+                <refresh>daily</refresh>
+            </registry>
+        </smc_main_core>
+        <crontab>
+            <default>
+                <jobs>
+                    <smcstylus_maincore_registry_refresh>
+                        <schedule>
+                            <cron_expr>0 4 * * *</cron_expr>
+                        </schedule>
+                    </smcstylus_maincore_registry_refresh>
+                </jobs>
+            </default>
+        </crontab>
+    </default>
+</config>

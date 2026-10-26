@@ -1,0 +1,69 @@
+<?php
+/**
+ * SMCstylus_MainCore – Admin UI Fallback Script.
+ *
+ * Resolve fake module group title (for non-RequireJS fallback)
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-main-core
+ */
+?>
+<script>
+(function () {
+    'use strict';
+
+    function applySMCSectionHeader(ctx) {
+        ctx.querySelectorAll('a[href*="/smcdummymenutitle/index"], a[href*="/smcmenutitle/index"]').forEach(function (link) {
+            if (!link.classList.contains('smc-menu-section-title')) {
+                link.classList.add('smc-menu-section-title');
+                link.setAttribute('href', 'javascript:void(0)');
+                link.setAttribute('title', ''); // identical behavior to the RequireJS version
+                link.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    return false;
+                });
+            }
+        });
+    }
+
+    function initSMCMenuFix() {
+        const root = document.querySelector('#menu-smcstylus-root');
+        if (root) {
+            applySMCSectionHeader(root);
+            window.__SMC_MENU_FIX_APPLIED__ = true;
+        }
+
+        const target = document.querySelector('nav.admin__menu');
+        if (!target) return;
+
+        if (!window.__SMC_MENU_FIX_OBSERVER__) {
+            const observer = new MutationObserver(() => {
+                const newRoot = document.querySelector('#menu-smcstylus-root');
+                if (newRoot) {
+                    applySMCSectionHeader(newRoot);
+                    window.__SMC_MENU_FIX_APPLIED__ = true;
+                }
+            });
+            observer.observe(target, { childList: true, subtree: true });
+            window.__SMC_MENU_FIX_OBSERVER__ = observer;
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        if (!window.__SMC_MENU_FIX_APPLIED__) {
+            setTimeout(initSMCMenuFix, 500);
+        }
+    });
+
+    document.addEventListener('click', function (e) {
+        if (e.target && e.target.closest('#menu-smcstylus-root')) {
+            if (!window.__SMC_MENU_FIX_APPLIED__) {
+                initSMCMenuFix();
+            }
+        }
+    });
+})();
+</script>

@@ -1,0 +1,792 @@
+[
+  {
+    "vendor": "SMCstylus",
+    "module": "SMCstylus_MainCore",
+    "slug": "main-core",
+    "title": "Main Core",
+    "version": "1.11.0",
+    "license": "MIT",
+    "release_date": "2026-10-26",
+    "magento": {
+      "min": "2.4.5",
+      "maxTested": "2.4.6-p15",
+      "edition": [
+        "CE",
+        "EE"
+      ]
+    },
+    "php": {
+      "min": "8.1",
+      "maxTested": "8.2"
+    },
+    "requires": [],
+    "urls": {
+      "repository": "https://github.com/smcstylus/magento2-main-core",
+      "docs": "https://github.com/smcstylus/magento2-main-core#readme",
+      "changelog": "https://github.com/smcstylus/magento2-main-core/blob/main/CHANGELOG.md"
+    },
+    "assets": {
+      "icon_svg": "https://raw.githubusercontent.com/smcstylus/magento2-main-core/main/view/adminhtml/web/images/smcstylus-m2-tools.svg",
+      "icon_class": "ri-stack-line"
+    },
+    "security": {
+      "checksum_sha256": null,
+      "pgp_signature": null
+    },
+    "description": "Shared admin UI, menu root, logger manager, helpers, icon libraries (Font Awesome 4.7 and 6, Bootstrap Icons, Remix, scoped to work on any theme), SVG sanitizer, signed tokens, image, process and job services (media path guard, WebP converter, process runner, managed binary, bounded run) and remote plugin feed for SMCstylus modules."
+  },
+  {
+    "vendor": "SMCstylus",
+    "module": "SMCstylus_ProductTypeAttribute",
+    "slug": "product-type-attribute",
+    "title": "Product Type Attribute",
+    "version": "1.1.6",
+    "license": "MIT",
+    "release_date": "2026-10-19",
+    "magento": {
+      "min": "2.4.5",
+      "maxTested": "2.4.6-p15",
+      "edition": [
+        "CE",
+        "EE"
+      ]
+    },
+    "php": {
+      "min": "8.1",
+      "maxTested": "8.2"
+    },
+    "requires": [
+      "SMCstylus_MainCore>=1.8.4"
+    ],
+    "urls": {
+      "repository": "https://github.com/smcstylus/magento2-product-type-attribute",
+      "docs": "https://github.com/smcstylus/magento2-product-type-attribute#readme",
+      "changelog": "https://github.com/smcstylus/magento2-product-type-attribute/blob/main/CHANGELOG.md"
+    },
+    "assets": {
+      "icon_svg": "https://raw.githubusercontent.com/smcstylus/magento2-main-core/main/view/adminhtml/web/images/smcstylus-m2-tools.svg",
+      "icon_class": "ri-price-tag-2-line"
+    },
+    "security": {
+      "checksum_sha256": null,
+      "pgp_signature": null
+    },
+    "description": "Adds a global, optional dropdown attribute to every product attribute set and gives existing products its default option. Its code, product_type, is a column name Magento's own product import reserves, so the native import cannot update it: it is the test case for SMCstylus Native CSV Update Fix. The code, the options and the default are constants in Setup/Patch/Data/AddProductTypeAttribute.php, to change before the first setup:upgrade."
+  },
+  {
+    "vendor": "SMCstylus",
+    "module": "SMCstylus_NativeCsvUpdateFix",
+    "slug": "native-csv-update-fix",
+    "title": "Native CSV Update Fix",
+    "version": "2.1.5",
+    "license": "MIT",
+    "release_date": "2026-10-19",
+    "magento": {
+      "min": "2.4.5",
+      "maxTested": "2.4.6-p15",
+      "edition": [
+        "CE"
+      ]
+    },
+    "php": {
+      "min": "8.1",
+      "maxTested": "8.2"
+    },
+    "requires": [
+      "SMCstylus_MainCore>=1.8.4"
+    ],
+    "urls": {
+      "repository": "https://github.com/smcstylus/magento2-native-csv-update-fix",
+      "docs": "https://github.com/smcstylus/magento2-native-csv-update-fix#readme",
+      "changelog": "https://github.com/smcstylus/magento2-native-csv-update-fix/blob/main/CHANGELOG.md"
+    },
+    "assets": {
+      "icon_svg": "https://raw.githubusercontent.com/smcstylus/magento2-main-core/main/view/adminhtml/web/images/smcstylus-m2-tools.svg",
+      "icon_class": "ri-file-excel-2-line"
+    },
+    "security": {
+      "checksum_sha256": null,
+      "pgp_signature": null
+    },
+    "description": "Updates product attribute values from a CSV through column aliases, including attributes Magento's own product import cannot update, with validation, upload history, reindex and cache cleaning."
+  },
+  {
+    "vendor": "SMCstylus",
+    "module": "SMCstylus_SyncStoreImages",
+    "slug": "sync-store-images",
+    "title": "Sync Store Images",
+    "version": "1.7.5",
+    "license": "MIT",
+    "release_date": "2026-10-19",
+    "magento": {
+      "min": "2.4.5",
+      "maxTested": "2.4.6-p15",
+      "edition": [
+        "CE"
+      ]
+    },
+    "php": {
+      "min": "8.1",
+      "maxTested": "8.2"
+    },
+    "requires": [
+      "SMCstylus_MainCore>=1.8.4"
+    ],
+    "urls": {
+      "repository": "https://github.com/smcstylus/magento2-sync-store-images",
+      "docs": "https://github.com/smcstylus/magento2-sync-store-images#readme",
+      "changelog": "https://github.com/smcstylus/magento2-sync-store-images/blob/main/CHANGELOG.md"
+    },
+    "assets": {
+      "icon_svg": "https://raw.githubusercontent.com/smcstylus/magento2-main-core/main/view/adminhtml/web/images/smcstylus-m2-tools.svg",
+      "icon_class": "ri-image-2-line"
+    },
+    "security": {
+      "checksum_sha256": null,
+      "pgp_signature": null
+    },
+    "description": "Syncs a product's images and image roles across store views from the product edit page: Default Values dictate, updated first when you work on a store view, then copied to the store views you pick."
+  },
+  {
+    "vendor": "SMCstylus",
+    "module": "SMCstylus_ProductFilters",
+    "slug": "product-filters",
+    "title": "Product Filters",
+    "version": "1.2.6",
+    "license": "MIT",
+    "release_date": "2026-10-19",
+    "magento": {
+      "min": "2.4.5",
+      "maxTested": "2.4.6-p15",
+      "edition": [
+        "CE",
+        "EE"
+      ]
+    },
+    "php": {
+      "min": "8.1",
+      "maxTested": "8.2"
+    },
+    "requires": [
+      "SMCstylus_MainCore>=1.8.4"
+    ],
+    "urls": {
+      "repository": "https://github.com/smcstylus/magento2-product-filters",
+      "docs": "https://github.com/smcstylus/magento2-product-filters#readme",
+      "changelog": "https://github.com/smcstylus/magento2-product-filters/blob/main/CHANGELOG.md"
+    },
+    "assets": {
+      "icon_svg": "https://raw.githubusercontent.com/smcstylus/magento2-main-core/main/view/adminhtml/web/images/smcstylus-m2-tools.svg",
+      "icon_class": "ri-filter-3-line"
+    },
+    "security": {
+      "checksum_sha256": null,
+      "pgp_signature": null
+    },
+    "description": "Adds a Categories filter (every category, active or not) and a Categories column with tooltip to the admin product grid, without joins or GROUP BY on the grid query."
+  },
+  {
+    "vendor": "SMCstylus",
+    "module": "SMCstylus_ProductShortcodes",
+    "slug": "product-shortcodes",
+    "title": "Product Shortcodes",
+    "version": "1.2.5",
+    "license": "MIT",
+    "release_date": "2026-10-19",
+    "magento": {
+      "min": "2.4.5",
+      "maxTested": "2.4.6-p15",
+      "edition": [
+        "CE",
+        "EE"
+      ]
+    },
+    "php": {
+      "min": "8.1",
+      "maxTested": "8.2"
+    },
+    "requires": [
+      "SMCstylus_MainCore>=1.8.4"
+    ],
+    "urls": {
+      "repository": "https://github.com/smcstylus/magento2-product-shortcodes",
+      "docs": "https://github.com/smcstylus/magento2-product-shortcodes#readme",
+      "changelog": "https://github.com/smcstylus/magento2-product-shortcodes/blob/main/CHANGELOG.md"
+    },
+    "assets": {
+      "icon_svg": "https://raw.githubusercontent.com/smcstylus/magento2-main-core/main/view/adminhtml/web/images/smcstylus-m2-tools.svg",
+      "icon_class": "ri-code-box-line"
+    },
+    "security": {
+      "checksum_sha256": null,
+      "pgp_signature": null
+    },
+    "description": "Shortcodes in product descriptions and short descriptions: identity, prices (with VAT by Magento's tax rules), weights, storefront-visible attributes and conditional blocks, all HTML-escaped."
+  },
+  {
+    "vendor": "SMCstylus",
+    "module": "SMCstylus_AdminPreviewLink",
+    "slug": "admin-preview-link",
+    "title": "Admin Preview Link",
+    "version": "1.4.5",
+    "license": "MIT",
+    "release_date": "2026-10-19",
+    "magento": {
+      "min": "2.4.5",
+      "maxTested": "2.4.6-p15",
+      "edition": [
+        "CE",
+        "EE"
+      ]
+    },
+    "php": {
+      "min": "8.1",
+      "maxTested": "8.2"
+    },
+    "requires": [
+      "SMCstylus_MainCore>=1.8.4"
+    ],
+    "urls": {
+      "repository": "https://github.com/smcstylus/magento2-admin-preview-link",
+      "docs": "https://github.com/smcstylus/magento2-admin-preview-link#readme",
+      "changelog": "https://github.com/smcstylus/magento2-admin-preview-link/blob/main/CHANGELOG.md"
+    },
+    "assets": {
+      "icon_svg": "https://raw.githubusercontent.com/smcstylus/magento2-main-core/main/view/adminhtml/web/images/smcstylus-m2-tools.svg",
+      "icon_class": "ri-eye-line"
+    },
+    "security": {
+      "checksum_sha256": null,
+      "pgp_signature": null
+    },
+    "description": "Adds a store-aware 'Preview Page' button on product edit and a Preview column in the admin product grid. Links only pages the storefront shows, from the product's URL rewrite; variants open on their parent with their options preselected."
+  },
+  {
+    "vendor": "SMCstylus",
+    "module": "SMCstylus_Blog",
+    "slug": "blog-on-steroids",
+    "title": "Blog on Steroids",
+    "version": "3.50.8",
+    "license": "MIT",
+    "release_date": "2026-10-26",
+    "magento": {
+      "min": "2.4.5",
+      "maxTested": "2.4.6-p15",
+      "edition": [
+        "CE",
+        "EE"
+      ]
+    },
+    "php": {
+      "min": "8.1",
+      "maxTested": "8.2"
+    },
+    "requires": [
+      "SMCstylus_MainCore>=1.8.9"
+    ],
+    "urls": {
+      "repository": "https://github.com/smcstylus/magento2-blog-on-steroids",
+      "docs": "https://github.com/smcstylus/magento2-blog-on-steroids#readme",
+      "changelog": "https://github.com/smcstylus/magento2-blog-on-steroids/blob/main/CHANGELOG.md"
+    },
+    "assets": {
+      "icon_svg": "https://raw.githubusercontent.com/smcstylus/magento2-main-core/main/view/adminhtml/web/images/smcstylus-m2-tools.svg",
+      "icon_class": "ri-article-line"
+    },
+    "security": {
+      "checksum_sha256": null,
+      "pgp_signature": null
+    },
+    "description": "Magento 2 blog with store-aware posts and taxonomy, revisions, native or Disqus comments, helpful votes, share buttons, articles about a product, RSS, widgets, a key-protected REST API and importers from WordPress, AheadWorks, MageFan and Mageplaza."
+  },
+  {
+    "vendor": "SMCstylus",
+    "module": "SMCstylus_TabManager",
+    "slug": "tab-manager",
+    "title": "Tab Manager",
+    "version": "2.7.0",
+    "license": "MIT",
+    "release_date": "2026-10-22",
+    "magento": {
+      "min": "2.4.5",
+      "maxTested": "2.4.6-p15",
+      "edition": [
+        "CE",
+        "EE"
+      ]
+    },
+    "php": {
+      "min": "8.1",
+      "maxTested": "8.2"
+    },
+    "requires": [
+      "SMCstylus_MainCore>=1.8.9"
+    ],
+    "urls": {
+      "repository": "https://github.com/smcstylus/magento2-tab-manager",
+      "docs": "https://github.com/smcstylus/magento2-tab-manager#readme",
+      "changelog": "https://github.com/smcstylus/magento2-tab-manager/blob/main/CHANGELOG.md"
+    },
+    "assets": {
+      "icon_svg": "https://raw.githubusercontent.com/smcstylus/magento2-main-core/main/view/adminhtml/web/images/smcstylus-m2-tools.svg",
+      "icon_class": "ri-layout-row-line"
+    },
+    "security": {
+      "checksum_sha256": null,
+      "pgp_signature": null
+    },
+    "description": "Manages product page tabs (text/WYSIWYG with widget directives, CMS blocks, existing theme tabs) with per-store-view titles and content, and per-tab display conditions by category, attribute, product type, SKU and customer group."
+  },
+  {
+    "vendor": "SMCstylus",
+    "module": "SMCstylus_FacadeCalculator",
+    "slug": "facade-calculator",
+    "title": "Facade Calculator",
+    "version": "1.4.6",
+    "license": "MIT",
+    "release_date": "2026-10-19",
+    "magento": {
+      "min": "2.4.5",
+      "maxTested": "2.4.6-p15",
+      "edition": [
+        "CE",
+        "EE"
+      ]
+    },
+    "php": {
+      "min": "8.1",
+      "maxTested": "8.2"
+    },
+    "requires": [
+      "SMCstylus_MainCore>=1.8.4"
+    ],
+    "urls": {
+      "repository": "https://github.com/smcstylus/magento2-facade-calculator",
+      "docs": "https://smcstylus.com/docs/magento/modules/facade-calculator",
+      "changelog": "https://smcstylus.com/changelog/magento/modules/facade-calculator"
+    },
+    "assets": {
+      "icon_svg": "https://raw.githubusercontent.com/smcstylus/magento2-main-core/main/view/adminhtml/web/images/smcstylus-m2-tools.svg",
+      "icon_class": "ri-calculator-line"
+    },
+    "security": {
+      "checksum_sha256": null,
+      "pgp_signature": null
+    },
+    "description": "Magento adapter for a facade material calculator API. Renders the calculator inside any CMS content while the API key never leaves the server."
+  },
+  {
+    "vendor": "SMCstylus",
+    "module": "SMCstylus_GuestVatCheckout",
+    "slug": "guest-vat-checkout",
+    "title": "Guest VAT Checkout",
+    "version": "1.2.7",
+    "license": "MIT",
+    "release_date": "2026-10-26",
+    "magento": {
+      "min": "2.4.5",
+      "maxTested": "2.4.6-p15",
+      "edition": [
+        "CE",
+        "EE"
+      ]
+    },
+    "php": {
+      "min": "8.1",
+      "maxTested": "8.2"
+    },
+    "requires": [
+      "SMCstylus_MainCore>=1.8.4"
+    ],
+    "urls": {
+      "repository": "https://github.com/smcstylus/magento2-guest-vat-checkout",
+      "docs": "https://github.com/smcstylus/magento2-guest-vat-checkout#readme",
+      "changelog": "https://github.com/smcstylus/magento2-guest-vat-checkout/blob/main/CHANGELOG.md"
+    },
+    "assets": {
+      "icon_svg": "https://raw.githubusercontent.com/smcstylus/magento2-main-core/main/view/adminhtml/web/images/smcstylus-m2-tools.svg",
+      "icon_class": "ri-percent-line"
+    },
+    "security": {
+      "checksum_sha256": null,
+      "pgp_signature": null
+    },
+    "description": "Keeps guest billing and delivery VAT state aligned safely, and blocks payment before authorization when an entered VAT ID fails validation or the optional country-match rule is violated."
+  },
+  {
+    "vendor": "SMCstylus",
+    "module": "SMCstylus_CompanyNameNormalizer",
+    "slug": "company-name-normalizer",
+    "title": "Company Name Normalizer",
+    "version": "1.1.7",
+    "license": "MIT",
+    "release_date": "2026-10-26",
+    "magento": {
+      "min": "2.4.5",
+      "maxTested": "2.4.6-p15",
+      "edition": [
+        "CE",
+        "EE"
+      ]
+    },
+    "php": {
+      "min": "8.1",
+      "maxTested": "8.2"
+    },
+    "requires": [
+      "SMCstylus_MainCore>=1.8.4"
+    ],
+    "urls": {
+      "repository": "https://github.com/smcstylus/magento2-company-name-normalizer",
+      "docs": "https://github.com/smcstylus/magento2-company-name-normalizer#readme",
+      "changelog": "https://github.com/smcstylus/magento2-company-name-normalizer/blob/main/CHANGELOG.md"
+    },
+    "assets": {
+      "icon_svg": "https://raw.githubusercontent.com/smcstylus/magento2-main-core/main/view/adminhtml/web/images/smcstylus-m2-tools.svg",
+      "icon_class": "ri-text-direction-l"
+    },
+    "security": {
+      "checksum_sha256": null,
+      "pgp_signature": null
+    },
+    "description": "Removes configured leading legal-form prefixes, such as SC, from checkout company names immediately before Magento persists quote and order addresses."
+  },
+  {
+    "vendor": "SMCstylus",
+    "module": "SMCstylus_PostcodeNormalizer",
+    "slug": "postcode-normalizer",
+    "title": "Postcode Normalizer",
+    "version": "1.0.5",
+    "license": "MIT",
+    "release_date": "2026-10-26",
+    "magento": {
+      "min": "2.4.5",
+      "maxTested": "2.4.6-p15",
+      "edition": [
+        "CE",
+        "EE"
+      ]
+    },
+    "php": {
+      "min": "8.1",
+      "maxTested": "8.2"
+    },
+    "requires": [
+      "SMCstylus_MainCore>=1.8.4"
+    ],
+    "urls": {
+      "repository": "https://github.com/smcstylus/magento2-postcode-normalizer",
+      "docs": "https://github.com/smcstylus/magento2-postcode-normalizer#readme",
+      "changelog": "https://github.com/smcstylus/magento2-postcode-normalizer/blob/main/CHANGELOG.md"
+    },
+    "assets": {
+      "icon_svg": "https://raw.githubusercontent.com/smcstylus/magento2-main-core/main/view/adminhtml/web/images/smcstylus-m2-tools.svg",
+      "icon_class": "ri-map-2-line"
+    },
+    "security": {
+      "checksum_sha256": null,
+      "pgp_signature": null
+    },
+    "description": "Cleans checkout postcodes (symbols such as *, non-Latin digits, dashes, spacing, letter case) and rejects, on the address step, a postcode a payment gateway such as Braintree would refuse; Strict, Standard and Clean-only modes."
+  },
+  {
+    "vendor": "SMCstylus",
+    "module": "SMCstylus_StagingBridge",
+    "slug": "staging-bridge",
+    "title": "Staging Bridge",
+    "version": "1.2.6",
+    "license": "MIT",
+    "release_date": "2026-10-19",
+    "magento": {
+      "min": "2.4.5",
+      "maxTested": "2.4.6-p15",
+      "edition": [
+        "CE",
+        "EE"
+      ]
+    },
+    "php": {
+      "min": "8.1",
+      "maxTested": "8.2"
+    },
+    "requires": [
+      "SMCstylus_MainCore>=1.8.4"
+    ],
+    "urls": {
+      "repository": "https://github.com/smcstylus/magento2-staging-bridge",
+      "docs": "https://github.com/smcstylus/magento2-staging-bridge#readme",
+      "changelog": "https://github.com/smcstylus/magento2-staging-bridge/blob/main/CHANGELOG.md"
+    },
+    "assets": {
+      "icon_svg": "https://raw.githubusercontent.com/smcstylus/magento2-main-core/main/view/adminhtml/web/images/smcstylus-m2-tools.svg",
+      "icon_class": "ri-links-line"
+    },
+    "security": {
+      "checksum_sha256": null,
+      "pgp_signature": null
+    },
+    "description": "Lets a Magento staging container reach neighbouring local services published under the reserved .localhost TLD, without weakening TLS. Development/staging only."
+  },
+  {
+    "vendor": "SMCstylus",
+    "module": "SMCstylus_IcuCalendarFix",
+    "slug": "icu-calendar-fix",
+    "title": "ICU Calendar Fix",
+    "version": "1.0.0",
+    "license": "MIT",
+    "release_date": "2026-10-20",
+    "magento": {
+      "min": "2.4.6",
+      "maxTested": "2.4.6-p15",
+      "edition": [
+        "CE",
+        "EE"
+      ]
+    },
+    "php": {
+      "min": "8.1",
+      "maxTested": "8.5"
+    },
+    "requires": [
+      "SMCstylus_MainCore>=1.8.4"
+    ],
+    "urls": {
+      "repository": "https://github.com/smcstylus/magento2-icu-calendar-fix",
+      "docs": "https://github.com/smcstylus/magento2-icu-calendar-fix#readme",
+      "changelog": "https://github.com/smcstylus/magento2-icu-calendar-fix/blob/main/CHANGELOG.md"
+    },
+    "assets": {
+      "icon_svg": "https://raw.githubusercontent.com/smcstylus/magento2-main-core/main/view/adminhtml/web/images/smcstylus-m2-tools.svg",
+      "icon_class": "ri-calendar-check-line"
+    },
+    "security": {
+      "checksum_sha256": null,
+      "pgp_signature": null
+    },
+    "description": "Keeps the calendar working on Magento 2.4.6 – 2.4.7 with ICU 72 or newer, where most locales no longer carry the AM/PM markers Magento reads unguarded; steps aside where Magento already has the fallback."
+  },
+  {
+    "vendor": "SMCstylus",
+    "module": "SMCstylus_CspManager",
+    "slug": "csp-manager",
+    "title": "CSP Manager",
+    "version": "1.0.1",
+    "license": "MIT",
+    "release_date": "2026-10-26",
+    "magento": {
+      "min": "2.4.6",
+      "maxTested": "2.4.6-p15",
+      "edition": [
+        "CE",
+        "EE"
+      ]
+    },
+    "php": {
+      "min": "8.1",
+      "maxTested": "8.5"
+    },
+    "requires": [
+      "SMCstylus_MainCore>=1.8.4"
+    ],
+    "urls": {
+      "repository": "https://github.com/smcstylus/magento2-csp-manager",
+      "docs": "https://github.com/smcstylus/magento2-csp-manager#readme",
+      "changelog": "https://github.com/smcstylus/magento2-csp-manager/blob/main/CHANGELOG.md"
+    },
+    "assets": {
+      "icon_svg": "https://raw.githubusercontent.com/smcstylus/magento2-main-core/main/view/adminhtml/web/images/smcstylus-m2-tools.svg",
+      "icon_class": "ri-shield-keyhole-line"
+    },
+    "security": {
+      "checksum_sha256": null,
+      "pgp_signature": null
+    },
+    "description": "Content Security Policy hosts as services you tick and edit in the admin: a library of about 80 known services, custom services, store view limits, and a list of what browsers report as blocked, allowed in one click."
+  },
+  {
+    "vendor": "SMCstylus",
+    "module": "SMCstylus_MegaMenu",
+    "slug": "mega-menu",
+    "title": "Mega Menu",
+    "version": "1.0.1",
+    "license": "MIT",
+    "release_date": "2026-10-26",
+    "magento": {
+      "min": "2.4.6",
+      "maxTested": "2.4.6-p15",
+      "edition": [
+        "CE",
+        "EE"
+      ]
+    },
+    "php": {
+      "min": "8.1",
+      "maxTested": "8.5"
+    },
+    "requires": [
+      "SMCstylus_MainCore>=1.8.9"
+    ],
+    "urls": {
+      "repository": "https://github.com/smcstylus/magento2-mega-menu",
+      "docs": "https://github.com/smcstylus/magento2-mega-menu#readme",
+      "changelog": "https://github.com/smcstylus/magento2-mega-menu/blob/main/CHANGELOG.md"
+    },
+    "assets": {
+      "icon_svg": "https://raw.githubusercontent.com/smcstylus/magento2-main-core/main/view/adminhtml/web/images/smcstylus-m2-tools.svg",
+      "icon_class": "ri-layout-top-2-line"
+    },
+    "security": {
+      "checksum_sha256": null,
+      "pgp_signature": null
+    },
+    "description": "A mega menu for the storefront, built and edited from the admin: panels with columns, sub-categories, tabs, HTML, category images, products and banners, icons from Main Core's isolated libraries or uploads, badges and schedules, preview, an import of the Ves Mega Menu and a switch per store view. No Bootstrap dependency."
+  },
+  {
+    "vendor": "SMCstylus",
+    "module": "SMCstylus_GeoIPRedirect",
+    "slug": "geoip-redirect",
+    "title": "GeoIP Redirect",
+    "version": "1.0.1",
+    "license": "MIT",
+    "release_date": "2026-10-25",
+    "magento": {
+      "min": "2.4.6",
+      "maxTested": "2.4.6-p15",
+      "edition": [
+        "CE",
+        "EE"
+      ]
+    },
+    "php": {
+      "min": "8.1",
+      "maxTested": "8.1"
+    },
+    "requires": [
+      "SMCstylus_MainCore>=1.8.4"
+    ],
+    "urls": {
+      "repository": "https://github.com/smcstylus/magento2-geoip-redirect",
+      "docs": "https://github.com/smcstylus/magento2-geoip-redirect#readme",
+      "changelog": "https://github.com/smcstylus/magento2-geoip-redirect/blob/main/CHANGELOG.md"
+    },
+    "assets": {
+      "icon_class": "ri-earth-line"
+    },
+    "security": {
+      "checksum_sha256": null,
+      "pgp_signature": null
+    },
+    "description": "Independent country redirects for Magento 2 with local MaxMind updates and privacy-friendly statistics."
+  },
+  {
+    "vendor": "SMCstylus",
+    "module": "SMCstylus_GoogleTagManager",
+    "slug": "google-tag-manager",
+    "title": "Google Tag Manager",
+    "version": "1.0.2",
+    "license": "MIT",
+    "release_date": "2026-10-26",
+    "magento": {
+      "min": "2.4.6",
+      "maxTested": "2.4.6-p15",
+      "edition": [
+        "CE",
+        "EE"
+      ]
+    },
+    "php": {
+      "min": "8.1",
+      "maxTested": "8.1"
+    },
+    "requires": [
+      "SMCstylus_MainCore>=1.8.4"
+    ],
+    "urls": {
+      "repository": "https://github.com/smcstylus/magento2-google-tag-manager",
+      "docs": "https://github.com/smcstylus/magento2-google-tag-manager#readme",
+      "changelog": "https://github.com/smcstylus/magento2-google-tag-manager/blob/main/CHANGELOG.md"
+    },
+    "assets": {
+      "icon_class": "ri-price-tag-3-line"
+    },
+    "security": {
+      "checksum_sha256": null,
+      "pgp_signature": null
+    },
+    "description": "GTM and ecommerce tracking for Magento 2 with explicit consent integration and lightweight storefront events."
+  },
+  {
+    "vendor": "SMCstylus",
+    "module": "SMCstylus_Webp",
+    "slug": "webp",
+    "title": "WebP",
+    "version": "1.0.5",
+    "license": "MIT",
+    "release_date": "2026-10-26",
+    "magento": {
+      "min": "2.4.6",
+      "maxTested": "2.4.6-p15",
+      "edition": [
+        "CE",
+        "EE"
+      ]
+    },
+    "php": {
+      "min": "8.1",
+      "maxTested": "8.5"
+    },
+    "requires": [
+      "SMCstylus_MainCore>=1.10.0"
+    ],
+    "urls": {
+      "repository": "https://github.com/smcstylus/magento2-webp",
+      "docs": "https://github.com/smcstylus/magento2-webp#readme",
+      "changelog": "https://github.com/smcstylus/magento2-webp/blob/main/CHANGELOG.md"
+    },
+    "assets": {
+      "icon_class": "ri-image-line"
+    },
+    "security": {
+      "checksum_sha256": null,
+      "pgp_signature": null
+    },
+    "description": "Serves the images of pub/media as WebP through a picture element, converted by a background job so that no page is slowed down, with the original image kept as the fallback."
+  },
+  {
+    "vendor": "SMCstylus",
+    "module": "SMCstylus_GoogleCaptcha",
+    "slug": "google-captcha",
+    "title": "Google Captcha",
+    "version": "1.0.1",
+    "license": "MIT",
+    "release_date": "2026-10-26",
+    "magento": {
+      "min": "2.4.6",
+      "maxTested": "2.4.6-p15",
+      "edition": [
+        "CE",
+        "EE"
+      ]
+    },
+    "php": {
+      "min": "8.1",
+      "maxTested": "8.1"
+    },
+    "requires": [
+      "SMCstylus_MainCore>=1.8.4"
+    ],
+    "urls": {
+      "repository": "https://github.com/smcstylus/magento2-google-captcha",
+      "docs": "https://github.com/smcstylus/magento2-google-captcha#readme",
+      "changelog": "https://github.com/smcstylus/magento2-google-captcha/blob/main/CHANGELOG.md"
+    },
+    "assets": {
+      "icon_class": "ri-robot-2-line"
+    },
+    "security": {
+      "checksum_sha256": null,
+      "pgp_signature": null
+    },
+    "description": "Google reCAPTCHA protection for Magento forms, checkout and custom endpoints."
+  }
+]

@@ -1,0 +1,40 @@
+/**
+ * SMCstylus_MainCore – Stores > Configuration navigation for the SMCstylus tab.
+ *
+ * Styles the collapsible group that config-nav.js builds for a module with more than one section.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-main-core
+ */
+.smc-config-tab .smc-nav-group__toggle {
+    background: none;
+    border: 0;
+    cursor: pointer;
+    display: block;
+    text-align: left;
+    width: 100%;
+}
+.smc-config-tab .smc-nav-group__toggle::after {
+    content: '';
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    display: inline-block;
+    margin-left: .6em;
+    padding: 2.5px;
+    transform: rotate(45deg) translateY(-3px);
+    transition: transform .2s;
+}
+.smc-config-tab .smc-nav-group._open > .smc-nav-group__toggle::after {
+    transform: rotate(-135deg) translateY(-1px);
+}
+.smc-config-tab .smc-nav-group__items {
+    display: none;
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 1.2em;
+}
+.smc-config-tab .smc-nav-group._open > .smc-nav-group__items {
+    display: block;
+}

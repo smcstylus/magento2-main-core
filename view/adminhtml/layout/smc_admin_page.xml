@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_MainCore – Shared admin page assets.
+ *
+ * Include this handle from any SMCstylus admin page that uses the
+ * shared About, Help or Modules layouts:
+ *
+ *   <update handle="smc_admin_page"/>
+ *
+ * It brings the Remix Icon font and the shared page styling, so a
+ * module never has to ship its own copy of either.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-main-core
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <css src="SMCstylus_MainCore::css/remixicon.css"/>
+        <css src="SMCstylus_MainCore::css/admin-pages.css"/>
+    </head>
+</page>

@@ -1,0 +1,247 @@
+# Changelog
+
+## [1.11.0] - 2026-10-26
+
+### Changed
+
+- Stores > Configuration: the SMCstylus tab lists its sections alphabetically, and a module with more than one settings page (sections labelled `Module — Page`) shows them as one collapsible group. The section label no longer repeats "SMCstylus" (the tab already says it).
+
+## [1.10.1] - 2026-10-25
+
+### Added
+
+- **An installed module brings its own icon to the SMCstylus Modules page**: `composer.json` `extra.smcstylus.icon_class` (a Remix Icon class list, the same rule as the registry's `assets.icon_class`: `^[a-z0-9][a-z0-9 _-]{0,63}$`, otherwise ignored with a warning). The card icon is now the module's own, then the registry's `assets.icon_class`, then the built-in list, then `ri-puzzle-line`, so a module missing from the registry snapshot no longer shows the puzzle. `ModuleMeta::getComposerMeta()` returns the raw `icon_class`; `Modules::getInstalledModules()` returns it validated; `PluginFeed::ICON_CLASS_PATTERN` is now public. Main Core declares `ri-stack-line`. Self-check: `Test/check-module-icons.php`.
+- Help and README document the field for module authors.
+
+### Changed
+
+- The HTTP client's User-Agent carries 1.10.1.
+- Registry: the bundled snapshot is the current one: GeoIP Redirect 1.0.1, Google Tag Manager 1.0.1 and WebP 1.0.1 with their icons; Main Core is 1.10.1.
+
+## [1.10.0] - 2026-10-25
+
+### Added
+
+- **`LoggerManager::once($channel, $level, $key, $message, $context)`** logs a message once per key and per process, so a loop over many bad records cannot flood a log; at most 50 keys per channel are remembered, beyond that nothing more is logged. Returns true when the message was passed to the logger. Self-check: `Test/check-logger-once.php`.
+- **`Model\Image\MediaPathGuard`**, the shared contract for public media images: `isValidRelative()` (plain png/jpeg/webp path outside the private roots, string check only), `confine()` (real path of an existing file inside `pub/media`, no symlink out of it, no private root, no hidden segment; null otherwise) and `inspect()` (type, width, height and bytes from the header, null above 6000 px a side or 36 MP). Self-check: `Test/check-media-path-guard.php`.
+- **`Model\Process\Runner`**: `run($argv, $timeoutSeconds, $cwd)` runs one child process from an argument list (no shell, fixed PATH, `nice -n 19`, 1 MB cap per stream, SIGKILL at the deadline) and returns `exit`, `stdout`, `stderr` and `timedOut`; `isAvailable()` says whether `proc_open` is allowed. Self-check: `Test/check-process-runner.php`.
+- **`Model\Image\WebpConverter`** (with `ConvertResult`, `Encoder\Cwebp`, `Encoder\Gd`): `convert($sourceAbs, $targetAbs, $quality, $cwebpBinary)` writes a WebP copy of a JPEG or PNG (quality clamped to 40-95, sides up to 16383 px) with cwebp when a binary is given, otherwise with GD (memory estimate checked first); the copy goes to a temporary file, must be a valid WebP under 95 % of the source and is then renamed into place. `ConvertResult::$status` is done, not_smaller, refused or failed. Self-check: `Test/check-webp-converter.php`.
+- **`Model\Process\ManagedBinary`** (with `InstallResult`): `locate()` returns the first usable binary (executable system candidate, else a managed or custom path whose SHA-256 matches; never one that resolves under `pub/` or `vendor/`); `install()` tries pinned candidates in order, downloads with a size cap, verifies the tarball and binary SHA-256, runs the caller's self-test on a staged copy and only then replaces the target, which must be under `var/smcstylus/`; a failed candidate leaves nothing behind. Self-check: `Test/check-managed-binary.php`.
+- **`Model\Job\BoundedRun`** (with `RunSummary`): `execute($lockName, $budgetSeconds, $claimBatch, $processItem, $preflight, $onFailure)` is a time-boxed batch loop under a Magento lock; an item that throws is counted and reported to `$onFailure` without stopping the run; `RunSummary::$stoppedBy` is lock, budget, preflight or empty. Self-check: `Test/check-bounded-run.php`.
+- **`Model\Fs\DiskFreeGuard`**: `hasAtLeastMb($path, $mb)` says whether a path has at least that much free disk space. Self-check: `Test/check-bounded-run.php`.
+- Help and README: a section "Services for other modules" (translated in Romanian, French, German and Italian).
+
+### Changed
+
+- `CachedResizer` takes its path rules and size caps from `MediaPathGuard` (one contract for every module; hidden folders are now refused and `@` is accepted in a file name, as in Magento's own `name@2x.png`) and logs a refusal through `LoggerManager::once()`. Its constructor takes the guard as a fifth argument, so `generated/code/SMCstylus/MainCore/Model/Image` must be cleared after the upgrade (`setup:di:compile` does).
+- The HTTP client's User-Agent carries 1.10.0.
+- Registry: the bundled snapshot also lists GeoIP Redirect 1.0.0 (needs Main Core 1.8.4).
+
+## [1.9.0] - 2026-10-25
+
+### Added
+
+- **The module registry is served from the public `repo-status` repository**: `PluginFeed` downloads `https://raw.githubusercontent.com/smcstylus/repo-status/main/magento2/smcstylus_magento_modules.json` first (then `smcstylus.com`), so a new module or a new version shows on the **SMCstylus Modules** and About pages without a Main Core release.
+- **Offline fallback to the last downloaded copy**: when no remote source answers, the cached `var/smcstylus/maincore/plugin_feed.json` is served whatever its age, unless the copy bundled with the module records a newer Main Core version (the snapshot shipped by an upgrade beats a cache written before it) or there is no cache at all. Whichever is served is saved as the cache again, so the remote is retried once per 15 minutes, not on every page view.
+- `PluginFeed::refresh()` downloads the registry and saves the local copy; it runs at every `setup:upgrade` (`Setup/RecurringData`, best effort, never fails the upgrade) and from the cron job `smcstylus_maincore_registry_refresh` (`Cron/RegistryRefresh`).
+- **Settings**: `Stores > Configuration > SMCstylus > SMCstylus Main Core > Module registry > Refresh Schedule`, daily (04:00, the default on a fresh install), weekly (Sunday 04:00) or off; off leaves the job unscheduled. ACL `SMCstylus_MainCore::config`, menu entry **Settings** under About SMCstylus.
+- Registry entries may carry `assets.icon_class` (a Remix Icon class); the **SMCstylus Modules** page uses it for the card icon before its own list, so a new module brings its icon with its registry entry.
+
+### Changed
+
+- The bundled `etc/smcstylus_magento_modules.json` is the `repo-status` list (same 17 modules, now with `icon_class`); the old `magento2-main-core` raw URL is no longer a remote source.
+- Each remote source is tried once per request with the 7 s timeout (no retry), so a refresh costs at most 14 s even when both are down.
+- The **Refresh** button of the SMCstylus Modules page downloads the registry again instead of only reloading the page.
+- The HTTP client's User-Agent carries 1.9.0.
+- Help and README describe the module registry: source, local copy, refresh schedule, behaviour offline.
+- Registry: Tab Manager 2.7.0 recorded (icons from the isolated libraries of this module; needs Main Core 1.8.9).
+- Registry: Blog on Steroids 3.50.7 recorded (uses `SignedToken` and `CachedResizer` from this module).
+- Changelog text translated into English.
+
+## [1.8.9] - 2026-10-22
+
+### Added
+
+- **SVG sanitizer** for any module that accepts SVG uploads (`SMCstylus\MainCore\Model\Security\SvgSanitizer::clean()`): only a fixed list of drawing elements and attributes is kept and the file is re-serialised from the DOM. Scripts, `foreignObject`, `style` elements, event handlers, links other than `#id`, attribute values that call any function other than `url(#id)`, `rgb()`/`rgba()`/`hsl()`/`hsla()` or a transform (so no external `url(...)`, `image-set()`, `image()`, `src()`, `cross-fade()`, `element()` or `expression()`) or that hold a CSS escape or comment, comments and processing instructions are removed; a DOCTYPE (XXE, billion laughs), input over 200 KB, non-UTF-8 text and anything that is not an SVG are refused. Self-check: `Test/check-svg-sanitizer.php`.
+- The icon browser of `js/form-widgets` can be used by any field, not only `#icon_class`: `widgets.iconBrowser(config, onPick)` returns the function that opens it. The `#icon_class` picker works as before.
+- **Signed tokens** for any module that hands out a value and gets it back (signed links, short-lived tokens): `SMCstylus\MainCore\Model\Security\SignedToken::sign($purpose, $payload)` / `verify(...)`, HMAC-SHA256 with a key per purpose derived from the install's crypt key (a multi-line, rotated key is used whole), compared in constant time. Without a crypt key or a purpose nothing is signed (`sign()` throws) and nothing verifies. Self-check: `Test/check-signed-token.php`.
+- **Icon libraries that work on any theme**, in `view/base/web/icons/`: Font Awesome 4.7 (786 classes with aliases, from the module's own copy), Font Awesome Free 6.7.2 in three stylesheets, solid (1962), regular (254) and brands (530), and Bootstrap Icons 1.13.2 (2078), next to Remix Icon. Each stylesheet renames its font family and puts every rule under its own class with two-class glyph rules (`smc-fa47 fa-cart-plus`, `smc-fa6s fa-house`, `smc-fa6r fa-heart`, `smc-fa6b fa-github`, `smc-bi bi-cart`), so a theme's Font Awesome 4/5/6 or Bootstrap 4/5 and Bootstrap Icons of any version can neither change these icons nor be changed by them (the glyph's family, weight and style are `!important` on the pseudo-element); fonts are the upstream woff2 files, unmodified. Licences: Font Awesome 4.7 font SIL OFL 1.1, CSS MIT; Font Awesome Free icons CC BY 4.0, fonts SIL OFL 1.1, code MIT (attribution kept in each stylesheet, `LICENSE.txt` shipped); Bootstrap Icons MIT; sources and versions in `icons/NOTICE.txt`. The stylesheets are generated by `tools/build-scoped-icons.php` from the npm packages `@fortawesome/fontawesome-free@6.7.2` and `bootstrap-icons@1.13.2` (read as data, no package script run) and are reproducible. Self-check: `Test/check-icon-libraries.php`.
+- `IconFontProvider` lists those libraries for an icon browser (`getLibraries()`: label, stylesheet, glyphs and the value to store), validates a value against the glyph list of its library (`libraryOf()`), names the stylesheets a set of values needs, Font Awesome 6 brands only when a brands icon is used (`cssAssets()`), and maps a legacy Font Awesome value (`fa fa-x` or `fa-x`) to the scoped Font Awesome 4.7 (`fromLegacy()`). `getFontLibraries()` and `isRemixIcon()` are unchanged, so the `#icon_class` picker (Tab Manager) keeps offering Remix and the theme's own fonts with the values it stores today.
+- **Cached image resizer** for any module (`SMCstylus\MainCore\Model\Image\CachedResizer::resize($mediaPath, $width, $height, $cacheDir)`): shrinks an image under pub/media into the caller's own cache directory (`<cache dir>/<w>x<h>/<path>`) with Magento's image adapter, keeping the aspect ratio and never enlarging, and returns `url`, `width`, `height` (or null on any failure, so the caller can show a placeholder). The source must be a plain relative media path (no `..`, no scheme, no symlink out of pub/media), and its declared size is checked (6000 x 6000 px and 36 MP at most) before any pixel is decoded. Magento's private media roots (`customer`, `customer_address`, `downloadable`, `custom_options`, `import`, `tmp`, `captcha`) and hidden folders are never published; GIF sources are refused (the header size does not bound a GIF decode); copies are written to a temporary file and renamed; a refusal other than a missing file is logged once per path. A cached copy older than its source is rebuilt. Self-check: `Test/check-cached-resizer.php`.
+
+### Changed
+
+- The module catalogue lists Mega Menu 1.0.0 (2026-10-22), a new module (needs Main Core 1.8.9), and the **SMCstylus Modules** page shows it with its menu-bar icon.
+- The SVG sanitizer's messages are translated in Romanian, French, German and Italian.
+- The HTTP client's User-Agent carries 1.8.9.
+- The icon browser draws at most 200 icons at a time with a **Show more** button, filtered by library, instead of every class of every library on open.
+- Help and README describe the icon libraries, the SVG sanitizer and signed tokens.
+
+## [1.8.8] - 2026-10-20
+
+### Changed
+
+- The SMCstylus Modules page shows CSP Manager with its shield icon, the one on its About page.
+- The module catalogue lists CSP Manager 1.0.0, a new module.
+
+## [1.8.7] - 2026-10-20
+
+### Changed
+
+- The SMCstylus Modules page shows ICU Calendar Fix with its calendar icon and Postcode Normalizer with its map icon, the ones on their About pages; both had the neutral puzzle piece.
+- The module catalogue lists Blog on Steroids 3.50.6.
+- The module catalogue lists ICU Calendar Fix 1.0.0, a new module.
+
+## [1.8.6] - 2026-10-20
+
+### Fixed
+
+- Every request of the HTTP client failed on Magento 2.4.6, so the module catalogue never reached its remote sources and always fell back to the local copy: it called `setConnectTimeout()`, `put()` and `delete()`, which Magento's Curl client does not have before 2.4.7. The connect timeout is now a cURL option, PUT and DELETE go through the client's POST/GET transport with their own verb.
+- A PATCH, PUT or DELETE verb, or a body, no longer carries over to the next request made with the same client: the cURL options are reset before every request.
+
+### Changed
+
+- The module catalogue lists Postcode Normalizer 1.0.4.
+- The module catalogue lists Blog on Steroids 3.50.4.
+
+## [1.8.5] - 2026-10-19
+
+### Changed
+
+- Every Main Core version mentioned in the code and the documentation is current: the Help example of a floor version reads `SMCstylus_MainCore>=1.8.4` in every language, and the HTTP client's User-Agent carries 1.8.5 instead of 1.2.0.
+- The module catalogue: every module requires Main Core 1.8.4 or later (module logs in production since 1.7.5, GitHub documentation links since 1.8.3) and is listed at its new version.
+
+## [1.8.4] - 2026-10-19
+
+### Changed
+
+- PHP support is stated as 8.1 – 8.2, the versions Magento 2.4.6 supports; it said 8.3, which needs Magento 2.4.7 or later.
+- The module catalogue lists Blog on Steroids 3.50.0.
+- The module catalogue lists the new Postcode Normalizer 1.0.1.
+
+### Fixed
+
+- The module catalogue gave Native CSV Update Fix the slug `native-csvupdate-fix`, so its changelog link pointed at a repository that does not exist; it is `native-csv-update-fix`, like its other links.
+
+## [1.8.3] - 2026-10-19
+
+### Changed
+
+- The documentation and support links in `composer.json`, the README and the module catalogue point at the GitHub repository: its README and its issues.
+- The About pages take **Documentation** and **Support** from the module catalogue (the repository's README and issues) and list github.com/smcstylus next to www.smcstylus.com; the catalogue's icon comes from this repository.
+
+## [1.8.2] - 2026-10-19
+
+### Changed
+
+- File headers give the author with email, website and the module's GitHub repository, in one format; the per-file `@version` tags, which no longer matched the module version, and the repeated feature lists are gone.
+- The changelog, issues and home page links in `composer.json`, the README and the module catalogue point at the GitHub repository.
+- The module catalogue is read from GitHub first, then from smcstylus.com, then from the bundled copy; the Modules page and Help say so, and the footer links to www.smcstylus.com and github.com/smcstylus.
+- The module catalogue lists the 2026-10-19 releases.
+
+### Fixed
+
+- The fetched module catalogue was never cached (a JSON flag passed where a yes/no was expected), so every visit to the Modules page tried the remote feeds again.
+
+## [1.8.1] - 2026-10-18
+
+### Added
+
+- Admin texts in English, Romanian, French, German and Italian: the Modules page, the shared
+  About and Help page frames, the form widgets and this module's Help, which had none.
+
+### Fixed
+
+- The Help page described the logger as writing nothing in production; it now says warnings
+  and errors are written, and documents the XML check on staging and the module links on the
+  Modules page.
+
+### Changed
+
+- The module catalogue lists Main Core 1.8.1, Facade Calculator 1.4.2 and Tab Manager 2.6.2.
+
+## [1.8.0] - 2026-10-18
+
+### Added
+
+- On the SMCstylus Modules page every installed and enabled module links, after Repository,
+  to its Help, About and Settings pages, those it has and the admin role may open, taken
+  from its admin menu entries.
+
+### Changed
+
+- The module catalogue lists Main Core 1.8.0 and Native CSV Update Fix 2.1.0.
+
+## [1.7.5] - 2026-10-18
+
+### Fixed
+
+- The SMCstylus logger wrote nothing at all in production mode, so errors of every SMCstylus module on a live store were lost. In production it now writes warnings and errors to `var/log/smcstylus_<module>.log`; developer mode still writes everything, default mode info and above.
+
+### Changed
+
+- The module catalogue lists the logging releases of 2026-10-18: Main Core 1.7.5, Blog 3.49.4, Company Name Normalizer 1.1.1, Guest VAT Checkout 1.2.1, Staging Bridge 1.2.1, Product Type Attribute 1.1.2, Tab Manager 2.6.1, Facade Calculator 1.4.1, Product Filters 1.2.1.
+
+## [1.7.4] - 2026-10-18
+
+### Added
+
+- An XML check for staging (`Dev/XmlCheck.php`): in developer mode the XML files of every
+  SMCstylus module are checked once they change, for byte order marks, UTF-8,
+  well-formedness and against the XSD each one declares; only problems are written, to
+  `var/log/smcstylus_xml_check.log`. In production it does nothing.
+
+### Removed
+
+- The XML validation in `registration.php`, which checked every XML file on every request
+  in developer mode and logged a line per file.
+
+### Fixed
+
+- `etc/module.xml` held a `<description>` element the module schema does not allow.
+- The shared Help page had no space between the module header card and the documentation below it.
+
+### Changed
+
+- The module catalogue lists Native CSV Update Fix 2.0.0 (released 2026-10-18), described for what it does, Open Source only.
+- The module catalogue lists Product Type Attribute 1.1.1 (released 2026-10-18), with a general description.
+- The module catalogue lists Sync Store Images 1.7.0 (released 2026-10-18), described for what it does, Open Source only.
+- The module catalogue lists Tab Manager 2.6.0 (released 2026-10-18).
+- The module catalogue lists Product Shortcodes 1.2.0 (released 2026-10-18).
+- The module catalogue lists Product Filters 1.2.0 (released 2026-10-18), described for what it does now.
+- The module catalogue lists Staging Bridge 1.2.0 (released 2026-10-18).
+- The module catalogue lists Product Type Attribute 1.1.0 (released 2026-10-18), described for what it does.
+- The module catalogue lists Facade Calculator 1.4.0 (released 2026-10-17).
+- The module catalogue lists Guest VAT Checkout 1.2.0 (released 2026-10-17).
+- The module catalogue lists Company Name Normalizer 1.1.0 (released 2026-10-17).
+- The module catalogue lists Admin Preview Link 1.4.0 (released 2026-10-17), with a description of what it does now.
+- Updated the Blog catalogue entry to release `3.1.0`, including configurable list controls, safer bulk taxonomy tools, post-specific CSS, translation groups and resilient media fallbacks.
+- Updated the Blog catalogue entry to release `3.0.5`, using Magento's native Add New form container for bulk taxonomy pages.
+- Updated the Blog catalogue entry to release `3.0.4`, including the native Add New-style bulk taxonomy pages and ordered grid buttons.
+
+All notable changes to this module are documented in this file.
+
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## [1.7.3] - 2026-10-17
+
+### Changed
+
+- The module catalogue lists Blog on Steroids 3.49.2 under MIT, and describes the facade calculator without naming a client.
+- Two admin stylesheets said `@license Commercial` in their header; the module is MIT.
+
+## [1.7.2] - 2026-09-30
+
+### Added
+
+- Administrative entries and icons for Guest VAT Checkout and Company Name Normalizer.
+
+### Changed
+
+- The local catalogue reflects the current Blog 3.0.1 and Guest VAT Checkout 1.1.2 versions.
+- Corrected the modules’ declared compatibility to Magento 2.4.6-p3, the version actually tested.
+
+### Fixed
+
+- Image URL normalization in the admin table avoids duplicate path segments and preserves absolute URLs.
+- Removed two old SVG assets; the documentation now uses the active asset.

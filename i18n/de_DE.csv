@@ -1,0 +1,182 @@
+SMCstylus MainCore - Help,SMCstylus MainCore – Hilfe
+SMCstylus Modules,SMCstylus Module
+SMCstylus,SMCstylus
+Modules,Module
+Version %1,Version %1
+Configure,Konfigurieren
+Help,Hilfe
+What it does,Funktionen
+Set it up,Einrichten
+Open,Öffnen
+Technical,Technisches
+Need a hand?,Brauchen Sie Hilfe?
+Documentation,Dokumentation
+Support,Support
+Repository,Repository
+Changelog,Änderungsprotokoll
+Authors,Autoren
+Before you install on production,Vor der Installation im Livebetrieb
+"Use these modules on staging first. Keep regular backups, and verify compatibility with your Magento version, your PHP version and any third party extensions you run.","Verwenden Sie diese Module zuerst auf einem Staging-System. Erstellen Sie regelmäßig Backups und prüfen Sie die Kompatibilität mit Ihrer Magento-Version, Ihrer PHP-Version und allen eingesetzten Erweiterungen von Drittanbietern."
+"How to use %1, from first setup to the settings that catch people out.","So verwenden Sie %1 – von der Ersteinrichtung bis zu den Einstellungen, die oft Probleme bereiten."
+About,Über
+On this page,Auf dieser Seite
+SMCstylus Tools,SMCstylus Tools
+"Every module from this vendor on this installation, the version each one runs and where its repository lives.","Alle Module dieses Herstellers in dieser Installation, die jeweils verwendete Version und der Speicherort des Repositorys."
+%1 enabled,%1 aktiviert
+%1 disabled,%1 deaktiviert
+%1 available,%1 verfügbar
+Refresh,Aktualisieren
+Disabled,Deaktiviert
+Not installed,Nicht installiert
+Magento %1,Magento %1
+PHP %1,PHP %1
+Required by every module,Von jedem Modul benötigt
+Core %1+,Core %1+
+Settings,Einstellungen
+Installed and enabled,Installiert und aktiviert
+%1 modules,%1 Module
+Installed but disabled,"Installiert, aber deaktiviert"
+"%1 modules, code present, not loaded","%1 Module, Code vorhanden, nicht geladen"
+Available to install,Zur Installation verfügbar
+%1 modules from the catalogue,%1 Module aus dem Katalog
+Everything in the catalogue is already installed on this store.,Alles aus dem Katalog ist bereits in diesem Shop installiert.
+SMCstylus Dev Team,SMCstylus Entwicklerteam
+Repositories,Repositories
+Unsafe path detected: %1,Unsicherer Pfad erkannt: %1
+Path exists and is not a directory: %1,Pfad existiert und ist kein Verzeichnis: %1
+Cannot create directory: %1,Verzeichnis kann nicht erstellt werden: %1
+Cannot write to file: %1,In die Datei kann nicht geschrieben werden: %1
+File not found: %1,Datei nicht gefunden: %1
+Cannot read file: %1,Datei kann nicht gelesen werden: %1
+Cannot delete file: %1,Datei kann nicht gelöscht werden: %1
+Unsafe parent directory reference in path.,Unsichere Verweise auf übergeordnete Verzeichnisse im Pfad.
+HTTP %1 for %2,HTTP %1 für %2
+Invalid JSON from %1,Ungültiges JSON von %1
+Unsupported HTTP method: %1,Nicht unterstützte HTTP-Methode: %1
+JSON encode failed: %1,JSON-Kodierung fehlgeschlagen: %1
+JSON decode failed: %1,JSON-Dekodierung fehlgeschlagen: %1
+Default (All Store Views),Standard (alle Store Views)
+MainCore Infrastructure,MainCore-Infrastruktur
+SMCstylus Modules Page,SMCstylus Modulseite
+Store Views JSON,Store Views JSON
+Help Page,Hilfeseite
+About SMCstylus,Über SMCstylus
+Module,Modul
+Version,Version
+Licence,Lizenz
+Requires,Benötigt
+Nothing beyond Magento,Nichts außer Magento
+Magento,Magento
+PHP,PHP
+Released,Veröffentlicht
+Insert attribute:,Attribut einfügen:
+-- choose product attribute --,-- Produktattribut auswählen --
+Insert,Einfügen
+No icon,Kein Icon
+Icon:,Icon:
+Browse all icons…,Alle Icons durchsuchen…
+Search icons…,Icons suchen…
+Choose an icon,Icon auswählen
+Close,Schließen
+All libraries,Alle Bibliotheken
+No icon matches that search.,Kein Icon entspricht dieser Suche.
+Show more,Mehr anzeigen
+"Signing needs an encryption key in app/etc/env.php.","Zum Signieren wird ein Verschlüsselungsschlüssel in app/etc/env.php benötigt."
+What MainCore provides,Was MainCore bereitstellt
+"SMCstylus_MainCore is the shared foundation every other SMCstylus module depends on. It has no feature an administrator turns on by itself; it is used through the other modules' menus, and through the `SMCstylus Tools > About SMCstylus > SMCstylus Modules` dashboard this page belongs next to.","SMCstylus_MainCore ist die gemeinsame Grundlage, von der jedes andere SMCstylus-Modul abhängt. Es enthält keine Funktion, die ein Administrator selbst aktiviert; es wird über die Menüs der anderen Module verwendet sowie über das Dashboard `SMCstylus Tools > About SMCstylus > SMCstylus Modules`, neben dem diese Seite steht."
+"The **SMCstylus Tools** admin menu root and the **SMCstylus** tab under `Stores > Configuration`, so every module attaches to one place instead of creating its own top-level entry.","Der Admin-Menü-Einstieg **SMCstylus Tools** und der Tab **SMCstylus** unter `Stores > Configuration`, sodass sich alle Module an einer zentralen Stelle einhängen, anstatt jeweils einen eigenen Eintrag auf oberster Ebene anzulegen."
+"`LoggerManager`, one logging channel per module, so each module's log lines land in their own file instead of Magento's general `system.log`.","`LoggerManager`, ein Logging-Kanal pro Modul, sodass die Logzeilen jedes Moduls in einer eigenen Datei landen statt im allgemeinen `system.log` von Magento."
+"`ModuleMeta` and `PluginFeed`, which read the installed modules' versions and compare them against the remote module catalogue.","`ModuleMeta` und `PluginFeed`, die die Versionen der installierten Module auslesen und mit dem Remote-Modulkatalog vergleichen."
+"The shared **About** and **Help** page machinery — `AbstractAbout`, `AbstractHelp`, the `about.phtml`/`help.phtml` templates and the `smc_admin_page` layout handle — that renders this very page.","Die gemeinsame Technik der Seiten **Über** und **Hilfe** – `AbstractAbout`, `AbstractHelp`, die Templates `about.phtml`/`help.phtml` und das Layout-Handle `smc_admin_page` –, die genau diese Seite darstellt."
+`IconFontProvider` and the form-widgets JS/CSS: an icon picker and an attribute inserter any module's edit form can turn on.,"`IconFontProvider` sowie das JS/CSS der Formular-Widgets: eine Icon-Auswahl und ein Attribut-Einfüger, die jedes Modul in seinem Bearbeitungsformular aktivieren kann."
+"The bundled icon fonts — Font Awesome 4.7, Font Awesome 6 Free (solid, regular, brands), Bootstrap Icons and Remix Icon — available to every module and to the storefront. All but Remix are scoped under their own classes (`smc-fa47`, `smc-fa6s`, `smc-fa6r`, `smc-fa6b`, `smc-bi`) with renamed font families, so they work next to whatever Font Awesome or Bootstrap the theme loads.","Die mitgelieferten Icon-Schriften — Font Awesome 4.7, Font Awesome 6 Free (Solid, Regular, Brands), Bootstrap Icons und Remix Icon — für alle Module und das Frontend verfügbar. Alle außer Remix sind unter eigenen Klassen (`smc-fa47`, `smc-fa6s`, `smc-fa6r`, `smc-fa6b`, `smc-bi`) mit umbenannten Schriftfamilien gekapselt und funktionieren daher neben jedem Font Awesome oder Bootstrap des Themes."
+"`Security\SvgSanitizer` (cleans uploaded SVGs) and `Security\SignedToken` (HMAC-SHA256 signatures with a key per purpose, derived from the install's crypt key; nothing is signed or verified without one).","`Security\SvgSanitizer` (bereinigt hochgeladene SVGs) und `Security\SignedToken` (HMAC-SHA256-Signaturen mit einem Schlüssel pro Zweck, abgeleitet vom Crypt-Key der Installation; ohne ihn wird nichts signiert oder geprüft)."
+"Every other SMCstylus module declares a `<sequence>` dependency on `SMCstylus_MainCore` in its `module.xml`, so MainCore is always installed and enabled before any module that needs it.","Jedes andere SMCstylus-Modul deklariert in seiner `module.xml` eine `<sequence>`-Abhängigkeit von `SMCstylus_MainCore`, sodass MainCore immer vor jedem Modul installiert und aktiviert ist, das es benötigt."
+The Modules dashboard,Das Modul-Dashboard
+"`SMCstylus Tools > About SMCstylus > SMCstylus Modules` (`smcmaincore/modules/index`) is the single place that shows every SMCstylus module on this installation, split into three groups.","`SMCstylus Tools > About SMCstylus > SMCstylus Modules` (`smcmaincore/modules/index`) ist die zentrale Stelle, die alle SMCstylus-Module dieser Installation anzeigt, aufgeteilt in drei Gruppen."
+Group,Gruppe
+What it means,Bedeutung
+The module's code is present and Magento has it switched on.,Der Code des Moduls ist vorhanden und Magento hat es aktiviert.
+"Code present on disk, but the module is not loaded. Usually `bin/magento module:disable` was run, or the module failed to enable.","Code liegt auf der Festplatte, das Modul ist aber nicht geladen. Meist wurde `bin/magento module:disable` ausgeführt oder das Aktivieren des Moduls ist fehlgeschlagen."
+Modules in the catalogue that are not yet on this installation at all.,"Module im Katalog, die in dieser Installation noch gar nicht vorhanden sind."
+"Every installed and enabled module links, after its repository, to its own **Help**, **About** and **Settings** pages: those it has, taken from its admin menu entries, and only those the current admin role may open.","Jedes installierte und aktivierte Modul verweist nach seinem Repository auf die eigenen Seiten **Hilfe**, **Über** und **Einstellungen**: auf jene, die es besitzt (aus den Einträgen im Admin-Menü übernommen) und nur auf jene, die die aktuelle Admin-Rolle öffnen darf."
+Where the catalogue comes from,Woher der Katalog stammt
+Shared admin pages,Gemeinsame Admin-Seiten
+"A module gets an About or Help page by supplying content, not by building a page from scratch. Both pages share one template each and one CSS file, all shipped by MainCore, so every module's About and Help page looks and behaves the same.","Ein Modul erhält eine About- oder Help-Seite, indem es Inhalte liefert, nicht indem es eine Seite von Grund auf baut. Beide Seiten nutzen je ein gemeinsames Template und eine CSS-Datei, die MainCore mitliefert, sodass die About- und Help-Seite jedes Moduls gleich aussieht und sich gleich verhält."
+"Extend `SMCstylus\MainCore\Block\Adminhtml\AbstractAbout` for an About page, or `SMCstylus\MainCore\Block\Adminhtml\AbstractHelp` for a Help page (which itself extends `AbstractAbout`).",Erweitern Sie `SMCstylus\MainCore\Block\Adminhtml\AbstractAbout` für eine About-Seite oder `SMCstylus\MainCore\Block\Adminhtml\AbstractHelp` für eine Help-Seite (die selbst `AbstractAbout` erweitert).
+"Override `getModuleSystemName()` with the module's name, and for a Help page, `getDocSections()` with the manual. `AbstractHelp`'s class docblock defines the exact shape a section and a block must have.",Überschreiben Sie `getModuleSystemName()` mit dem Namen des Moduls und bei einer Help-Seite zusätzlich `getDocSections()` mit dem Handbuch. Der Klassen-Docblock von `AbstractHelp` definiert die genaue Struktur eines Abschnitts und eines Blocks.
+"Add a controller extending `Magento\Backend\App\Action` whose `execute()` builds a `Magento\Framework\View\Result\Page`, sets the active menu and prepends the page title.","Fügen Sie einen Controller hinzu, der `Magento\Backend\App\Action` erweitert und dessen `execute()` ein `Magento\Framework\View\Result\Page` aufbaut, das aktive Menü setzt und den Seitentitel voranstellt."
+"Point a layout XML file at the shared template and include the `smc_admin_page` handle, which brings in the Remix Icon font and the shared page CSS.","Verweisen Sie mit einer Layout-XML-Datei auf das gemeinsame Template und binden Sie das Handle `smc_admin_page` ein, das die Schriftart Remix Icon und das gemeinsame Seiten-CSS einbindet."
+"This page is built exactly that way: `SMCstylus\MainCore\Block\Adminhtml\Help\Index` extends `AbstractHelp`, its layout is `smcmaincore_help_index.xml`, and its controller is `SMCstylus\MainCore\Controller\Adminhtml\Help\Index`.","Diese Seite ist genau so aufgebaut: `SMCstylus\MainCore\Block\Adminhtml\Help\Index` erweitert `AbstractHelp`, ihr Layout ist `smcmaincore_help_index.xml` und ihr Controller ist `SMCstylus\MainCore\Controller\Adminhtml\Help\Index`."
+Shared form widgets,Gemeinsame Formular-Widgets
+`Block\Adminhtml\FormWidgets` and `view/adminhtml/web/js/form-widgets.js` provide two building blocks any module's edit form can use without writing its own JavaScript.,"`Block\Adminhtml\FormWidgets` und `view/adminhtml/web/js/form-widgets.js` stellen zwei Bausteine bereit, die das Bearbeitungsformular jedes Moduls nutzen kann, ohne eigenes JavaScript zu schreiben."
+The icon picker,Die Icon-Auswahl
+"Controls above an `icon_class` field: open a searchable modal, browse every icon class across the configured icon font libraries (Remix Icon, plus whatever the active theme already ships, such as Font Awesome), pick one, clear it, or preview whatever value is currently set. `IconFontProvider` reads the class lists straight out of each library's stylesheet, so nothing is hardcoded and upgrading a font changes the list with it.","Steuerelemente über einem Feld `icon_class`: Sie öffnen ein durchsuchbares Modal, durchsuchen alle Icon-Klassen der konfigurierten Icon-Font-Bibliotheken (Remix Icon sowie alles, was das aktive Theme bereits mitbringt, etwa Font Awesome), wählen eines aus, entfernen es oder sehen eine Vorschau des aktuell gesetzten Werts. `IconFontProvider` liest die Klassenlisten direkt aus dem Stylesheet jeder Bibliothek, sodass nichts fest hinterlegt ist und ein Update der Schriftart die Liste automatisch mit aktualisiert."
+The attribute inserter,Der Attribut-Einfüger
+"An ""Insert attribute"" bar above a content editor (TinyMCE or a plain textarea) that drops a directive at the cursor, so an editor can reference a per-record value without memorising its code. `FormWidgets` builds an empty bar by default; a module supplies its own items and directive by overriding `getInserterItems()` and `getInserterDirective()`.","Eine Leiste ""Insert attribute"" über einem Inhaltseditor (TinyMCE oder ein einfaches Textarea), die an der Cursorposition eine Direktive einfügt, sodass ein Redakteur einen datensatzspezifischen Wert referenzieren kann, ohne sich dessen Code merken zu müssen. `FormWidgets` erzeugt standardmäßig eine leere Leiste; ein Modul liefert eigene Einträge und eine eigene Direktive, indem es `getInserterItems()` und `getInserterDirective()` überschreibt."
+"The same JS file also wires real collapse/expand behaviour onto Magento's per-scope fieldsets, which otherwise render inert because the admin theme does not ship the Bootstrap JS their markup expects.","Dieselbe JS-Datei sorgt außerdem dafür, dass die Fieldsets pro Scope in Magento tatsächlich auf- und zugeklappt werden können; sie bleiben sonst wirkungslos, weil das Admin-Theme das von ihrem Markup erwartete Bootstrap-JS nicht mitliefert."
+Logging,Logging
+"`LoggerManager` hands out one Monolog channel per module name, cached for the request, instead of every module writing to Magento's shared `system.log`.","`LoggerManager` stellt pro Modulnamen einen Monolog-Kanal bereit, der für die Anfrage zwischengespeichert wird, anstatt dass jedes Modul in das gemeinsame `system.log` von Magento schreibt."
+"Each channel writes to `var/log/smcstylus_<channel>.log`, for example `var/log/smcstylus_maincore.log` for MainCore's own channel.","Jeder Kanal schreibt in `var/log/smcstylus_<channel>.log`, zum Beispiel `var/log/smcstylus_maincore.log` für den eigenen Kanal von MainCore."
+"The channel name is sanitized to lowercase `a-z0-9_-`; anything else is dropped, and an empty result falls back to `maincore`.","Der Kanalname wird auf Kleinbuchstaben `a-z0-9_-` bereinigt; alles andere wird entfernt, und ein leeres Ergebnis fällt auf `maincore` zurück."
+"In **developer** mode the file receives everything from `DEBUG` up. In **default** mode it receives `INFO` and up. In **production** mode it receives `WARNING` and up, so the errors of a live store are kept while routine lines are not written.","Im Modus **developer** erhält die Datei alles ab `DEBUG`. Im Modus **default** erhält sie `INFO` und höher. Im Modus **production** erhält sie `WARNING` und höher, sodass die Fehler eines Live-Shops erhalten bleiben, Routinezeilen aber nicht geschrieben werden."
+"Every line also carries the calling file and line for `WARNING` and above, and the current admin user's id and username when one is logged in.","Jede Zeile enthält ab `WARNING` außerdem die aufrufende Datei samt Zeilennummer sowie die ID und den Benutzernamen des aktuell angemeldeten Admin-Benutzers, sofern einer angemeldet ist."
+"A module obtains its channel by injecting `LoggerManager` and calling `->get('channel')` with its own short name (`Modules.php` and `PluginFeed.php` both use `'maincore'`), or `->getForModule('SMCstylus_ModuleName')`, which derives the channel from the module name automatically. Classes that prefer not to inject `LoggerManager` directly can instead use the `ModuleLoggerTrait`, which derives the module name from its own namespace and exposes `logInfo()`, `logWarning()`, `logError()`, `logDebug()` and `logException()` helpers.","Ein Modul erhält seinen Kanal, indem es `LoggerManager` injiziert und `->get('channel')` mit seinem eigenen Kurznamen aufruft (`Modules.php` und `PluginFeed.php` verwenden beide `'maincore'`) oder `->getForModule('SMCstylus_ModuleName')`, das den Kanal automatisch aus dem Modulnamen ableitet. Klassen, die `LoggerManager` nicht direkt injizieren möchten, können stattdessen den `ModuleLoggerTrait` verwenden, der den Modulnamen aus dem eigenen Namespace ableitet und die Helfer `logInfo()`, `logWarning()`, `logError()`, `logDebug()` und `logException()` bereitstellt."
+XML check on staging,XML-Prüfung auf Staging
+"In **developer** mode, which a staging installation runs in, MainCore checks the XML files of every SMCstylus module when one of them changes: no byte order mark, valid UTF-8, well formed, and valid against the XSD the file declares. Only problems are written, to `var/log/smcstylus_xml_check.log`.","Im Modus **developer**, in dem eine Staging-Installation läuft, prüft MainCore die XML-Dateien aller SMCstylus-Module, sobald sich eine davon ändert: keine Byte-Order-Mark, gültiges UTF-8, wohlgeformt und gültig gegenüber der in der Datei deklarierten XSD. Es werden nur Probleme protokolliert, und zwar in `var/log/smcstylus_xml_check.log`."
+"In **production** mode the check never runs, so it costs a live store nothing.","Im Modus **production** läuft die Prüfung nie, sodass sie einen Live-Shop nichts kostet."
+Requirements and versioning,Anforderungen und Versionierung
+"Every SMCstylus module that needs MainCore declares a floor version for it, for example `SMCstylus_MainCore>=1.8.4` in its `composer.json` `extra.smcstylus.requires` (or the catalogue's `requires` array), so an administrator installing that module also gets a MainCore new enough to support it.","Jedes SMCstylus-Modul, das MainCore benötigt, deklariert dafür eine Mindestversion, zum Beispiel `SMCstylus_MainCore>=1.8.4` in `extra.smcstylus.requires` seiner `composer.json` (oder im Array `requires` des Katalogs), sodass ein Administrator, der dieses Modul installiert, auch ein MainCore erhält, das neu genug dafür ist."
+"A module's own version must be identical in `composer.json` (`version`) and in `etc/module.xml` (`setup_version`). The dashboard and the About/Help pages prefer the `composer.json` value when both are readable; if the two disagree, whichever one gets displayed will not match the other, and the mismatch usually means a release step was skipped.","Die Version eines Moduls muss in `composer.json` (`version`) und in `etc/module.xml` (`setup_version`) identisch sein. Das Dashboard sowie die About-/Help-Seiten bevorzugen den Wert aus `composer.json`, wenn beide lesbar sind; weichen die beiden voneinander ab, passt der jeweils angezeigte Wert nicht zum anderen, und die Abweichung bedeutet meist, dass ein Release-Schritt übersprungen wurde."
+"MainCore declares no dependency on any other SMCstylus module: it is the one every other module requires, not the other way round. Its own version is shown at the top of this page.","MainCore deklariert keine Abhängigkeit von einem anderen SMCstylus-Modul: Es ist das Modul, das jedes andere benötigt, nicht umgekehrt. Die eigene Version wird oben auf dieser Seite angezeigt."
+Troubleshooting,Fehlerbehebung
+Symptom,Symptom
+Cause and fix,Ursache und Lösung
+A module is missing from the dashboard entirely,Ein Modul fehlt im Dashboard vollständig
+The dashboard only lists modules whose name starts with `SMCstylus_`. Confirm the module is actually registered (`bin/magento module:status`) and that its `registration.php` uses that vendor prefix.,"Das Dashboard listet nur Module, deren Name mit `SMCstylus_` beginnt. Prüfen Sie, ob das Modul tatsächlich registriert ist (`bin/magento module:status`) und ob seine `registration.php` dieses Hersteller-Präfix verwendet."
+"A module shows as ""Installed but disabled""","Ein Modul wird als ""Installiert, aber deaktiviert"" angezeigt"
+Its code is present but Magento has it switched off. Enable it with `bin/magento module:enable <Vendor_Module>` and run setup upgrade.,"Sein Code ist vorhanden, aber Magento hat es deaktiviert. Aktivieren Sie es mit `bin/magento module:enable <Vendor_Module>` und führen Sie das Setup-Upgrade aus."
+"The catalogue looks stale, or a module you know was just published is missing from ""Available to install""","Der Katalog wirkt veraltet oder ein soeben veröffentlichtes Modul fehlt unter ""Zur Installation verfügbar"""
+"The feed is cached for 15 minutes; use **Refresh** on the dashboard to force a re-fetch. If neither GitHub nor `smcstylus.com` can be reached the page is silently serving the bundled `etc/smcstylus_magento_modules.json`, which is only as current as MainCore's own last release.","Der Feed wird 15 Minuten zwischengespeichert; verwenden Sie **Aktualisieren** im Dashboard, um einen erneuten Abruf zu erzwingen. Sind weder GitHub noch `smcstylus.com` erreichbar, liefert die Seite stillschweigend die mitgelieferte `etc/smcstylus_magento_modules.json`, die nur so aktuell ist wie der letzte Release von MainCore."
+"Icons are not rendering on an About, Help or Modules page","Icons werden auf einer About-, Help- oder Modules-Seite nicht dargestellt"
+"The page is missing the `smc_admin_page` layout handle, so the bundled Remix Icon stylesheet was never loaded. Add `<update handle=""smc_admin_page""/>` to the page's layout XML.","Der Seite fehlt das Layout-Handle `smc_admin_page`, daher wurde das Stylesheet der mitgelieferten Schriftart Remix Icon nie geladen. Fügen Sie `<update handle=""smc_admin_page""/>` zur Layout-XML der Seite hinzu."
+"A module's custom admin page renders unstyled, with no panels or spacing","Die benutzerdefinierte Admin-Seite eines Moduls wird ohne Formatierung dargestellt, ohne Panels und Abstände"
+"Same cause as above: the layout is missing `<update handle=""smc_admin_page""/>`, so `admin-pages.css` was never included.","Gleiche Ursache wie oben: Im Layout fehlt `<update handle=""smc_admin_page""/>`, daher wurde `admin-pages.css` nie eingebunden."
+The icon picker or attribute inserter does not appear on a form,Die Icon-Auswahl oder der Attribut-Einfüger erscheint nicht in einem Formular
+"`FormWidgets::getInserterItems()` returns an empty array by default, which tells the JS not to build the bar at all. A module must override it (and usually `getInserterDirective()`) to supply its own items.","`FormWidgets::getInserterItems()` gibt standardmäßig ein leeres Array zurück, was dem JS signalisiert, die Leiste gar nicht erst aufzubauen. Ein Modul muss die Methode überschreiben (und meist auch `getInserterDirective()`), um eigene Einträge zu liefern."
+A module's log file never appears under `var/log`,Die Logdatei eines Moduls erscheint nie unter `var/log`
+"The file is created on the first line written. In **production** mode only warnings and errors are written, so a module that had none has no file yet; informational lines appear only in **default** or **developer** mode.","Die Datei wird beim Schreiben der ersten Zeile angelegt. Im Modus **production** werden nur Warnungen und Fehler geschrieben; ein Modul, das keine hatte, hat daher noch keine Datei. Informationszeilen erscheinen nur im Modus **default** oder **developer**."
+User Guide,Benutzerhandbuch
+FAQs,FAQ
+Check Latest Version,Neueste Version prüfen
+The SVG must be between 1 byte and %1 KB.,Das SVG muss zwischen 1 Byte und %1 KB groß sein.
+"The SVG has a DOCTYPE or is not UTF-8 text, it is refused.","Das SVG hat einen DOCTYPE oder ist kein UTF-8-Text, es wird abgelehnt."
+The file is not a readable SVG image.,Die Datei ist kein lesbares SVG-Bild.
+SMCstylus Main Core,SMCstylus Main Core
+Module registry,Modulregister
+"The list of SMCstylus modules shown on the Modules and About pages is downloaded from the public repo-status repository (github.com/smcstylus/repo-status), kept in var/smcstylus/maincore/plugin_feed.json for offline use, and refreshed at setup:upgrade and by this schedule.","Die Liste der SMCstylus-Module auf den Seiten Module und Über wird aus dem öffentlichen Repository repo-status (github.com/smcstylus/repo-status) heruntergeladen, für die Offline-Nutzung unter var/smcstylus/maincore/plugin_feed.json aufbewahrt und bei setup:upgrade sowie nach diesem Zeitplan aktualisiert."
+Refresh Schedule,Aktualisierungszeitplan
+"Off keeps the last downloaded copy, or the one bundled with the module, until the next setup:upgrade. Needs Magento's cron.",Aus behält die zuletzt heruntergeladene Kopie oder die mitgelieferte bis zum nächsten setup:upgrade. Benötigt den Magento-Cron.
+Daily (04:00),Täglich (04:00)
+Weekly (Sunday 04:00),Wöchentlich (Sonntag 04:00)
+Off,Aus
+"The registry refresh schedule must be daily, weekly or off.","Der Aktualisierungszeitplan des Registers muss täglich, wöchentlich oder aus sein."
+Configuration,Konfiguration
+"Catalogue from github.com/smcstylus/repo-status or www.smcstylus.com, cached. The last downloaded copy, then the bundled one, are used when neither can be reached.","Katalog von github.com/smcstylus/repo-status oder www.smcstylus.com, zwischengespeichert. Ist keines von beiden erreichbar, wird die zuletzt heruntergeladene Kopie verwendet, danach die mitgelieferte."
+"The ""Available to install"" group, the version/description/licence shown for every module and the icon of each card come from the **module registry**, a JSON list published in the public `repo-status` repository: `https://raw.githubusercontent.com/smcstylus/repo-status/main/magento2/smcstylus_magento_modules.json` (with `smcstylus.com` as the second source).","Die Gruppe ""Zur Installation verfügbar"", Version, Beschreibung und Lizenz jedes Moduls sowie das Symbol jeder Karte stammen aus dem **Modulregister**, einer JSON-Liste im öffentlichen Repository `repo-status`: `https://raw.githubusercontent.com/smcstylus/repo-status/main/magento2/smcstylus_magento_modules.json` (mit `smcstylus.com` als zweiter Quelle)."
+"`PluginFeed` keeps a local copy at `var/smcstylus/maincore/plugin_feed.json` and serves it for 15 minutes before asking the remote again. When neither source can be reached, that local copy is served whatever its age, unless the copy bundled with the module at `etc/smcstylus_magento_modules.json` is newer (it records a higher Main Core version, as after an upgrade) or there is no local copy at all: then the bundled copy is served.","`PluginFeed` bewahrt eine lokale Kopie unter `var/smcstylus/maincore/plugin_feed.json` auf und liefert sie 15 Minuten lang, bevor die Remote-Quelle erneut abgefragt wird. Ist keine Quelle erreichbar, wird diese lokale Kopie unabhängig von ihrem Alter geliefert, es sei denn, die mit dem Modul gelieferte Kopie unter `etc/smcstylus_magento_modules.json` ist neuer (sie nennt eine höhere Main-Core-Version, wie nach einem Upgrade) oder es gibt gar keine lokale Kopie: dann wird die mitgelieferte Kopie geliefert."
+"The local copy is downloaded at every `setup:upgrade` and by a cron job whose schedule is set in `Stores > Configuration > SMCstylus > SMCstylus Main Core > Module registry > Refresh Schedule`: daily (04:00, the default), weekly (Sunday 04:00) or off. Needs Magento's cron.","Die lokale Kopie wird bei jedem `setup:upgrade` und von einem Cron-Job heruntergeladen, dessen Zeitplan unter `Stores > Configuration > SMCstylus > SMCstylus Main Core > Module registry > Refresh Schedule` eingestellt wird: täglich (04:00, Standard), wöchentlich (Sonntag 04:00) oder aus. Benötigt den Magento-Cron."
+"Offline, the dashboard keeps working from the last downloaded copy, or the bundled one, so the list it shows can be older than what is actually published.","Offline arbeitet das Dashboard mit der zuletzt heruntergeladenen oder der mitgelieferten Kopie weiter, sodass die angezeigte Liste älter sein kann als das, was tatsächlich veröffentlicht ist."
+Services for other modules,Dienste für andere Module
+"MainCore ships small services that any SMCstylus module can inject (`SMCstylus\MainCore\Model` classes and `LoggerManager`, none needs configuration). Each does one job and returns a result instead of throwing, so a cron job or a CLI command can run them unattended.","MainCore liefert kleine Dienste, die jedes SMCstylus-Modul injizieren kann (die Klassen unter `SMCstylus\MainCore\Model` und `LoggerManager`, keine braucht eine Konfiguration). Jeder erledigt genau eine Aufgabe und liefert ein Ergebnis, statt eine Ausnahme zu werfen, sodass ein Cron-Job oder ein CLI-Befehl sie unbeaufsichtigt ausführen kann."
+"`Image\MediaPathGuard` (`isValidRelative()`, `confine()`, `inspect()`) decides what a public media image is: a plain png/jpeg/webp path under `pub/media`, outside Magento's private roots (`customer`, `customer_address`, `downloadable`, `custom_options`, `import`, `tmp`, `captcha`) and hidden folders, no symlink out of it, and a declared size of at most 6000 px a side and 36 MP.","`Image\MediaPathGuard` (`isValidRelative()`, `confine()`, `inspect()`) legt fest, was ein öffentliches Medienbild ist: ein einfacher png/jpeg/webp-Pfad unter `pub/media`, außerhalb der privaten Magento-Wurzeln (`customer`, `customer_address`, `downloadable`, `custom_options`, `import`, `tmp`, `captcha`) und versteckter Ordner, ohne Symlink nach außen und mit einer deklarierten Größe von höchstens 6000 px je Seite und 36 MP."
+"`Image\WebpConverter::convert($source, $target, $quality, $cwebpBinary)` writes a WebP copy of a JPEG or PNG (quality 40-95) with cwebp when a binary is given, otherwise with GD, and returns a `ConvertResult` (`status` done, not_smaller, refused or failed, bytes in and out, encoder, error). The copy goes to a temporary file first and is kept only when it is under 95 % of the source.","`Image\WebpConverter::convert($source, $target, $quality, $cwebpBinary)` schreibt eine WebP-Kopie eines JPEG oder PNG (Qualität 40-95) mit cwebp, wenn eine Binärdatei angegeben ist, sonst mit GD, und liefert ein `ConvertResult` (`status` done, not_smaller, refused oder failed, Bytes vorher und nachher, Encoder, Fehler). Die Kopie wird zuerst in eine temporäre Datei geschrieben und nur behalten, wenn sie unter 95 % der Quelle liegt."
+"`Process\Runner::run($argv, $timeout, $cwd)` runs one child process from an argument list: no shell, a fixed PATH, `nice -n 19`, output capped at 1 MB per stream, killed at the deadline. It returns `exit`, `stdout`, `stderr` and `timedOut`; `isAvailable()` tells whether `proc_open` is allowed on this server.","`Process\Runner::run($argv, $timeout, $cwd)` startet einen Kindprozess aus einer Argumentliste: keine Shell, ein fester PATH, `nice -n 19`, Ausgabe auf 1 MB je Stream begrenzt, bei Zeitablauf beendet. Das Ergebnis enthält `exit`, `stdout`, `stderr` und `timedOut`; `isAvailable()` sagt, ob `proc_open` auf diesem Server erlaubt ist."
+"`Process\ManagedBinary`: `locate()` returns the first usable binary (a system path, then a managed or custom path whose SHA-256 matches; never one under `pub/` or `vendor/`); `install()` downloads pinned candidates into a folder under `var/smcstylus/`, verifies the checksums, runs the caller's self-test on a staged copy and only then replaces the target. It returns an `InstallResult` (`ok`, `path`, `version`, `attempts`).","`Process\ManagedBinary`: `locate()` liefert die erste verwendbare Binärdatei (ein Systempfad, dann ein verwalteter oder eigener Pfad mit passendem SHA-256; nie einer unter `pub/` oder `vendor/`); `install()` lädt festgelegte Kandidaten in einen Ordner unter `var/smcstylus/`, prüft die Prüfsummen, führt den Selbsttest des Aufrufers an einer Zwischenkopie aus und ersetzt erst danach das Ziel. Das Ergebnis ist ein `InstallResult` (`ok`, `path`, `version`, `attempts`)."
+"`Job\BoundedRun::execute($lockName, $budgetSeconds, $claimBatch, $processItem, $preflight, $onFailure)` is a time-boxed batch loop under a lock. It returns a `RunSummary` (`claimed`, `processed`, `failed`, `stoppedBy` lock, budget, preflight or empty, `seconds`); one failing item is reported to `$onFailure` and does not stop the run.","`Job\BoundedRun::execute($lockName, $budgetSeconds, $claimBatch, $processItem, $preflight, $onFailure)` ist eine zeitlich begrenzte Stapelschleife unter einer Sperre. Sie liefert eine `RunSummary` (`claimed`, `processed`, `failed`, `stoppedBy` lock, budget, preflight oder empty, `seconds`); ein fehlschlagendes Element wird an `$onFailure` gemeldet und stoppt den Lauf nicht."
+"`Fs\DiskFreeGuard::hasAtLeastMb($path, $mb)` says whether a path has at least that much free disk space.","`Fs\DiskFreeGuard::hasAtLeastMb($path, $mb)` sagt, ob ein Pfad mindestens so viel freien Speicherplatz hat."
+"`LoggerManager::once($channel, $level, $key, $message)` logs a message once per key and per process (at most 50 keys per channel are remembered), so a loop over many bad records cannot flood a log.","`LoggerManager::once($channel, $level, $key, $message)` protokolliert eine Meldung einmal je Schlüssel und Prozess (höchstens 50 Schlüssel je Kanal werden gemerkt), sodass eine Schleife über viele fehlerhafte Datensätze ein Log nicht überfluten kann."
+"Use `Runner`, `ManagedBinary` and `BoundedRun` from cron or the CLI, never inside a storefront request.","Verwenden Sie `Runner`, `ManagedBinary` und `BoundedRun` aus Cron oder CLI, nie innerhalb einer Storefront-Anfrage."
+"Module icons","Modul-Icons"
+"An installed module brings its own icon: its `composer.json` declares `extra.smcstylus.icon_class` (a Remix Icon class, lowercase letters, digits, space, dash and underscore, at most 64 characters; anything else is ignored). The card shows that icon first, then the registry's `assets.icon_class`, then Main Core's built-in list, then a puzzle piece. New modules should declare it, so they look right even when they are missing from the registry.","Ein installiertes Modul bringt sein eigenes Icon mit: Seine `composer.json` deklariert `extra.smcstylus.icon_class` (eine Remix-Icon-Klasse, Kleinbuchstaben, Ziffern, Leerzeichen, Bindestrich und Unterstrich, höchstens 64 Zeichen; alles andere wird ignoriert). Die Karte zeigt zuerst dieses Icon, dann `assets.icon_class` aus dem Register, dann die interne Liste von Main Core, dann ein Puzzleteil. Neue Module sollten es deklarieren, damit sie auch dann richtig aussehen, wenn sie im Register fehlen."
+"Main Core","Main Core"

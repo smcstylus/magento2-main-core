@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_MainCore – Console DI.
+ *
+ * Registers CLI commands.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-main-core
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+
+    <!-- Console Commands -->
+    <type name="Magento\Framework\Console\CommandList">
+        <arguments>
+            <argument name="commands" xsi:type="array">
+                <!-- Inspect Modules -->
+                <item name="smc_modules_inspectsmc" xsi:type="object">SMCstylus\MainCore\Console\Command\SmcModulesInspect</item>
+                <item name="smc_modules_inspect" xsi:type="object">SMCstylus\MainCore\Console\Command\InspectModulesCommand</item>
+                <item name="smc_modules_composer_dump" xsi:type="object">SMCstylus\MainCore\Console\Command\SmcModulesComposerDump</item>
+
+                <!-- CSV Log Test -->
+				<item name="smc_csvlog_test" xsi:type="object">SMCstylus\MainCore\Console\Command\CsvLogTest</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <!-- Shared Helpers (Tier 2) -->
+    <type name="SMCstylus\MainCore\Helper\ConfigHelper">
+        <arguments>
+            <argument name="context" xsi:type="object">Magento\Framework\App\Helper\Context</argument>
+        </arguments>
+    </type>
+
+    <type name="SMCstylus\MainCore\Helper\UrlKeyGenerator">
+        <arguments>
+            <argument name="context" xsi:type="object">Magento\Framework\App\Helper\Context</argument>
+        </arguments>
+    </type>
+</config>

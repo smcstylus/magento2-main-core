@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_MainCore – Module Config.
+ *
+ * Centralizes shared admin UI assets, root menu (SMCstylus::root),
+ * LoggerManager, common helpers, and the remote plugin feed used
+ * by all SMCstylus modules.
+ *
+ *  • Other SMCstylus modules should add a <sequence> dependency
+ *    on SMCstylus_MainCore (not the other way around).
+ *  • We keep a light dependency on Magento_Backend to ensure
+ *    adminhtml area is initialized before our assets/routes.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-main-core
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Module/etc/module.xsd">
+
+    <!-- ===================================================== -->
+    <!-- Module Definition -->
+    <!-- ===================================================== -->
+    <module name="SMCstylus_MainCore" setup_version="1.11.0">
+        <sequence>
+            <module name="Magento_Backend"/>
+        </sequence>
+    </module>
+</config>

@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_MainCore – Admin default layout.
+ *
+ * Purpose:
+ *  • Load shared Admin CSS for all SMCstylus modules
+ *  • Inject non-RequireJS fallback for the dummy menu title fix
+ *    (RequireJS version is auto-loaded via requirejs-config.js)
+ *
+ *  • CSS file: view/adminhtml/web/css/smcstylus-core.css
+ *  • Fallback JS template: templates/js/smc-dummymenutitle-fix.phtml
+ *  • Idempotent: the script guards against double-application
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-main-core
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+
+    <head>
+        <!-- Shared SMCstylus Admin styles -->
+        <css src="SMCstylus_MainCore::css/smcstylus-core.css"/>
+    </head>
+
+    <body>
+        <!-- Non-RequireJS fallback for non-clickable section headers -->
+        <referenceContainer name="before.body.end">
+            <block class="Magento\Framework\View\Element\Template"
+                   name="smcstylus.maincore.dummymenutitle.fix"
+                   template="SMCstylus_MainCore::js/smc-dummymenutitle-fix.phtml"/>
+        </referenceContainer>
+    </body>
+</page>

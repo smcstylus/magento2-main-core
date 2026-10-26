@@ -1,0 +1,81 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_MainCore – Admin Menu.
+ *
+ * Creates the unified "SMCstylus Tools" root menu (single source
+ * of truth). All other SMCstylus modules MUST attach items under
+ * this root and must NOT redefine it to avoid duplicate ID errors.
+ *
+ * Structure:
+ *   • SMCstylus Tools (root, with icon)
+ *       └─ About SMCstylus (section header, non-clickable)
+ *            └─ SMCstylus Modules (page link)
+ *
+ *   • The section header uses a dummy route to be non-clickable.
+ *   • If another SMCstylus module needs its own section header,
+ *     it should also point to smcdummymenutitle/index/index.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-main-core
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+
+        <!-- ==================================================== -->
+        <!-- 🔐 ROOT: SMCstylus Tools Global Root Container for all SMCstylus Modules (defined ONCE)              -->
+        <!-- ==================================================== -->
+        <add id="SMCstylus_MainCore::root"
+             title="SMCstylus Tools"
+             module="SMCstylus_MainCore"
+             sortOrder="800"
+             resource="Magento_Backend::admin" />
+
+        <!-- ==================================================== -->
+        <!-- 📂 SECTION: About SMCstylus (non-clickable)          -->
+        <!-- ==================================================== -->
+        <add id="SMCstylus_MainCore::section_about"
+             title="About SMCstylus"
+             module="SMCstylus_MainCore"
+             sortOrder="5"
+             parent="SMCstylus_MainCore::root"
+             resource="Magento_Backend::admin" />
+
+        <!-- ==================================================== -->
+        <!-- 📦 PAGE: SMCstylus Modules                           -->
+        <!-- ==================================================== -->
+        <add id="SMCstylus_MainCore::modules"
+             title="SMCstylus Modules"
+             module="SMCstylus_MainCore"
+             sortOrder="6"
+             parent="SMCstylus_MainCore::section_about"
+             action="smcmaincore/modules/index"
+             resource="SMCstylus_MainCore::modules" />
+
+        <!-- ==================================================== -->
+        <!-- 📘 PAGE: MainCore Help                               -->
+        <!-- ==================================================== -->
+        <add id="SMCstylus_MainCore::help"
+             title="Help"
+             module="SMCstylus_MainCore"
+             sortOrder="7"
+             parent="SMCstylus_MainCore::section_about"
+             action="smcmaincore/help/index"
+             resource="SMCstylus_MainCore::help" />
+
+        <!-- ==================================================== -->
+        <!-- ⚙️ PAGE: Settings (module registry schedule)         -->
+        <!-- ==================================================== -->
+        <add id="SMCstylus_MainCore::config"
+             title="Settings"
+             module="SMCstylus_MainCore"
+             sortOrder="8"
+             parent="SMCstylus_MainCore::section_about"
+             action="adminhtml/system_config/edit/section/smc_main_core"
+             resource="SMCstylus_MainCore::config" />
+    </menu>
+</config>

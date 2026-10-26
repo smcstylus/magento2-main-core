@@ -1,0 +1,248 @@
+<?php
+/**
+ * SMCstylus_MainCore – Modules dashboard.
+ *
+ * Three groups: what is installed and running, what is installed but
+ * switched off, and what the catalogue offers that this store does not
+ * have yet. The catalogue is downloaded from the public repo-status
+ * repository (or smcstylus.com) and cached; the last downloaded copy, then
+ * the copy bundled in this module, are used whenever neither is reachable.
+ *
+ * @var \SMCstylus\MainCore\Block\Adminhtml\Modules $block
+ * @var \Magento\Framework\Escaper $escaper
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-main-core
+ */
+
+$installed  = (array)$block->getInstalledModules();
+$available  = (array)$block->getAvailableModules();
+$refreshUrl = $block->getUrl('smcmaincore/modules/index', ['refresh' => 1]);
+$logoUrl    = $block->getViewFileUrl('SMCstylus_MainCore::images/smcstylus-m2-tools.svg');
+
+$enabled  = array_values(array_filter($installed, static fn ($m) => !empty($m['enabled'])));
+$disabled = array_values(array_filter($installed, static fn ($m) => empty($m['enabled'])));
+$notInstalled = array_values(array_filter(
+    $available,
+    static fn ($m) => !empty($m['module']) && !$block->isInstalled((string)$m['module'])
+));
+
+/** Icon per module: its own composer icon_class, else the registry's assets.icon_class, else this list, else a neutral mark. */
+$ownIcons = [];
+foreach ($installed as $m) {
+    if (!empty($m['module']) && !empty($m['icon_class'])) {
+        $ownIcons[(string)$m['module']] = (string)$m['icon_class'];
+    }
+}
+$registryIcons = [];
+foreach ($available as $m) {
+    if (!empty($m['module']) && !empty($m['assets']['icon_class'])) {
+        $registryIcons[(string)$m['module']] = (string)$m['assets']['icon_class'];
+    }
+}
+$iconFor = static function (string $module) use ($ownIcons, $registryIcons): string {
+    $icons = [
+        'SMCstylus_Blog' => 'ri-article-line',
+        'SMCstylus_TabManager' => 'ri-layout-row-line',
+        'SMCstylus_FacadeCalculator' => 'ri-calculator-line',
+        'SMCstylus_AdminPreviewLink' => 'ri-eye-line',
+        'SMCstylus_SyncStoreImages' => 'ri-image-2-line',
+        'SMCstylus_ProductFilters' => 'ri-filter-3-line',
+        'SMCstylus_StagingBridge' => 'ri-links-line',
+        'SMCstylus_MainCore' => 'ri-stack-line',
+        'SMCstylus_NativeCsvUpdateFix' => 'ri-file-excel-2-line',
+        'SMCstylus_ProductShortcodes' => 'ri-code-box-line',
+        'SMCstylus_ProductTypeAttribute' => 'ri-price-tag-2-line',
+        'SMCstylus_GuestVatCheckout' => 'ri-percent-line',
+        'SMCstylus_CompanyNameNormalizer' => 'ri-text-direction-l',
+        'SMCstylus_PostcodeNormalizer' => 'ri-map-2-line',
+        'SMCstylus_IcuCalendarFix' => 'ri-calendar-check-line',
+        'SMCstylus_CspManager' => 'ri-shield-keyhole-line',
+        'SMCstylus_MegaMenu' => 'ri-layout-top-2-line',
+    ];
+
+    return $ownIcons[$module] ?? $registryIcons[$module] ?? $icons[$module] ?? 'ri-puzzle-line';
+};
+
+/** "2.4.5 or newer" style label from a {min,maxTested} pair. */
+$bound = static function ($range): string {
+    $min = is_array($range) ? (string)($range['min'] ?? '') : (string)$range;
+
+    return $min === '' ? '' : $min . '+';
+};
+?>
+<div class="smc-page smc-modules">
+
+    <div class="smc-panel smc-brandhead">
+        <img class="smc-brandhead__logo"
+             src="<?= $escaper->escapeUrl($logoUrl) ?>"
+             alt="<?= $escaper->escapeHtmlAttr(__('SMCstylus Tools')) ?>"/>
+        <div class="smc-brandhead__txt">
+            <p><?= $escaper->escapeHtml(__('Every module from this vendor on this installation, the version each one runs and where its repository lives.')) ?></p>
+        </div>
+        <div class="smc-brandhead__count">
+            <span class="smc-chip smc-chip--strong">
+                <i class="ri-checkbox-circle-line"></i><?= $escaper->escapeHtml(__('%1 enabled', count($enabled))) ?>
+            </span>
+            <?php if ($disabled): ?>
+                <span class="smc-chip"><i class="ri-pause-circle-line"></i><?= $escaper->escapeHtml(__('%1 disabled', count($disabled))) ?></span>
+            <?php endif; ?>
+            <?php if ($notInstalled): ?>
+                <span class="smc-chip"><i class="ri-download-cloud-2-line"></i><?= $escaper->escapeHtml(__('%1 available', count($notInstalled))) ?></span>
+            <?php endif; ?>
+            <a class="smc-btn" href="<?= $escaper->escapeUrl($refreshUrl) ?>">
+                <i class="ri-refresh-line"></i><?= $escaper->escapeHtml(__('Refresh')) ?>
+            </a>
+        </div>
+    </div>
+
+    <?php
+    $renderCard = function (array $mod, string $state) use ($escaper, $iconFor, $bound, $block) {
+        $module  = (string)($mod['module'] ?? '');
+        $repo    = $mod['urls']['repository'] ?? ($mod['url'] ?? null);
+        $docs    = $mod['urls']['docs'] ?? null;
+        $requires = (array)($mod['requires'] ?? []);
+        $core    = $requires ? str_replace(['SMCstylus_MainCore>=', 'SMCstylus_MainCore'], '', (string)reset($requires)) : '';
+        $slug    = strtolower(preg_replace('/(?<!^)[A-Z]/', '-$0', str_replace('SMCstylus_', '', $module)));
+        ?>
+        <div class="smc-mod<?= $state !== 'on' ? ' smc-mod--' . $escaper->escapeHtmlAttr($state) : '' ?>">
+            <div class="smc-mod__ico"><i class="<?= $escaper->escapeHtmlAttr($iconFor($module)) ?>"></i></div>
+            <div class="smc-mod__body">
+                <div class="smc-mod__top">
+                    <b><?= $escaper->escapeHtml($mod['title'] ?? $module) ?></b>
+                    <?php if (!empty($mod['version'])): ?>
+                        <span class="smc-chip"><?= $escaper->escapeHtml($mod['version']) ?></span>
+                    <?php endif; ?>
+                    <?php if ($state === 'off'): ?>
+                        <span class="smc-chip smc-chip--off"><?= $escaper->escapeHtml(__('Disabled')) ?></span>
+                    <?php elseif ($state === 'new'): ?>
+                        <span class="smc-chip smc-chip--off"><?= $escaper->escapeHtml(__('Not installed')) ?></span>
+                    <?php endif; ?>
+                </div>
+                <?php if (!empty($mod['description'])): ?>
+                    <p class="smc-mod__desc"><?= $escaper->escapeHtml($mod['description']) ?></p>
+                <?php endif; ?>
+                <div class="smc-mod__req">
+                    <?php if ($bound($mod['magento'] ?? '')): ?>
+                        <span><i class="ri-shopping-bag-3-line"></i><?= $escaper->escapeHtml(__('Magento %1', $bound($mod['magento']))) ?></span>
+                    <?php endif; ?>
+                    <?php if ($bound($mod['php'] ?? '')): ?>
+                        <span><i class="ri-terminal-box-line"></i><?= $escaper->escapeHtml(__('PHP %1', $bound($mod['php']))) ?></span>
+                    <?php endif; ?>
+                    <?php if ($module === 'SMCstylus_MainCore'): ?>
+                        <span><i class="ri-hand-heart-line"></i><?= $escaper->escapeHtml(__('Required by every module')) ?></span>
+                    <?php elseif ($core !== ''): ?>
+                        <span><i class="ri-stack-line"></i><?= $escaper->escapeHtml(__('Core %1+', trim($core))) ?></span>
+                    <?php endif; ?>
+                    <?php if (!empty($mod['license'])): ?>
+                        <span><i class="ri-copyright-line"></i><?= $escaper->escapeHtml($mod['license']) ?></span>
+                    <?php endif; ?>
+                </div>
+                <?php if ($state === 'new'): ?>
+                    <div class="smc-install">
+                        <i class="ri-terminal-line"></i>composer require smcstylus/module-<?= $escaper->escapeHtml(trim($slug, '-')) ?>
+                    </div>
+                <?php endif; ?>
+                <div class="smc-mod__links">
+                    <?php if ($docs): ?>
+                        <a href="<?= $escaper->escapeUrl($docs) ?>" target="_blank" rel="noopener">
+                            <i class="ri-book-2-line"></i><?= $escaper->escapeHtml(__('Documentation')) ?>
+                        </a>
+                    <?php endif; ?>
+                    <?php if ($repo): ?>
+                        <a href="<?= $escaper->escapeUrl($repo) ?>" target="_blank" rel="noopener">
+                            <i class="ri-github-line"></i><?= $escaper->escapeHtml(__('Repository')) ?>
+                        </a>
+                    <?php endif; ?>
+                    <?php if ($state === 'on'):
+                        $admin = $block->getAdminLinks($module);
+                        foreach (['help' => ['ri-question-line', __('Help')], 'about' => ['ri-information-line', __('About')], 'settings' => ['ri-settings-3-line', __('Settings')]] as $kind => [$icon, $label]):
+                            if (!empty($admin[$kind])): ?>
+                                <a href="<?= $escaper->escapeUrl($admin[$kind]) ?>">
+                                    <i class="<?= $escaper->escapeHtmlAttr($icon) ?>"></i><?= $escaper->escapeHtml($label) ?>
+                                </a>
+                            <?php endif;
+                        endforeach;
+                    endif; ?>
+                </div>
+            </div>
+        </div>
+        <?php
+    };
+    ?>
+
+    <?php if ($enabled): ?>
+        <div class="smc-groupbar">
+            <h3><?= $escaper->escapeHtml(__('Installed and enabled')) ?></h3>
+            <span><?= $escaper->escapeHtml(__('%1 modules', count($enabled))) ?></span>
+        </div>
+        <div class="smc-mods">
+            <?php foreach ($enabled as $mod) {
+                $renderCard($mod, 'on');
+            } ?>
+        </div>
+    <?php endif; ?>
+
+    <?php if ($disabled): ?>
+        <div class="smc-groupbar">
+            <h3><?= $escaper->escapeHtml(__('Installed but disabled')) ?></h3>
+            <span><?= $escaper->escapeHtml(__('%1 modules, code present, not loaded', count($disabled))) ?></span>
+        </div>
+        <div class="smc-mods">
+            <?php foreach ($disabled as $mod) {
+                $renderCard($mod, 'off');
+            } ?>
+        </div>
+    <?php endif; ?>
+
+    <div class="smc-groupbar">
+        <h3><?= $escaper->escapeHtml(__('Available to install')) ?></h3>
+        <span><?= $escaper->escapeHtml(__('%1 modules from the catalogue', count($notInstalled))) ?></span>
+        <span class="smc-groupbar__src">
+            <i class="ri-refresh-line"></i><?= $escaper->escapeHtml(__('Catalogue from github.com/smcstylus/repo-status or www.smcstylus.com, cached. The last downloaded copy, then the bundled one, are used when neither can be reached.')) ?>
+        </span>
+    </div>
+    <?php if ($notInstalled): ?>
+        <div class="smc-mods">
+            <?php foreach ($notInstalled as $mod) {
+                $renderCard($mod, 'new');
+            } ?>
+        </div>
+    <?php else: ?>
+        <div class="smc-panel smc-support">
+            <span class="smc-support__label"><?= $escaper->escapeHtml(__('Everything in the catalogue is already installed on this store.')) ?></span>
+        </div>
+    <?php endif; ?>
+
+    <div class="smc-section">
+        <div class="smc-colophon">
+            <div>
+                <h4><?= $escaper->escapeHtml(__('Authors')) ?></h4>
+                <div class="smc-person">
+                    <b>Mihai Calin Simion</b>
+                    <a href="mailto:simion.mihai.calin@gmail.com">simion.mihai.calin@gmail.com</a>
+                </div>
+                <div class="smc-person">
+                    <b><?= $escaper->escapeHtml(__('SMCstylus Dev Team')) ?></b>
+                    <a href="https://www.smcstylus.com/" target="_blank" rel="noopener">www.smcstylus.com</a>
+                    <span>|</span>
+                    <a href="https://github.com/smcstylus" target="_blank" rel="noopener">github.com/smcstylus</a>
+                </div>
+                <div class="smc-person">
+                    <span><?= $escaper->escapeHtml(__('Repositories')) ?></span>
+                    <a href="https://github.com/smcstylus?tab=repositories&amp;q=magento-" target="_blank" rel="noopener">github.com/smcstylus</a>
+                </div>
+            </div>
+            <div>
+                <h4><?= $escaper->escapeHtml(__('Before you install on production')) ?></h4>
+                <div class="smc-caution">
+                    <i class="ri-alert-line"></i>
+                    <p><?= $escaper->escapeHtml(__('Use these modules on staging first. Keep regular backups, and verify compatibility with your Magento version, your PHP version and any third party extensions you run.')) ?></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

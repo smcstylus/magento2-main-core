@@ -1,0 +1,192 @@
+<?php
+/**
+ * SMCstylus_MainCore – Help page block.
+ *
+ * The MainCore manual. Content only: the shared template
+ * (`SMCstylus_MainCore::help.phtml`) turns these sections into the
+ * page, the same as it does for every other SMCstylus module.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-main-core
+ */
+
+declare(strict_types=1);
+
+namespace SMCstylus\MainCore\Block\Adminhtml\Help;
+
+use SMCstylus\MainCore\Block\Adminhtml\AbstractHelp;
+
+class Index extends AbstractHelp
+{
+    /**
+     * @inheritdoc
+     */
+    public function getModuleSystemName(): string
+    {
+        return 'SMCstylus_MainCore';
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function getIconClass(): string
+    {
+        return 'ri-stack-line';
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function getConfigUrl(): ?string
+    {
+        return $this->getUrl('adminhtml/system_config/edit', ['section' => 'smc_main_core']);
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function getAboutUrl(): ?string
+    {
+        // MainCore does not ship an About page; the Modules dashboard is its
+        // equivalent landing page.
+        return null;
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function getDocSections(): array
+    {
+        return [
+            [
+                'id' => 'overview',
+                'title' => (string)__('What MainCore provides'),
+                'blocks' => [
+                    ['type' => 'p', 'text' => (string)__('SMCstylus_MainCore is the shared foundation every other SMCstylus module depends on. It has no feature an administrator turns on by itself; it is used through the other modules\' menus, and through the `SMCstylus Tools > About SMCstylus > SMCstylus Modules` dashboard this page belongs next to.')],
+                    ['type' => 'ul', 'items' => [
+                        (string)__('The **SMCstylus Tools** admin menu root and the **SMCstylus** tab under `Stores > Configuration`, so every module attaches to one place instead of creating its own top-level entry.'),
+                        (string)__('`LoggerManager`, one logging channel per module, so each module\'s log lines land in their own file instead of Magento\'s general `system.log`.'),
+                        (string)__('`ModuleMeta` and `PluginFeed`, which read the installed modules\' versions and compare them against the remote module catalogue.'),
+                        (string)__('The shared **About** and **Help** page machinery — `AbstractAbout`, `AbstractHelp`, the `about.phtml`/`help.phtml` templates and the `smc_admin_page` layout handle — that renders this very page.'),
+                        (string)__('`IconFontProvider` and the form-widgets JS/CSS: an icon picker and an attribute inserter any module\'s edit form can turn on.'),
+                        (string)__('The bundled icon fonts — Font Awesome 4.7, Font Awesome 6 Free (solid, regular, brands), Bootstrap Icons and Remix Icon — available to every module and to the storefront. All but Remix are scoped under their own classes (`smc-fa47`, `smc-fa6s`, `smc-fa6r`, `smc-fa6b`, `smc-bi`) with renamed font families, so they work next to whatever Font Awesome or Bootstrap the theme loads.'),
+                        (string)__('`Security\\SvgSanitizer` (cleans uploaded SVGs) and `Security\\SignedToken` (HMAC-SHA256 signatures with a key per purpose, derived from the install\'s crypt key; nothing is signed or verified without one).'),
+                    ]],
+                    ['type' => 'note', 'text' => (string)__('Every other SMCstylus module declares a `<sequence>` dependency on `SMCstylus_MainCore` in its `module.xml`, so MainCore is always installed and enabled before any module that needs it.')],
+                ],
+            ],
+            [
+                'id' => 'dashboard',
+                'title' => (string)__('The Modules dashboard'),
+                'blocks' => [
+                    ['type' => 'p', 'text' => (string)__('`SMCstylus Tools > About SMCstylus > SMCstylus Modules` (`smcmaincore/modules/index`) is the single place that shows every SMCstylus module on this installation, split into three groups.')],
+                    ['type' => 'table', 'head' => [(string)__('Group'), (string)__('What it means')], 'rows' => [
+                        [(string)__('Installed and enabled'), (string)__('The module\'s code is present and Magento has it switched on.')],
+                        [(string)__('Installed but disabled'), (string)__('Code present on disk, but the module is not loaded. Usually `bin/magento module:disable` was run, or the module failed to enable.')],
+                        [(string)__('Available to install'), (string)__('Modules in the catalogue that are not yet on this installation at all.')],
+                    ]],
+                    ['type' => 'p', 'text' => (string)__('Every installed and enabled module links, after its repository, to its own **Help**, **About** and **Settings** pages: those it has, taken from its admin menu entries, and only those the current admin role may open.')],
+                    ['type' => 'h3', 'text' => (string)__('Where the catalogue comes from')],
+                    ['type' => 'p', 'text' => (string)__('The "Available to install" group, the version/description/licence shown for every module and the icon of each card come from the **module registry**, a JSON list published in the public `repo-status` repository: `https://raw.githubusercontent.com/smcstylus/repo-status/main/magento2/smcstylus_magento_modules.json` (with `smcstylus.com` as the second source).')],
+                    ['type' => 'p', 'text' => (string)__('`PluginFeed` keeps a local copy at `var/smcstylus/maincore/plugin_feed.json` and serves it for 15 minutes before asking the remote again. When neither source can be reached, that local copy is served whatever its age, unless the copy bundled with the module at `etc/smcstylus_magento_modules.json` is newer (it records a higher Main Core version, as after an upgrade) or there is no local copy at all: then the bundled copy is served.')],
+                    ['type' => 'p', 'text' => (string)__('The local copy is downloaded at every `setup:upgrade` and by a cron job whose schedule is set in `Stores > Configuration > SMCstylus > SMCstylus Main Core > Module registry > Refresh Schedule`: daily (04:00, the default), weekly (Sunday 04:00) or off. Needs Magento\'s cron.')],
+                    ['type' => 'h3', 'text' => (string)__('Module icons')],
+                    ['type' => 'p', 'text' => (string)__('An installed module brings its own icon: its `composer.json` declares `extra.smcstylus.icon_class` (a Remix Icon class, lowercase letters, digits, space, dash and underscore, at most 64 characters; anything else is ignored). The card shows that icon first, then the registry\'s `assets.icon_class`, then Main Core\'s built-in list, then a puzzle piece. New modules should declare it, so they look right even when they are missing from the registry.')],
+                    ['type' => 'warn', 'text' => (string)__('Offline, the dashboard keeps working from the last downloaded copy, or the bundled one, so the list it shows can be older than what is actually published.')],
+                ],
+            ],
+            [
+                'id' => 'admin-pages',
+                'title' => (string)__('Shared admin pages'),
+                'blocks' => [
+                    ['type' => 'p', 'text' => (string)__('A module gets an About or Help page by supplying content, not by building a page from scratch. Both pages share one template each and one CSS file, all shipped by MainCore, so every module\'s About and Help page looks and behaves the same.')],
+                    ['type' => 'ol', 'items' => [
+                        (string)__('Extend `SMCstylus\\MainCore\\Block\\Adminhtml\\AbstractAbout` for an About page, or `SMCstylus\\MainCore\\Block\\Adminhtml\\AbstractHelp` for a Help page (which itself extends `AbstractAbout`).'),
+                        (string)__('Override `getModuleSystemName()` with the module\'s name, and for a Help page, `getDocSections()` with the manual. `AbstractHelp`\'s class docblock defines the exact shape a section and a block must have.'),
+                        (string)__('Add a controller extending `Magento\\Backend\\App\\Action` whose `execute()` builds a `Magento\\Framework\\View\\Result\\Page`, sets the active menu and prepends the page title.'),
+                        (string)__('Point a layout XML file at the shared template and include the `smc_admin_page` handle, which brings in the Remix Icon font and the shared page CSS.'),
+                    ]],
+                    ['type' => 'code', 'text' => "<update handle=\"smc_admin_page\"/>\n<block class=\"Vendor\\Module\\Block\\Adminhtml\\Help\\Index\"\n       name=\"vendor_module_help\"\n       template=\"SMCstylus_MainCore::help.phtml\"/>"],
+                    ['type' => 'p', 'text' => (string)__('This page is built exactly that way: `SMCstylus\\MainCore\\Block\\Adminhtml\\Help\\Index` extends `AbstractHelp`, its layout is `smcmaincore_help_index.xml`, and its controller is `SMCstylus\\MainCore\\Controller\\Adminhtml\\Help\\Index`.')],
+                ],
+            ],
+            [
+                'id' => 'form-widgets',
+                'title' => (string)__('Shared form widgets'),
+                'blocks' => [
+                    ['type' => 'p', 'text' => (string)__('`Block\\Adminhtml\\FormWidgets` and `view/adminhtml/web/js/form-widgets.js` provide two building blocks any module\'s edit form can use without writing its own JavaScript.')],
+                    ['type' => 'h3', 'text' => (string)__('The icon picker')],
+                    ['type' => 'p', 'text' => (string)__('Controls above an `icon_class` field: open a searchable modal, browse every icon class across the configured icon font libraries (Remix Icon, plus whatever the active theme already ships, such as Font Awesome), pick one, clear it, or preview whatever value is currently set. `IconFontProvider` reads the class lists straight out of each library\'s stylesheet, so nothing is hardcoded and upgrading a font changes the list with it.')],
+                    ['type' => 'h3', 'text' => (string)__('The attribute inserter')],
+                    ['type' => 'p', 'text' => (string)__('An "Insert attribute" bar above a content editor (TinyMCE or a plain textarea) that drops a directive at the cursor, so an editor can reference a per-record value without memorising its code. `FormWidgets` builds an empty bar by default; a module supplies its own items and directive by overriding `getInserterItems()` and `getInserterDirective()`.')],
+                    ['type' => 'note', 'text' => (string)__('The same JS file also wires real collapse/expand behaviour onto Magento\'s per-scope fieldsets, which otherwise render inert because the admin theme does not ship the Bootstrap JS their markup expects.')],
+                ],
+            ],
+            [
+                'id' => 'logging',
+                'title' => (string)__('Logging'),
+                'blocks' => [
+                    ['type' => 'p', 'text' => (string)__('`LoggerManager` hands out one Monolog channel per module name, cached for the request, instead of every module writing to Magento\'s shared `system.log`.')],
+                    ['type' => 'ul', 'items' => [
+                        (string)__('Each channel writes to `var/log/smcstylus_<channel>.log`, for example `var/log/smcstylus_maincore.log` for MainCore\'s own channel.'),
+                        (string)__('The channel name is sanitized to lowercase `a-z0-9_-`; anything else is dropped, and an empty result falls back to `maincore`.'),
+                        (string)__('In **developer** mode the file receives everything from `DEBUG` up. In **default** mode it receives `INFO` and up. In **production** mode it receives `WARNING` and up, so the errors of a live store are kept while routine lines are not written.'),
+                        (string)__('Every line also carries the calling file and line for `WARNING` and above, and the current admin user\'s id and username when one is logged in.'),
+                    ]],
+                    ['type' => 'p', 'text' => (string)__('A module obtains its channel by injecting `LoggerManager` and calling `->get(\'channel\')` with its own short name (`Modules.php` and `PluginFeed.php` both use `\'maincore\'`), or `->getForModule(\'SMCstylus_ModuleName\')`, which derives the channel from the module name automatically. Classes that prefer not to inject `LoggerManager` directly can instead use the `ModuleLoggerTrait`, which derives the module name from its own namespace and exposes `logInfo()`, `logWarning()`, `logError()`, `logDebug()` and `logException()` helpers.')],
+                ],
+            ],
+            [
+                'id' => 'services',
+                'title' => (string)__('Services for other modules'),
+                'blocks' => [
+                    ['type' => 'p', 'text' => (string)__('MainCore ships small services that any SMCstylus module can inject (`SMCstylus\\MainCore\\Model` classes and `LoggerManager`, none needs configuration). Each does one job and returns a result instead of throwing, so a cron job or a CLI command can run them unattended.')],
+                    ['type' => 'ul', 'items' => [
+                        (string)__('`Image\\MediaPathGuard` (`isValidRelative()`, `confine()`, `inspect()`) decides what a public media image is: a plain png/jpeg/webp path under `pub/media`, outside Magento\'s private roots (`customer`, `customer_address`, `downloadable`, `custom_options`, `import`, `tmp`, `captcha`) and hidden folders, no symlink out of it, and a declared size of at most 6000 px a side and 36 MP.'),
+                        (string)__('`Image\\WebpConverter::convert($source, $target, $quality, $cwebpBinary)` writes a WebP copy of a JPEG or PNG (quality 40-95) with cwebp when a binary is given, otherwise with GD, and returns a `ConvertResult` (`status` done, not_smaller, refused or failed, bytes in and out, encoder, error). The copy goes to a temporary file first and is kept only when it is under 95 % of the source.'),
+                        (string)__('`Process\\Runner::run($argv, $timeout, $cwd)` runs one child process from an argument list: no shell, a fixed PATH, `nice -n 19`, output capped at 1 MB per stream, killed at the deadline. It returns `exit`, `stdout`, `stderr` and `timedOut`; `isAvailable()` tells whether `proc_open` is allowed on this server.'),
+                        (string)__('`Process\\ManagedBinary`: `locate()` returns the first usable binary (a system path, then a managed or custom path whose SHA-256 matches; never one under `pub/` or `vendor/`); `install()` downloads pinned candidates into a folder under `var/smcstylus/`, verifies the checksums, runs the caller\'s self-test on a staged copy and only then replaces the target. It returns an `InstallResult` (`ok`, `path`, `version`, `attempts`).'),
+                        (string)__('`Job\\BoundedRun::execute($lockName, $budgetSeconds, $claimBatch, $processItem, $preflight, $onFailure)` is a time-boxed batch loop under a lock. It returns a `RunSummary` (`claimed`, `processed`, `failed`, `stoppedBy` lock, budget, preflight or empty, `seconds`); one failing item is reported to `$onFailure` and does not stop the run.'),
+                        (string)__('`Fs\\DiskFreeGuard::hasAtLeastMb($path, $mb)` says whether a path has at least that much free disk space.'),
+                        (string)__('`LoggerManager::once($channel, $level, $key, $message)` logs a message once per key and per process (at most 50 keys per channel are remembered), so a loop over many bad records cannot flood a log.'),
+                    ]],
+                    ['type' => 'warn', 'text' => (string)__('Use `Runner`, `ManagedBinary` and `BoundedRun` from cron or the CLI, never inside a storefront request.')],
+                ],
+            ],
+            [
+                'id' => 'xml-check',
+                'title' => (string)__('XML check on staging'),
+                'blocks' => [
+                    ['type' => 'p', 'text' => (string)__('In **developer** mode, which a staging installation runs in, MainCore checks the XML files of every SMCstylus module when one of them changes: no byte order mark, valid UTF-8, well formed, and valid against the XSD the file declares. Only problems are written, to `var/log/smcstylus_xml_check.log`.')],
+                    ['type' => 'note', 'text' => (string)__('In **production** mode the check never runs, so it costs a live store nothing.')],
+                ],
+            ],
+            [
+                'id' => 'requirements',
+                'title' => (string)__('Requirements and versioning'),
+                'blocks' => [
+                    ['type' => 'p', 'text' => (string)__('Every SMCstylus module that needs MainCore declares a floor version for it, for example `SMCstylus_MainCore>=1.8.4` in its `composer.json` `extra.smcstylus.requires` (or the catalogue\'s `requires` array), so an administrator installing that module also gets a MainCore new enough to support it.')],
+                    ['type' => 'warn', 'text' => (string)__('A module\'s own version must be identical in `composer.json` (`version`) and in `etc/module.xml` (`setup_version`). The dashboard and the About/Help pages prefer the `composer.json` value when both are readable; if the two disagree, whichever one gets displayed will not match the other, and the mismatch usually means a release step was skipped.')],
+                    ['type' => 'p', 'text' => (string)__('MainCore declares no dependency on any other SMCstylus module: it is the one every other module requires, not the other way round. Its own version is shown at the top of this page.')],
+                ],
+            ],
+            [
+                'id' => 'troubleshooting',
+                'title' => (string)__('Troubleshooting'),
+                'blocks' => [
+                    ['type' => 'table', 'head' => [(string)__('Symptom'), (string)__('Cause and fix')], 'rows' => [
+                        [(string)__('A module is missing from the dashboard entirely'), (string)__('The dashboard only lists modules whose name starts with `SMCstylus_`. Confirm the module is actually registered (`bin/magento module:status`) and that its `registration.php` uses that vendor prefix.')],
+                        [(string)__('A module shows as "Installed but disabled"'), (string)__('Its code is present but Magento has it switched off. Enable it with `bin/magento module:enable <Vendor_Module>` and run setup upgrade.')],
+                        [(string)__('The catalogue looks stale, or a module you know was just published is missing from "Available to install"'), (string)__('The feed is cached for 15 minutes; use **Refresh** on the dashboard to force a re-fetch. If neither GitHub nor `smcstylus.com` can be reached the page is silently serving the bundled `etc/smcstylus_magento_modules.json`, which is only as current as MainCore\'s own last release.')],
+                        [(string)__('Icons are not rendering on an About, Help or Modules page'), (string)__('The page is missing the `smc_admin_page` layout handle, so the bundled Remix Icon stylesheet was never loaded. Add `<update handle="smc_admin_page"/>` to the page\'s layout XML.')],
+                        [(string)__('A module\'s custom admin page renders unstyled, with no panels or spacing'), (string)__('Same cause as above: the layout is missing `<update handle="smc_admin_page"/>`, so `admin-pages.css` was never included.')],
+                        [(string)__('The icon picker or attribute inserter does not appear on a form'), (string)__('`FormWidgets::getInserterItems()` returns an empty array by default, which tells the JS not to build the bar at all. A module must override it (and usually `getInserterDirective()`) to supply its own items.')],
+                        [(string)__('A module\'s log file never appears under `var/log`'), (string)__('The file is created on the first line written. In **production** mode only warnings and errors are written, so a module that had none has no file yet; informational lines appear only in **default** or **developer** mode.')],
+                    ]],
+                ],
+            ],
+        ];
+    }
+}

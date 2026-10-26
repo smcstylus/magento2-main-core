@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_MainCore – Shared configuration tab.
+ *
+ * Declares the "SMCstylus" tab in Stores → Configuration once, the same way
+ * MainCore owns the "SMCstylus Tools" admin menu root. Every SMCstylus module
+ * points its own section at this tab with <tab>smcstylus</tab> instead of
+ * dropping its settings under Magento's General tab. MainCore's own section
+ * holds the module registry refresh schedule.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-main-core
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="smcstylus" translate="label" sortOrder="400" class="smc-config-tab">
+            <label>SMCstylus</label>
+        </tab>
+        <section id="smc_main_core" translate="label" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+            <label>Main Core</label>
+            <tab>smcstylus</tab>
+            <resource>SMCstylus_MainCore::config</resource>
+            <group id="registry" translate="label comment" sortOrder="10" showInDefault="1">
+                <label>Module registry</label>
+                <comment>The list of SMCstylus modules shown on the Modules and About pages is downloaded from the public repo-status repository (github.com/smcstylus/repo-status), kept in var/smcstylus/maincore/plugin_feed.json for offline use, and refreshed at setup:upgrade and by this schedule.</comment>
+                <field id="refresh" translate="label comment" type="select" sortOrder="10" showInDefault="1">
+                    <label>Refresh Schedule</label>
+                    <source_model>SMCstylus\MainCore\Model\Config\Source\RefreshSchedule</source_model>
+                    <backend_model>SMCstylus\MainCore\Model\Config\Backend\RegistryRefreshCron</backend_model>
+                    <comment>Off keeps the last downloaded copy, or the one bundled with the module, until the next setup:upgrade. Needs Magento's cron.</comment>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>
