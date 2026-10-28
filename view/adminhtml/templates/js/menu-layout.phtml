@@ -1,0 +1,21 @@
+<?php
+/**
+ * SMCstylus_MainCore – Starts menu-layout.js for the tabs and submenu layouts.
+ *
+ * @var \SMCstylus\MainCore\Block\Adminhtml\MenuLayout $block
+ * @var \Magento\Framework\Escaper $escaper
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-main-core
+ */
+
+$layout = $block->getLayoutMode();
+if ($layout === '') {
+    return;
+}
+?>
+<script type="text/x-magento-init">
+<?= /* @noEscape */ json_encode(['*' => ['SMCstylus_MainCore/js/menu-layout' => ['layout' => $layout]]], JSON_HEX_TAG | JSON_HEX_AMP) ?>
+</script>

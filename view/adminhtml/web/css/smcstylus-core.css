@@ -271,3 +271,128 @@ a[data-ui-id="menu-item-SMCstylus_MainCore::root"]::before {
 .data-grid a {
     cursor: pointer;
 }
+
+
+/* ============================================================
+ * SMCstylus_MainCore – Grouped "SMCstylus Tools" menu
+ * ============================================================
+ * Plugin\Backend\MenuGroups nests the modules under a group per domain;
+ * js/menu-layout.js adds smc-menu--submenu or smc-menu--tabs to the root.
+ * Without the script the grouped menu shows fully expanded.
+ * ============================================================ */
+
+#menu-smcstylus-maincore-root .submenu .level-1 .level-2.parent {
+    margin-bottom: 0;
+}
+
+/* --- submenu: group > module (toggle) > pages --- */
+#menu-smcstylus-maincore-root.smc-menu--submenu .level-2.parent > a {
+    position: relative;
+    padding-right: 3rem;
+}
+
+#menu-smcstylus-maincore-root.smc-menu--submenu .level-2.parent > a::after {
+    content: "";
+    position: absolute;
+    right: 1.5rem;
+    top: 50%;
+    width: .6rem;
+    height: .6rem;
+    margin-top: -.4rem;
+    border-right: 2px solid #a79d95;
+    border-bottom: 2px solid #a79d95;
+    transform: rotate(-45deg);
+    transition: transform .2s ease;
+}
+
+#menu-smcstylus-maincore-root.smc-menu--submenu .level-2.parent.smc-open > a {
+    color: #fff;
+    font-weight: 600;
+}
+
+#menu-smcstylus-maincore-root.smc-menu--submenu .level-2.parent.smc-open > a::after {
+    transform: rotate(45deg);
+    border-color: #eb5202;
+}
+
+#menu-smcstylus-maincore-root.smc-menu--submenu .level-2.parent > .submenu {
+    display: none;
+    margin: 0 0 .8rem 1.5rem;
+    border-left: 2px solid rgba(235, 82, 2, .55);
+}
+
+#menu-smcstylus-maincore-root.smc-menu--submenu .level-2.parent.smc-open > .submenu {
+    display: block;
+}
+
+#menu-smcstylus-maincore-root.smc-menu--submenu .level-3 a {
+    padding: .7rem 1.5rem .8rem 1.2rem;
+    font-size: 1.3rem;
+}
+
+/* --- tabs: one tab per group --- */
+#menu-smcstylus-maincore-root .smc-menu-tabs {
+    display: flex;
+    flex-wrap: nowrap; /* the panel is shrink-to-fit: wrapping would stack the tabs */
+    white-space: nowrap;
+    gap: .2rem;
+    margin: -.6rem 3rem 2rem;
+    border-bottom: 1px solid rgba(255, 255, 255, .12);
+}
+
+#menu-smcstylus-maincore-root .smc-menu-tab {
+    margin-bottom: -1px;
+    padding: .9rem 1.4rem 1rem;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    color: #a79d95;
+    font-size: 1.3rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#menu-smcstylus-maincore-root .smc-menu-tab:hover,
+#menu-smcstylus-maincore-root .smc-menu-tab:focus-visible {
+    color: #fff;
+    outline: none;
+}
+
+#menu-smcstylus-maincore-root .smc-menu-tab[aria-selected="true"] {
+    color: #fff;
+    border-bottom-color: #eb5202;
+}
+
+#menu-smcstylus-maincore-root.smc-menu--tabs .smc-tab-hidden {
+    display: none;
+}
+
+/* the tab already names the group */
+#menu-smcstylus-maincore-root.smc-menu--tabs .level-1.parent > .submenu-group-title {
+    display: none;
+}
+
+/* the chosen group's modules side by side, like Magento's own columns;
+   a wide group scrolls inside Magento's panel (overflow-x: auto) */
+#menu-smcstylus-maincore-root.smc-menu--tabs .level-1.parent > .submenu > ul {
+    display: flex;
+    flex-wrap: nowrap;
+}
+
+#menu-smcstylus-maincore-root.smc-menu--tabs .level-2.parent {
+    flex: 0 0 auto;
+    min-width: 20rem;
+    margin-right: 1.5rem;
+    margin-bottom: 2.5rem;
+}
+
+/* a module name heads its column, like a Magento section title */
+#menu-smcstylus-maincore-root.smc-menu--tabs .level-2.parent > a {
+    margin-bottom: .7rem;
+    color: #a79d95;
+    font-size: 1.6rem;
+    font-weight: 600;
+    pointer-events: none;
+}

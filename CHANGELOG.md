@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.12.0] - 2026-10-28
+
+### Added
+
+- **SMCstylus Tools menu layout**, a new setting (Stores > Configuration > SMCstylus > Main Core > Admin menu, `smc_main_core/menu/layout`): **Submenu** (default) groups the modules by domain, group > module > pages, and a module opens its pages on click (one at a time, the one holding the current page first); **Tabs** shows one tab per group with its modules side by side and remembers the last tab; **As declared** keeps one column per module, as before. Saving the setting clears Magento's cached admin menu.
+- The grouping happens when the menu is shown (`Plugin\Backend\MenuGroups`, after `Magento\Backend\Model\Menu\Config::getMenu()`): modules keep declaring their section under `SMCstylus_MainCore::root`, so no `menu.xml` points at a parent an older Main Core lacks. Groups: Catalog & Products, Checkout & Customers, Navigation & Content, Marketing & Traffic, Security, Development, Other. A module picks one with `composer.json` `extra.smcstylus.menu_group` (`ModuleMeta::getComposerMeta()` returns it); the modules released before the field are listed in the plugin; anything else lands in Other. Main Core's own section stays first. Without JavaScript the grouped menu shows fully expanded.
+- Translations of the new texts in Romanian, French, German and Italian.
+
+### Changed
+
+- The HTTP client's User-Agent carries 1.12.0.
+- Registry: the bundled snapshot lists Main Core 1.12.0.
+
 ## [1.11.0] - 2026-10-26
 
 ### Changed

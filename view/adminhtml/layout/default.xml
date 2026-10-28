@@ -32,6 +32,10 @@
             <block class="Magento\Framework\View\Element\Template"
                    name="smcstylus.maincore.dummymenutitle.fix"
                    template="SMCstylus_MainCore::js/smc-dummymenutitle-fix.phtml"/>
+            <!-- Tabs or accordion for the grouped SMCstylus Tools menu (Main Core settings) -->
+            <block class="SMCstylus\MainCore\Block\Adminhtml\MenuLayout"
+                   name="smcstylus.maincore.menu.layout"
+                   template="SMCstylus_MainCore::js/menu-layout.phtml"/>
         </referenceContainer>
     </body>
 </page>

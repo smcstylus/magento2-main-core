@@ -24,6 +24,15 @@
             <label>Main Core</label>
             <tab>smcstylus</tab>
             <resource>SMCstylus_MainCore::config</resource>
+            <group id="menu" translate="label" sortOrder="5" showInDefault="1">
+                <label>Admin menu</label>
+                <field id="layout" translate="label comment" type="select" sortOrder="10" showInDefault="1">
+                    <label>SMCstylus Tools layout</label>
+                    <source_model>SMCstylus\MainCore\Model\Config\Source\MenuLayout</source_model>
+                    <backend_model>SMCstylus\MainCore\Model\Config\Backend\MenuLayout</backend_model>
+                    <comment>How the SMCstylus Tools menu shows the modules. Submenu and Tabs group them by domain (Catalog, Checkout, Marketing...); As declared shows one column per module, in the order the modules set.</comment>
+                </field>
+            </group>
             <group id="registry" translate="label comment" sortOrder="10" showInDefault="1">
                 <label>Module registry</label>
                 <comment>The list of SMCstylus modules shown on the Modules and About pages is downloaded from the public repo-status repository (github.com/smcstylus/repo-status), kept in var/smcstylus/maincore/plugin_feed.json for offline use, and refreshed at setup:upgrade and by this schedule.</comment>

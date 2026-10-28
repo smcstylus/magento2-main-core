@@ -39,7 +39,8 @@ they all look and behave the same.
 <td width="33%" valign="top">
 
 ### 🧭 One admin menu
-**SMCstylus Tools** is the menu root every module hangs its pages under.
+**SMCstylus Tools** is the menu root every module hangs its pages under, grouped by domain as a
+submenu (default), as tabs, or one column per module.
 
 </td>
 <td width="33%" valign="top">
@@ -183,6 +184,22 @@ declare a Remix Icon class in the module's `composer.json`.
 Lowercase letters, digits, space, `-` and `_`, at most 64 characters (`^[a-z0-9][a-z0-9 _-]{0,63}$`);
 anything else is ignored with a warning in the `maincore` log. Card icon priority: the module's own
 `icon_class`, then the registry's `assets.icon_class`, then Main Core's built-in list, then `ri-puzzle-line`.
+
+### Menu group
+
+**Stores > Configuration > SMCstylus > Main Core > Admin menu > SMCstylus Tools layout** sets how the menu shows
+the modules: **Submenu** (default: group, then module, then its pages, one module open at a time), **Tabs**
+(one tab per group, the last one remembered) or **As declared** (one column per module, as before 1.12.0).
+Submenu and Tabs group the modules by domain when the menu is shown; a module's `menu.xml` still declares
+its section under `SMCstylus_MainCore::root`, so it works with any Main Core version. A module picks its group in
+`composer.json`:
+
+```json
+"extra": { "smcstylus": { "menu_group": "catalog" } }
+```
+
+Groups: `catalog`, `checkout`, `content`, `marketing`, `security`, `developer`, `other`. An unknown value is
+ignored; modules released before the field have their group built in, anything else goes to `other`.
 
 ## Links
 

@@ -4,9 +4,9 @@
     "module": "SMCstylus_MainCore",
     "slug": "main-core",
     "title": "Main Core",
-    "version": "1.11.0",
+    "version": "1.12.0",
     "license": "MIT",
-    "release_date": "2026-10-26",
+    "release_date": "2026-10-28",
     "magento": {
       "min": "2.4.5",
       "maxTested": "2.4.6-p15",
@@ -570,9 +570,9 @@
     "module": "SMCstylus_CspManager",
     "slug": "csp-manager",
     "title": "CSP Manager",
-    "version": "1.0.1",
+    "version": "1.2.0",
     "license": "MIT",
-    "release_date": "2026-10-26",
+    "release_date": "2026-10-28",
     "magento": {
       "min": "2.4.6",
       "maxTested": "2.4.6-p15",
@@ -788,5 +788,42 @@
       "pgp_signature": null
     },
     "description": "Google reCAPTCHA protection for Magento forms, checkout and custom endpoints."
+  },
+  {
+    "vendor": "SMCstylus",
+    "module": "SMCstylus_NewsletterCoupon",
+    "slug": "newsletter-coupon",
+    "title": "Newsletter Coupon",
+    "version": "1.0.1",
+    "license": "MIT",
+    "release_date": "2026-10-28",
+    "magento": {
+      "min": "2.4.6",
+      "maxTested": "2.4.6-p15",
+      "edition": [
+        "CE",
+        "EE"
+      ]
+    },
+    "php": {
+      "min": "8.1",
+      "maxTested": "8.1"
+    },
+    "requires": [
+      "SMCstylus_MainCore>=1.8.4"
+    ],
+    "urls": {
+      "repository": "https://github.com/smcstylus/magento2-newsletter-coupon",
+      "docs": "https://github.com/smcstylus/magento2-newsletter-coupon#readme",
+      "changelog": "https://github.com/smcstylus/magento2-newsletter-coupon/blob/main/CHANGELOG.md"
+    },
+    "assets": {
+      "icon_class": "ri-coupon-3-line"
+    },
+    "security": {
+      "checksum_sha256": null,
+      "pgp_signature": null
+    },
+    "description": "Newsletter popup with a unique, single-use discount code by email for new subscribers: tied to the address, time-limited, first order only, never on products already discounted; codes by hand and a list of every code."
   }
 ]

@@ -296,7 +296,7 @@ class ModuleMeta
      *
      * @return array{
      *   name?:string, description?:string, homepage?:string, version?:string,
-     *   license?:string, url?:string, release_date?:string, icon_class?:string,
+     *   license?:string, url?:string, release_date?:string, icon_class?:string, menu_group?:string,
      *   magento?:array<string,mixed>, php?:array<string,mixed>, requires?:array<int,string>,
      *   urls?:array<string,mixed>, keywords?:array<int,string>
      * }
@@ -365,6 +365,9 @@ class ModuleMeta
                 }
                 if (!empty($sx['icon_class']) && is_string($sx['icon_class'])) {
                     $out['icon_class'] = trim($sx['icon_class']); // raw: the Modules block validates it
+                }
+                if (!empty($sx['menu_group']) && is_string($sx['menu_group'])) {
+                    $out['menu_group'] = trim($sx['menu_group']); // raw: Plugin\Backend\MenuGroups validates it
                 }
                 if (!empty($sx['release_date']) && is_string($sx['release_date'])) {
                     $out['release_date'] = $sx['release_date'];
