@@ -794,9 +794,9 @@
     "module": "SMCstylus_NewsletterCoupon",
     "slug": "newsletter-coupon",
     "title": "Newsletter Coupon",
-    "version": "1.0.1",
+    "version": "1.1.0",
     "license": "MIT",
-    "release_date": "2026-10-28",
+    "release_date": "2026-10-29",
     "magento": {
       "min": "2.4.6",
       "maxTested": "2.4.6-p15",
@@ -824,6 +824,6 @@
       "checksum_sha256": null,
       "pgp_signature": null
     },
-    "description": "Newsletter popup with a unique, single-use discount code by email for new subscribers: tied to the address, time-limited, first order only, never on products already discounted; codes by hand and a list of every code."
+    "description": "Newsletter popup and newsletter forms with email confirmation; each new subscriber gets a unique, single-use discount code: tied to the address, time-limited, first order only, never on products already discounted; codes by hand and a list of every code."
   }
 ]
