@@ -683,9 +683,9 @@
     "module": "SMCstylus_GoogleTagManager",
     "slug": "google-tag-manager",
     "title": "Google Tag Manager",
-    "version": "1.0.3",
+    "version": "1.0.4",
     "license": "MIT",
-    "release_date": "2026-10-26",
+    "release_date": "2026-10-28",
     "magento": {
       "min": "2.4.6",
       "maxTested": "2.4.6-p15",
