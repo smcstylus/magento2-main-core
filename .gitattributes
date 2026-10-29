@@ -1,0 +1,12 @@
+# Third-party libraries and fonts (see view/base/web/icons/NOTICE.txt)
+view/base/web/css/remixicon.css            linguist-vendored
+view/base/web/fonts/**                     linguist-vendored
+view/frontend/web/css/font-awesome.min.css linguist-vendored
+view/frontend/web/css/owl.carousel.css     linguist-vendored
+view/frontend/web/css/owl.theme.css        linguist-vendored
+view/frontend/web/fonts/**                 linguist-vendored
+view/frontend/web/js/devbridgeAutocomplete.js linguist-vendored
+view/frontend/web/js/owl.carousel.min.js   linguist-vendored
+view/base/web/icons/**                     linguist-vendored
+# Produced by tools/build-scoped-icons.php
+view/base/web/icons/**/smc-*.css           linguist-generated

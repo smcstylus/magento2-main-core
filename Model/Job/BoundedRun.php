@@ -16,12 +16,17 @@ declare(strict_types=1);
 
 namespace SMCstylus\MainCore\Model\Job;
 
+use Magento\Framework\Event\ManagerInterface;
 use Magento\Framework\Lock\LockManagerInterface;
+use SMCstylus\MainCore\Logger\LoggerManager;
 
 class BoundedRun
 {
-    public function __construct(private readonly LockManagerInterface $lockManager)
-    {
+    public function __construct(
+        private readonly LockManagerInterface $lockManager,
+        private readonly ManagerInterface $eventManager,
+        private readonly LoggerManager $loggerManager
+    ) {
     }
 
     /**
@@ -29,6 +34,7 @@ class BoundedRun
      * @param callable(mixed):void $processItem
      * @param (callable():bool)|null $preflight  false stops the run before the next batch is claimed
      * @param (callable(mixed, \Throwable):void)|null $onFailure
+     * @param string|null $jobCode  reported with the run; defaults to the lock name
      */
     public function execute(
         string $lockName,
@@ -36,7 +42,31 @@ class BoundedRun
         callable $claimBatch,
         callable $processItem,
         ?callable $preflight = null,
-        ?callable $onFailure = null
+        ?callable $onFailure = null,
+        ?string $jobCode = null
+    ): RunSummary {
+        $result = $this->run($lockName, $budgetSeconds, $claimBatch, $processItem, $preflight, $onFailure);
+        // every returned run is reported, including the one stopped by the lock; a listener never changes the result
+        try {
+            $this->eventManager->dispatch('smcstylus_job_run_after', [
+                'job_code' => $jobCode ?? $lockName,
+                'summary' => $result,
+            ]);
+        } catch (\Throwable $e) {
+            $this->loggerManager->getForModule('SMCstylus_MainCore')->error(
+                'smcstylus_job_run_after listener failed: ' . $e->getMessage()
+            );
+        }
+        return $result;
+    }
+
+    private function run(
+        string $lockName,
+        int $budgetSeconds,
+        callable $claimBatch,
+        callable $processItem,
+        ?callable $preflight,
+        ?callable $onFailure
     ): RunSummary {
         $start = microtime(true);
         $claimed = $processed = $failed = 0;

@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.14.0] - 2026-10-29
+
+### Added
+
+- `Job\BoundedRun` reports every run it returns through the `smcstylus_job_run_after` event, also a run stopped by the lock: `job_code` (new optional last argument of `execute()`, the lock name when not given) and `summary` (the `RunSummary`). A listener that throws is logged and never changes the result. Existing callers need no change. Documented in the README and on the Help page, with translations.
+
+### Changed
+
+- The HTTP client's User-Agent carries 1.14.0.
+- Registry: the bundled snapshot lists Main Core 1.14.0.
+
 ## [1.13.0] - 2026-10-29
 
 ### Added
