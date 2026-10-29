@@ -81,7 +81,7 @@ Close,Close
 All libraries,All libraries
 No icon matches that search.,No icon matches that search.
 Show more,Show more
-"Signing needs an encryption key in app/etc/env.php.","Signing needs an encryption key in app/etc/env.php."
+Signing needs an encryption key in app/etc/env.php.,Signing needs an encryption key in app/etc/env.php.
 What MainCore provides,What MainCore provides
 "SMCstylus_MainCore is the shared foundation every other SMCstylus module depends on. It has no feature an administrator turns on by itself; it is used through the other modules' menus, and through the `SMCstylus Tools > About SMCstylus > SMCstylus Modules` dashboard this page belongs next to.","SMCstylus_MainCore is the shared foundation every other SMCstylus module depends on. It has no feature an administrator turns on by itself; it is used through the other modules' menus, and through the `SMCstylus Tools > About SMCstylus > SMCstylus Modules` dashboard this page belongs next to."
 "The **SMCstylus Tools** admin menu root and the **SMCstylus** tab under `Stores > Configuration`, so every module attaches to one place instead of creating its own top-level entry.","The **SMCstylus Tools** admin menu root and the **SMCstylus** tab under `Stores > Configuration`, so every module attaches to one place instead of creating its own top-level entry."
@@ -177,20 +177,21 @@ Services for other modules,Services for other modules
 "`Fs\DiskFreeGuard::hasAtLeastMb($path, $mb)` says whether a path has at least that much free disk space.","`Fs\DiskFreeGuard::hasAtLeastMb($path, $mb)` says whether a path has at least that much free disk space."
 "`LoggerManager::once($channel, $level, $key, $message)` logs a message once per key and per process (at most 50 keys per channel are remembered), so a loop over many bad records cannot flood a log.","`LoggerManager::once($channel, $level, $key, $message)` logs a message once per key and per process (at most 50 keys per channel are remembered), so a loop over many bad records cannot flood a log."
 "Use `Runner`, `ManagedBinary` and `BoundedRun` from cron or the CLI, never inside a storefront request.","Use `Runner`, `ManagedBinary` and `BoundedRun` from cron or the CLI, never inside a storefront request."
-"Module icons","Module icons"
+Module icons,Module icons
 "An installed module brings its own icon: its `composer.json` declares `extra.smcstylus.icon_class` (a Remix Icon class, lowercase letters, digits, space, dash and underscore, at most 64 characters; anything else is ignored). The card shows that icon first, then the registry's `assets.icon_class`, then Main Core's built-in list, then a puzzle piece. New modules should declare it, so they look right even when they are missing from the registry.","An installed module brings its own icon: its `composer.json` declares `extra.smcstylus.icon_class` (a Remix Icon class, lowercase letters, digits, space, dash and underscore, at most 64 characters; anything else is ignored). The card shows that icon first, then the registry's `assets.icon_class`, then Main Core's built-in list, then a puzzle piece. New modules should declare it, so they look right even when they are missing from the registry."
-"Main Core","Main Core"
-"Admin menu","Admin menu"
-"SMCstylus Tools layout","SMCstylus Tools layout"
+Main Core,Main Core
+Admin menu,Admin menu
+SMCstylus Tools layout,SMCstylus Tools layout
 "How the SMCstylus Tools menu shows the modules. Submenu and Tabs group them by domain (Catalog, Checkout, Marketing...); As declared shows one column per module, in the order the modules set.","How the SMCstylus Tools menu shows the modules. Submenu and Tabs group them by domain (Catalog, Checkout, Marketing...); As declared shows one column per module, in the order the modules set."
 "Submenu: group, then module, then its pages","Submenu: group, then module, then its pages"
-"Tabs: one tab per group","Tabs: one tab per group"
-"As declared: one column per module","As declared: one column per module"
+Tabs: one tab per group,Tabs: one tab per group
+As declared: one column per module,As declared: one column per module
 "The admin menu layout must be submenu, tabs or as declared.","The admin menu layout must be submenu, tabs or as declared."
-"Catalog & Products","Catalog & Products"
-"Checkout & Customers","Checkout & Customers"
-"Navigation & Content","Navigation & Content"
-"Marketing & Traffic","Marketing & Traffic"
-"Security","Security"
-"Development","Development"
-"Other","Other"
+Catalog & Products,Catalog & Products
+Checkout & Customers,Checkout & Customers
+Navigation & Content,Navigation & Content
+Marketing & Traffic,Marketing & Traffic
+Security,Security
+Development,Development
+Other,Other
+"`Security\VisitorIp::get()` returns the visitor's address: behind Cloudflare the CF-Connecting-IP header, believed only when the connection comes from Cloudflare's published networks, so a forged header sent straight to the server changes nothing; otherwise the connection's own address. `resolve()` and `isCloudflare()` are the pure checks behind it.","`Security\VisitorIp::get()` returns the visitor's address: behind Cloudflare the CF-Connecting-IP header, believed only when the connection comes from Cloudflare's published networks, so a forged header sent straight to the server changes nothing; otherwise the connection's own address. `resolve()` and `isCloudflare()` are the pure checks behind it."

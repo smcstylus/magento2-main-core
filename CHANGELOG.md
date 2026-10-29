@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.13.0] - 2026-10-29
+
+### Added
+
+- `Model\Security\VisitorIp`, a service for other modules: `get()` returns the visitor's address. Behind Cloudflare it is the `CF-Connecting-IP` header, believed only when the connection comes from one of Cloudflare's published networks (IPv4 and IPv6, listed in the class), so a forged header sent straight to the server changes nothing; otherwise the connection's own address. `resolve()` and `isCloudflare()` are the pure checks behind it. Documented in the README and on the Help page, with translations.
+
+### Changed
+
+- The HTTP client's User-Agent carries 1.13.0.
+- Registry: Main Core 1.13.0 and Newsletter Coupon 1.2.1.
+
 ## [1.12.0] - 2026-10-28
 
 ### Added

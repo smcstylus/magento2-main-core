@@ -76,7 +76,7 @@ never runs it.
 
 ### 🧰 Shared helpers
 Config, JSON, HTTP, media, store, validation and URL-key helpers, the Help/About page blocks,
-an SVG sanitizer, signed tokens, image/process/job services and the icon fonts: Font Awesome 4.7 and 6 Free, Bootstrap Icons
+an SVG sanitizer, signed tokens, the visitor's real address behind Cloudflare, image/process/job services and the icon fonts: Font Awesome 4.7 and 6 Free, Bootstrap Icons
 (scoped, so they work next to the theme's own copies; see `view/base/web/icons/NOTICE.txt`) and
 Remix Icon.
 
@@ -116,6 +116,7 @@ them unattended. Use `Runner`, `ManagedBinary` and `BoundedRun` from cron or the
 | `Process\ManagedBinary` | `locate()` returns the first usable binary (system path, then a managed or custom path whose SHA-256 matches; never under `pub/` or `vendor/`). `install()` downloads pinned candidates into a folder under `var/smcstylus/`, verifies the checksums, runs the caller's self-test on a staged copy and only then replaces the target; returns an `InstallResult` (`ok`, `path`, `version`, `attempts`). |
 | `Job\BoundedRun` | `execute($lockName, $budgetSeconds, $claimBatch, $processItem, $preflight, $onFailure)` is a time-boxed batch loop under a lock; returns a `RunSummary` (`claimed`, `processed`, `failed`, `stoppedBy` lock, budget, preflight or empty, `seconds`). A failing item goes to `$onFailure` and does not stop the run. |
 | `Fs\DiskFreeGuard` | `hasAtLeastMb($path, $mb)`: whether a path has at least that much free disk space. |
+| `Security\VisitorIp` | `get()`: the visitor's address. Behind Cloudflare the `CF-Connecting-IP` header, believed only when the connection comes from Cloudflare's published networks (so a forged header sent straight to the server changes nothing); otherwise the connection's own address. `resolve()` and `isCloudflare()` are the pure checks behind it. |
 | `Logger\LoggerManager::once()` | `once($channel, $level, $key, $message)` logs once per key and per process (at most 50 keys per channel), so a loop over many bad records cannot flood a log. |
 
 ## XML check

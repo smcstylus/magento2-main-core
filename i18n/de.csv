@@ -81,7 +81,7 @@ Close,Schließen
 All libraries,Alle Bibliotheken
 No icon matches that search.,Kein Icon entspricht dieser Suche.
 Show more,Mehr anzeigen
-"Signing needs an encryption key in app/etc/env.php.","Zum Signieren wird ein Verschlüsselungsschlüssel in app/etc/env.php benötigt."
+Signing needs an encryption key in app/etc/env.php.,Zum Signieren wird ein Verschlüsselungsschlüssel in app/etc/env.php benötigt.
 What MainCore provides,Was MainCore bereitstellt
 "SMCstylus_MainCore is the shared foundation every other SMCstylus module depends on. It has no feature an administrator turns on by itself; it is used through the other modules' menus, and through the `SMCstylus Tools > About SMCstylus > SMCstylus Modules` dashboard this page belongs next to.","SMCstylus_MainCore ist die gemeinsame Grundlage, von der jedes andere SMCstylus-Modul abhängt. Es enthält keine Funktion, die ein Administrator selbst aktiviert; es wird über die Menüs der anderen Module verwendet sowie über das Dashboard `SMCstylus Tools > About SMCstylus > SMCstylus Modules`, neben dem diese Seite steht."
 "The **SMCstylus Tools** admin menu root and the **SMCstylus** tab under `Stores > Configuration`, so every module attaches to one place instead of creating its own top-level entry.","Der Admin-Menü-Einstieg **SMCstylus Tools** und der Tab **SMCstylus** unter `Stores > Configuration`, sodass sich alle Module an einer zentralen Stelle einhängen, anstatt jeweils einen eigenen Eintrag auf oberster Ebene anzulegen."
@@ -177,20 +177,21 @@ Services for other modules,Dienste für andere Module
 "`Fs\DiskFreeGuard::hasAtLeastMb($path, $mb)` says whether a path has at least that much free disk space.","`Fs\DiskFreeGuard::hasAtLeastMb($path, $mb)` sagt, ob ein Pfad mindestens so viel freien Speicherplatz hat."
 "`LoggerManager::once($channel, $level, $key, $message)` logs a message once per key and per process (at most 50 keys per channel are remembered), so a loop over many bad records cannot flood a log.","`LoggerManager::once($channel, $level, $key, $message)` protokolliert eine Meldung einmal je Schlüssel und Prozess (höchstens 50 Schlüssel je Kanal werden gemerkt), sodass eine Schleife über viele fehlerhafte Datensätze ein Log nicht überfluten kann."
 "Use `Runner`, `ManagedBinary` and `BoundedRun` from cron or the CLI, never inside a storefront request.","Verwenden Sie `Runner`, `ManagedBinary` und `BoundedRun` aus Cron oder CLI, nie innerhalb einer Storefront-Anfrage."
-"Module icons","Modul-Icons"
+Module icons,Modul-Icons
 "An installed module brings its own icon: its `composer.json` declares `extra.smcstylus.icon_class` (a Remix Icon class, lowercase letters, digits, space, dash and underscore, at most 64 characters; anything else is ignored). The card shows that icon first, then the registry's `assets.icon_class`, then Main Core's built-in list, then a puzzle piece. New modules should declare it, so they look right even when they are missing from the registry.","Ein installiertes Modul bringt sein eigenes Icon mit: Seine `composer.json` deklariert `extra.smcstylus.icon_class` (eine Remix-Icon-Klasse, Kleinbuchstaben, Ziffern, Leerzeichen, Bindestrich und Unterstrich, höchstens 64 Zeichen; alles andere wird ignoriert). Die Karte zeigt zuerst dieses Icon, dann `assets.icon_class` aus dem Register, dann die interne Liste von Main Core, dann ein Puzzleteil. Neue Module sollten es deklarieren, damit sie auch dann richtig aussehen, wenn sie im Register fehlen."
-"Main Core","Main Core"
-"Admin menu","Admin-Menü"
-"SMCstylus Tools layout","Layout des Menüs SMCstylus Tools"
+Main Core,Main Core
+Admin menu,Admin-Menü
+SMCstylus Tools layout,Layout des Menüs SMCstylus Tools
 "How the SMCstylus Tools menu shows the modules. Submenu and Tabs group them by domain (Catalog, Checkout, Marketing...); As declared shows one column per module, in the order the modules set.","Wie das Menü SMCstylus Tools die Module zeigt. Untermenü und Tabs gruppieren sie nach Bereich (Katalog, Checkout, Marketing...); Wie deklariert zeigt eine Spalte pro Modul, in der Reihenfolge der Module."
 "Submenu: group, then module, then its pages","Untermenü: Gruppe, dann Modul, dann seine Seiten"
-"Tabs: one tab per group","Tabs: ein Tab pro Gruppe"
-"As declared: one column per module","Wie deklariert: eine Spalte pro Modul"
+Tabs: one tab per group,Tabs: ein Tab pro Gruppe
+As declared: one column per module,Wie deklariert: eine Spalte pro Modul
 "The admin menu layout must be submenu, tabs or as declared.","Das Layout des Admin-Menüs muss Untermenü, Tabs oder wie deklariert sein."
-"Catalog & Products","Katalog und Produkte"
-"Checkout & Customers","Checkout und Kunden"
-"Navigation & Content","Navigation und Inhalte"
-"Marketing & Traffic","Marketing und Traffic"
-"Security","Sicherheit"
-"Development","Entwicklung"
-"Other","Sonstige"
+Catalog & Products,Katalog und Produkte
+Checkout & Customers,Checkout und Kunden
+Navigation & Content,Navigation und Inhalte
+Marketing & Traffic,Marketing und Traffic
+Security,Sicherheit
+Development,Entwicklung
+Other,Sonstige
+"`Security\VisitorIp::get()` returns the visitor's address: behind Cloudflare the CF-Connecting-IP header, believed only when the connection comes from Cloudflare's published networks, so a forged header sent straight to the server changes nothing; otherwise the connection's own address. `resolve()` and `isCloudflare()` are the pure checks behind it.","`Security\VisitorIp::get()` liefert die Adresse des Besuchers: hinter Cloudflare den CF-Connecting-IP-Header, dem nur geglaubt wird, wenn die Verbindung aus den von Cloudflare veröffentlichten Netzen kommt, sodass ein gefälschter, direkt an den Server gesendeter Header nichts ändert; sonst die Adresse der Verbindung. `resolve()` und `isCloudflare()` sind die reinen Prüfungen dahinter."

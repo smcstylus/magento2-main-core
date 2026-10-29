@@ -81,7 +81,7 @@ Close,Închide
 All libraries,Toate bibliotecile
 No icon matches that search.,Nicio pictogramă nu corespunde căutării.
 Show more,Afișează mai multe
-"Signing needs an encryption key in app/etc/env.php.","Semnarea are nevoie de o cheie de criptare în app/etc/env.php."
+Signing needs an encryption key in app/etc/env.php.,Semnarea are nevoie de o cheie de criptare în app/etc/env.php.
 What MainCore provides,Ce oferă MainCore
 "SMCstylus_MainCore is the shared foundation every other SMCstylus module depends on. It has no feature an administrator turns on by itself; it is used through the other modules' menus, and through the `SMCstylus Tools > About SMCstylus > SMCstylus Modules` dashboard this page belongs next to.","SMCstylus_MainCore este fundația comună de care depinde fiecare alt modul SMCstylus. Nu are nicio funcție pe care un administrator să o activeze separat; se folosește prin meniurile celorlalte module și prin panoul `SMCstylus Tools > About SMCstylus > SMCstylus Modules`, lângă care se află această pagină."
 "The **SMCstylus Tools** admin menu root and the **SMCstylus** tab under `Stores > Configuration`, so every module attaches to one place instead of creating its own top-level entry.","Rădăcina de meniu admin **SMCstylus Tools** și fila **SMCstylus** din `Stores > Configuration`, astfel încât fiecare modul să se atașeze într-un singur loc, în loc să își creeze propria intrare de nivel superior."
@@ -177,20 +177,21 @@ Services for other modules,Servicii pentru alte module
 "`Fs\DiskFreeGuard::hasAtLeastMb($path, $mb)` says whether a path has at least that much free disk space.","`Fs\DiskFreeGuard::hasAtLeastMb($path, $mb)` spune dacă o cale are cel puțin atâta spațiu liber pe disc."
 "`LoggerManager::once($channel, $level, $key, $message)` logs a message once per key and per process (at most 50 keys per channel are remembered), so a loop over many bad records cannot flood a log.","`LoggerManager::once($channel, $level, $key, $message)` scrie un mesaj o singură dată pentru fiecare cheie și proces (se rețin cel mult 50 de chei pe canal), deci o buclă peste multe înregistrări greșite nu poate inunda un jurnal."
 "Use `Runner`, `ManagedBinary` and `BoundedRun` from cron or the CLI, never inside a storefront request.","Folosiți `Runner`, `ManagedBinary` și `BoundedRun` din cron sau din CLI, niciodată în interiorul unei cereri din magazin."
-"Module icons","Pictogramele modulelor"
+Module icons,Pictogramele modulelor
 "An installed module brings its own icon: its `composer.json` declares `extra.smcstylus.icon_class` (a Remix Icon class, lowercase letters, digits, space, dash and underscore, at most 64 characters; anything else is ignored). The card shows that icon first, then the registry's `assets.icon_class`, then Main Core's built-in list, then a puzzle piece. New modules should declare it, so they look right even when they are missing from the registry.","Un modul instalat își aduce propria pictogramă: `composer.json` declară `extra.smcstylus.icon_class` (o clasă Remix Icon, litere mici, cifre, spațiu, minus și liniuță jos, cel mult 64 de caractere; orice altceva este ignorat). Cardul afișează întâi această pictogramă, apoi `assets.icon_class` din registru, apoi lista internă din Main Core, apoi o piesă de puzzle. Modulele noi ar trebui să o declare, ca să arate bine chiar și când lipsesc din registru."
-"Main Core","Main Core"
-"Admin menu","Meniul de administrare"
-"SMCstylus Tools layout","Aspectul meniului SMCstylus Tools"
+Main Core,Main Core
+Admin menu,Meniul de administrare
+SMCstylus Tools layout,Aspectul meniului SMCstylus Tools
 "How the SMCstylus Tools menu shows the modules. Submenu and Tabs group them by domain (Catalog, Checkout, Marketing...); As declared shows one column per module, in the order the modules set.","Cum afișează meniul SMCstylus Tools modulele. Submeniu și Taburi le grupează pe domenii (Catalog, Checkout, Marketing...); Așa cum sunt declarate arată câte o coloană pentru fiecare modul, în ordinea stabilită de module."
 "Submenu: group, then module, then its pages","Submeniu: grup, apoi modul, apoi paginile lui"
-"Tabs: one tab per group","Taburi: câte un tab pentru fiecare grup"
-"As declared: one column per module","Așa cum sunt declarate: câte o coloană pentru fiecare modul"
+Tabs: one tab per group,Taburi: câte un tab pentru fiecare grup
+As declared: one column per module,Așa cum sunt declarate: câte o coloană pentru fiecare modul
 "The admin menu layout must be submenu, tabs or as declared.","Aspectul meniului de administrare trebuie să fie submeniu, taburi sau așa cum sunt declarate."
-"Catalog & Products","Catalog și produse"
-"Checkout & Customers","Checkout și clienți"
-"Navigation & Content","Navigare și conținut"
-"Marketing & Traffic","Marketing și trafic"
-"Security","Securitate"
-"Development","Dezvoltare"
-"Other","Altele"
+Catalog & Products,Catalog și produse
+Checkout & Customers,Checkout și clienți
+Navigation & Content,Navigare și conținut
+Marketing & Traffic,Marketing și trafic
+Security,Securitate
+Development,Dezvoltare
+Other,Altele
+"`Security\VisitorIp::get()` returns the visitor's address: behind Cloudflare the CF-Connecting-IP header, believed only when the connection comes from Cloudflare's published networks, so a forged header sent straight to the server changes nothing; otherwise the connection's own address. `resolve()` and `isCloudflare()` are the pure checks behind it.","`Security\VisitorIp::get()` întoarce adresa vizitatorului: în spatele Cloudflare antetul CF-Connecting-IP, crezut doar când conexiunea vine din rețelele publicate de Cloudflare, deci un antet falsificat trimis direct la server nu schimbă nimic; altfel adresa conexiunii. `resolve()` și `isCloudflare()` sunt verificările pure din spatele lui."
