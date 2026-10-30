@@ -862,5 +862,42 @@
       "pgp_signature": null
     },
     "description": "See every cron job, run, disable or reschedule it from the admin, and get an email when cron stops, a job keeps failing or hangs, or a product feed goes stale; replaces the Amasty cron schedule modules."
+  },
+  {
+    "vendor": "SMCstylus",
+    "module": "SMCstylus_ProductFeed",
+    "slug": "product-feed",
+    "title": "Product Feed",
+    "version": "1.0.0",
+    "license": "MIT",
+    "release_date": "2026-10-31",
+    "magento": {
+      "min": "2.4.6",
+      "maxTested": "2.4.6-p15",
+      "edition": [
+        "CE",
+        "EE"
+      ]
+    },
+    "php": {
+      "min": "8.1",
+      "maxTested": "8.1"
+    },
+    "requires": [
+      "SMCstylus_MainCore>=1.14.0"
+    ],
+    "urls": {
+      "repository": "https://github.com/smcstylus/magento2-product-feed",
+      "docs": "https://github.com/smcstylus/magento2-product-feed#readme",
+      "changelog": "https://github.com/smcstylus/magento2-product-feed/blob/main/CHANGELOG.md"
+    },
+    "assets": {
+      "icon_class": "ri-rss-line"
+    },
+    "security": {
+      "checksum_sha256": null,
+      "pgp_signature": null
+    },
+    "description": "Build product feeds for Google, Facebook and other channels on a schedule from the admin, with a safe publish that never replaces a good file with a broken one; imports existing Amasty Feed and Magebees feeds and replaces them."
   }
 ]

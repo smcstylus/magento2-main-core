@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 - Registry: Cron Manager 1.0.0.
+- Registry: Product Feed 1.0.0.
 
 ## [1.14.0] - 2026-10-29
 
