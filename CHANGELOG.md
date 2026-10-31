@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+## [1.15.1] - 2026-10-31
+
+### Fixed
+
+- A browser that still asks for the customer-data section of a removed module (it keeps every section it ever received in localStorage) no longer gets a 400 "section source isn't supported" on every page, which also made the known sections (cart, customer, ...) in the same request fail. On the storefront, `Plugin\Customer\SkipUnknownSections` leaves the unknown names out of the core call and answers each with an empty section carrying a `data_id`, so the browser stores it and stops asking. A request for all sections is untouched.
+
+### Changed
+
+- The HTTP client's User-Agent carries 1.15.1.
 - Registry: Product Attachments 1.2.0.
 
 ## [1.15.0] - 2026-10-31
