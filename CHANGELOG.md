@@ -9,6 +9,7 @@
 - Registry: Product Feed 1.3.0.
 - Registry: Product Feed 1.3.1.
 - Registry: Product Feed 1.3.2.
+- Registry: Product Feed 1.3.3.
 - Registry: Newsletter Coupon 1.2.2.
 
 ## [1.14.0] - 2026-10-29
