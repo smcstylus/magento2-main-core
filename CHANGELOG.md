@@ -2,7 +2,7 @@
 
 ## [Unreleased]
 
-- Registry: Product Attachments 1.1.1.
+- Registry: Product Attachments 1.2.0.
 
 ## [1.15.0] - 2026-10-31
 
