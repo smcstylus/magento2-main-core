@@ -36,6 +36,10 @@
             <block class="SMCstylus\MainCore\Block\Adminhtml\MenuLayout"
                    name="smcstylus.maincore.menu.layout"
                    template="SMCstylus_MainCore::js/menu-layout.phtml"/>
+            <!-- Remix icon before each module name in the SMCstylus Tools menu -->
+            <block class="SMCstylus\MainCore\Block\Adminhtml\MenuIcons"
+                   name="smcstylus.maincore.menu.icons"
+                   template="SMCstylus_MainCore::js/menu-icons.phtml"/>
         </referenceContainer>
     </body>
 </page>

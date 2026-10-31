@@ -43,27 +43,8 @@ foreach ($available as $m) {
     }
 }
 $iconFor = static function (string $module) use ($ownIcons, $registryIcons): string {
-    $icons = [
-        'SMCstylus_Blog' => 'ri-article-line',
-        'SMCstylus_TabManager' => 'ri-layout-row-line',
-        'SMCstylus_FacadeCalculator' => 'ri-calculator-line',
-        'SMCstylus_AdminPreviewLink' => 'ri-eye-line',
-        'SMCstylus_SyncStoreImages' => 'ri-image-2-line',
-        'SMCstylus_ProductFilters' => 'ri-filter-3-line',
-        'SMCstylus_StagingBridge' => 'ri-links-line',
-        'SMCstylus_MainCore' => 'ri-stack-line',
-        'SMCstylus_NativeCsvUpdateFix' => 'ri-file-excel-2-line',
-        'SMCstylus_ProductShortcodes' => 'ri-code-box-line',
-        'SMCstylus_ProductTypeAttribute' => 'ri-price-tag-2-line',
-        'SMCstylus_GuestVatCheckout' => 'ri-percent-line',
-        'SMCstylus_CompanyNameNormalizer' => 'ri-text-direction-l',
-        'SMCstylus_PostcodeNormalizer' => 'ri-map-2-line',
-        'SMCstylus_IcuCalendarFix' => 'ri-calendar-check-line',
-        'SMCstylus_CspManager' => 'ri-shield-keyhole-line',
-        'SMCstylus_MegaMenu' => 'ri-layout-top-2-line',
-    ];
 
-    return $ownIcons[$module] ?? $registryIcons[$module] ?? $icons[$module] ?? 'ri-puzzle-line';
+    return $ownIcons[$module] ?? $registryIcons[$module] ?? \SMCstylus\MainCore\Model\Icon\ModuleIcon::BUILTIN[$module] ?? \SMCstylus\MainCore\Model\Icon\ModuleIcon::FALLBACK;
 };
 
 /** "2.4.5 or newer" style label from a {min,maxTested} pair. */

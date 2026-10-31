@@ -10,6 +10,11 @@
  * predate the field are listed here; anything else lands in "Other".
  * Main Core's own section stays first, outside the groups.
  *
+ * It also settles the root's place in the sidebar: right below "System", above
+ * "Find Partners & Extensions". Magento gives both System and Partners sortOrder 80
+ * and bumps the later one to 81, so no root sortOrder can fit between them; Partners
+ * moves to 100 instead (the root is 90).
+ *
  * The layout "flat" leaves the menu untouched. "tabs" and "submenu" share
  * the grouped tree; menu-layout.js turns it into tabs or an accordion.
  *
@@ -34,6 +39,8 @@ use SMCstylus\MainCore\Model\Config\Source\MenuLayout;
 class MenuGroups
 {
     public const ROOT = 'SMCstylus_MainCore::root';
+    public const PARTNERS = 'Magento_Marketplace::partners';
+    public const PARTNERS_SORT_ORDER = 100;
     public const GROUP_PREFIX = 'SMCstylus_MainCore::group_';
 
     /** key => [sort order under the root, title] */
@@ -85,6 +92,10 @@ class MenuGroups
      */
     public function afterGetMenu(Config $subject, Menu $menu): Menu
     {
+        if ($menu->get(self::PARTNERS) !== null && $menu->get(self::ROOT) !== null) {
+            $menu->reorder(self::PARTNERS, self::PARTNERS_SORT_ORDER);
+        }
+
         $layout = (string)$this->scopeConfig->getValue(MenuLayout::XML_PATH);
         if ($layout === MenuLayout::FLAT) {
             return $menu;

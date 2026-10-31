@@ -1,0 +1,21 @@
+<?php
+/**
+ * SMCstylus_MainCore – Starts menu-icons.js with the icons of the "SMCstylus Tools" menu.
+ *
+ * @var \SMCstylus\MainCore\Block\Adminhtml\MenuIcons $block
+ * @var \Magento\Framework\Escaper $escaper
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-main-core
+ */
+
+$icons = $block->getIcons();
+if (!$icons) {
+    return;
+}
+?>
+<script type="text/x-magento-init">
+<?= /* @noEscape */ json_encode(['*' => ['SMCstylus_MainCore/js/menu-icons' => ['icons' => $icons]]], JSON_HEX_TAG | JSON_HEX_AMP) ?>
+</script>

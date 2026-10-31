@@ -40,7 +40,8 @@ they all look and behave the same.
 
 ### 🧭 One admin menu
 **SMCstylus Tools** is the menu root every module hangs its pages under, grouped by domain as a
-submenu (default), as tabs, or one column per module.
+submenu (default), as tabs, or one column per module. Each module shows its Remix icon, and the menu
+sits right below System in the sidebar.
 
 </td>
 <td width="33%" valign="top">
@@ -135,7 +136,7 @@ Click any screenshot to view it at full size.
 
 <a href="media/readme/menu.png"><img src="media/readme/menu.png" alt="The SMCstylus Tools admin menu" width="900"></a>
 
-<sub>Every module adds its pages under the same menu root.</sub>
+<sub>Every module adds its pages under the same menu root, each with its own icon.</sub>
 
 ## Requirements
 

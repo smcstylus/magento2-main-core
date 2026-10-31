@@ -2,6 +2,17 @@
 
 ## [Unreleased]
 
+## [1.16.0] - 2026-10-31
+
+### Added
+
+- The "SMCstylus Tools" menu shows each module's Remix icon before its name: the module's `extra.smcstylus.icon_class` from `composer.json`, else the built-in list for modules that predate the field, else `ri-puzzle-line`; Main Core's own About pages get Modules (`ri-apps-2-line`), Help (`ri-question-line`) and Settings (`ri-settings-3-line`). The icons are inline SVG from the bundled Remix sprite (`Block\Adminhtml\MenuIcons`, `js/menu-icons.js`), so the icon font is not loaded on every admin page; 18px, muted like the label and brightening with it on hover, first baselines aligned, no change to the grid. `Model\Icon\ModuleIcon` is now the one source of module icons for both this menu and the SMCstylus Modules cards.
+
+### Changed
+
+- "SMCstylus Tools" sits right below "System" in the admin sidebar instead of last: root sortOrder 800 -> 90. Magento gives System and "Find Partners & Extensions" the same sortOrder (80) and bumps the second to 81, so nothing fits between them; `Plugin\Backend\MenuGroups` therefore moves "Find Partners & Extensions" to 100. The ACL tree keeps its own sortOrder.
+- The HTTP client's User-Agent carries 1.16.0. README menu screenshot refreshed.
+
 ## [1.15.1] - 2026-10-31
 
 ### Fixed

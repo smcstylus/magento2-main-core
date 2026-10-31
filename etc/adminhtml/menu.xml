@@ -32,7 +32,7 @@
         <add id="SMCstylus_MainCore::root"
              title="SMCstylus Tools"
              module="SMCstylus_MainCore"
-             sortOrder="800"
+             sortOrder="90"
              resource="Magento_Backend::admin" />
 
         <!-- ==================================================== -->
