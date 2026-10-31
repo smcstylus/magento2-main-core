@@ -899,5 +899,42 @@
       "pgp_signature": null
     },
     "description": "Build product feeds for Google, Facebook and other channels on a schedule from the admin, with a safe publish that never replaces a good file with a broken one; imports existing Amasty Feed and Magebees feeds and replaces them."
+  },
+  {
+    "vendor": "SMCstylus",
+    "module": "SMCstylus_ProductAttachments",
+    "slug": "product-attachments",
+    "title": "Product Attachments",
+    "version": "1.0.0",
+    "license": "MIT",
+    "release_date": "2026-10-31",
+    "magento": {
+      "min": "2.4.6",
+      "maxTested": "2.4.6-p15",
+      "edition": [
+        "CE",
+        "EE"
+      ]
+    },
+    "php": {
+      "min": "8.1",
+      "maxTested": "8.1"
+    },
+    "requires": [
+      "SMCstylus_MainCore>=1.14.0"
+    ],
+    "urls": {
+      "repository": "https://github.com/smcstylus/magento2-product-attachments",
+      "docs": "https://github.com/smcstylus/magento2-product-attachments#readme",
+      "changelog": "https://github.com/smcstylus/magento2-product-attachments/blob/main/CHANGELOG.md"
+    },
+    "assets": {
+      "icon_class": "ri-attachment-2"
+    },
+    "security": {
+      "checksum_sha256": null,
+      "pgp_signature": null
+    },
+    "description": "Product downloads for the storefront: private files and links served through checked, never guessable URLs, sections, icons, customer groups, per store view labels, automatic rules, CSV and ZIP import, download limits and robot checks, download analytics, and an import of Amasty Product Attachments with its download history."
   }
 ]
