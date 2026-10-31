@@ -1,0 +1,18 @@
+SMCstylus Main Core
+Copyright (c) 2026 Mihai Calin Simion (SMCstylus, https://smcstylus.com)
+Licensed under the MIT License; see LICENSE.
+
+The module bundles these third-party icon sets, unmodified unless noted. Each
+keeps its own license; the license text sits next to the files.
+
+- Font Awesome 4.7.0 by Dave Gandy (view/base/web/icons/fa47/,
+  view/frontend/web/fonts/fontawesome-webfont.*): font SIL OFL 1.1, CSS MIT.
+  https://fontawesome.com
+- Font Awesome Free 6.7.2 by Fonticons, Inc. (view/base/web/icons/fa6/; the CSS
+  is scoped to SMCstylus classes): icons CC BY 4.0, fonts SIL OFL 1.1, code MIT.
+  https://fontawesome.com/license/free
+- Bootstrap Icons by The Bootstrap Authors (view/base/web/icons/bi/): MIT.
+  https://icons.getbootstrap.com
+- Remix Icon by Remix Design (view/base/web/fonts/remixicon.*,
+  view/base/web/css/remixicon.css): Remix Icon License v1.0, see
+  view/base/web/fonts/REMIXICON-LICENSE.txt. https://remixicon.com

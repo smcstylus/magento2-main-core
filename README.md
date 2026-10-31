@@ -204,10 +204,12 @@ ignored; modules released before the field have their group built in, anything e
 
 ## Links
 
-- [Repository](https://github.com/smcstylus/magento2-main-core)
-- [Documentation](https://github.com/smcstylus/magento2-main-core#readme)
-- [Changelog](https://github.com/smcstylus/magento2-main-core/blob/main/CHANGELOG.md)
+- Repository: <https://github.com/smcstylus/magento2-main-core>
+- Changelog: [CHANGELOG.md](CHANGELOG.md)
+- Issues: <https://github.com/smcstylus/magento2-main-core/issues>
 
 ## License
 
-[MIT](LICENSE) © Mihai Calin Simion · [simion.mihai.calin@gmail.com](mailto:simion.mihai.calin@gmail.com) · [smcstylus.com](https://smcstylus.com) · [github.com/smcstylus](https://github.com/smcstylus)
+MIT. See [LICENSE](LICENSE), and [NOTICE](NOTICE) for the parts that come from others.
+
+© Mihai Calin Simion · [simion.mihai.calin@gmail.com](mailto:simion.mihai.calin@gmail.com) · [smcstylus.com](https://smcstylus.com) · [github.com/smcstylus](https://github.com/smcstylus)
