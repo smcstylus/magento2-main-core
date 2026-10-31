@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+## [1.15.0] - 2026-10-31
+
+### Added
+
+- `Model\Icon\RemixSvg`, a service for other modules: `get('file-pdf-2-fill')` returns that Remix Icon as a small standalone, sanitized inline `<svg>` (viewBox 24, one `<path>`, `currentColor`, `aria-hidden`), or `null` for an unknown or malformed name. It reads the official Remix Icon 4.9.1 symbol sprite now bundled in `Resources/remixicon/` (with the Remix Icon licence next to it; listed in `NOTICE`), without DTD or entities, rebuilds the markup instead of copying it, and caches per request and in the Magento cache. Documented in the README.
+
+### Changed
+
+- The HTTP client's User-Agent carries 1.15.0.
 - Registry: Cron Manager 1.0.0.
 - Registry: Product Feed 1.0.0.
 - Registry: Product Feed 1.1.0.
@@ -13,6 +22,7 @@
 - Registry: Newsletter Coupon 1.2.2.
 - Registry: Blog on Steroids 3.51.0.
 - Registry: Product Attachments 1.0.0.
+- Registry: Product Attachments 1.1.0.
 
 ## [1.14.0] - 2026-10-29
 

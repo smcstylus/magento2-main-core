@@ -4,9 +4,9 @@
     "module": "SMCstylus_MainCore",
     "slug": "main-core",
     "title": "Main Core",
-    "version": "1.14.0",
+    "version": "1.15.0",
     "license": "MIT",
-    "release_date": "2026-10-29",
+    "release_date": "2026-10-31",
     "magento": {
       "min": "2.4.5",
       "maxTested": "2.4.6-p15",
@@ -905,7 +905,7 @@
     "module": "SMCstylus_ProductAttachments",
     "slug": "product-attachments",
     "title": "Product Attachments",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "license": "MIT",
     "release_date": "2026-10-31",
     "magento": {
@@ -921,7 +921,7 @@
       "maxTested": "8.1"
     },
     "requires": [
-      "SMCstylus_MainCore>=1.14.0"
+      "SMCstylus_MainCore>=1.15.0"
     ],
     "urls": {
       "repository": "https://github.com/smcstylus/magento2-product-attachments",

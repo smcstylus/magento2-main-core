@@ -16,3 +16,6 @@ keeps its own license; the license text sits next to the files.
 - Remix Icon by Remix Design (view/base/web/fonts/remixicon.*,
   view/base/web/css/remixicon.css): Remix Icon License v1.0, see
   view/base/web/fonts/REMIXICON-LICENSE.txt. https://remixicon.com
+  The official symbol sprite (Resources/remixicon/remixicon.symbol.svg, same
+  version) is bundled too, with the licence text next to it (LICENSE.txt); it is
+  used as UI elements inside products and its notice is kept.
