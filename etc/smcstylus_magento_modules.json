@@ -4,7 +4,7 @@
     "module": "SMCstylus_MainCore",
     "slug": "main-core",
     "title": "Main Core",
-    "version": "1.16.0",
+    "version": "1.17.0",
     "license": "MIT",
     "release_date": "2026-10-31",
     "magento": {
@@ -304,9 +304,9 @@
     "module": "SMCstylus_TabManager",
     "slug": "tab-manager",
     "title": "Tab Manager",
-    "version": "2.7.0",
+    "version": "2.8.0",
     "license": "MIT",
-    "release_date": "2026-10-22",
+    "release_date": "2026-10-31",
     "magento": {
       "min": "2.4.5",
       "maxTested": "2.4.6-p15",
@@ -320,7 +320,7 @@
       "maxTested": "8.2"
     },
     "requires": [
-      "SMCstylus_MainCore>=1.8.9"
+      "SMCstylus_MainCore>=1.17.0"
     ],
     "urls": {
       "repository": "https://github.com/smcstylus/magento2-tab-manager",

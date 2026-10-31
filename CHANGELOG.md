@@ -2,6 +2,18 @@
 
 ## [Unreleased]
 
+## [1.17.0] - 2026-10-31
+
+### Added
+
+- `Model\Icon\IconSvg::fromClass($class)`, a service for other modules: an icon value exactly as the icon picker stores it (`ri-home-line`, `smc-fa6s fa-house`, `smc-fa6r fa-heart`, `smc-fa6b fa-github`, `smc-bi bi-cart`) becomes a small standalone, sanitized inline `<svg>` (`viewBox`, `currentColor`, `aria-hidden`; only `<path>` with `d` and `fill-rule`/`clip-rule` come out, rebuilt from checked values), or `null` where there is no SVG source: Font Awesome 4.7, a theme's own icon fonts, or an icon the sanitizer does not accept; the caller then keeps the font. Remix goes through `RemixSvg`; Font Awesome aliases (`fa-home`) resolve to the sprite's name through the library stylesheet. Results, misses included, are cached in the Magento cache. Self-check: `Test/check-icon-svg.php`.
+- Official symbol sprites bundled in `Resources/`, the same versions as the bundled fonts: Font Awesome Free 6.7.2 solid / regular / brands (icons CC BY 4.0, licence kept; `fontawesome/`) and Bootstrap Icons 1.13.2 (MIT; `bootstrap-icons/`). Listed in `NOTICE`.
+
+### Changed
+
+- The HTTP client's User-Agent carries 1.17.0.
+- Registry: Tab Manager 2.8.0.
+
 ## [1.16.0] - 2026-10-31
 
 ### Added

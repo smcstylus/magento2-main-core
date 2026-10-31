@@ -8,5 +8,6 @@ view/frontend/web/fonts/**                 linguist-vendored
 view/frontend/web/js/devbridgeAutocomplete.js linguist-vendored
 view/frontend/web/js/owl.carousel.min.js   linguist-vendored
 view/base/web/icons/**                     linguist-vendored
+Resources/**                               linguist-vendored
 # Produced by tools/build-scoped-icons.php
 view/base/web/icons/**/smc-*.css           linguist-generated

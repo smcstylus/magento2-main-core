@@ -19,3 +19,9 @@ keeps its own license; the license text sits next to the files.
   The official symbol sprite (Resources/remixicon/remixicon.symbol.svg, same
   version) is bundled too, with the licence text next to it (LICENSE.txt); it is
   used as UI elements inside products and its notice is kept.
+- Font Awesome Free 6.7.2 symbol sprites (Resources/fontawesome/solid.svg,
+  regular.svg, brands.svg, with LICENSE.txt): icons CC BY 4.0, code MIT. Used
+  to draw icons inline as SVG; attribution kept: Font Awesome Free by
+  Fonticons, Inc., https://fontawesome.com/license/free
+- Bootstrap Icons 1.13.2 symbol sprite (Resources/bootstrap-icons/
+  bootstrap-icons.svg, with LICENSE.txt): MIT, (c) The Bootstrap Authors.
