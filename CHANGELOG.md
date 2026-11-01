@@ -6,6 +6,7 @@
 
 - Registry: Product Add-ons 1.0.1 (configurable supplies and product associations); no MainCore version change.
 - Registry: Product Type Attribute 1.1.7 (uninstall keeps a product_type the module did not create); no MainCore version change.
+- Registry: Product Icons 1.0.0 (feature icons from Yes/No attributes); no MainCore version change.
 
 ## [1.20.1] - 2026-11-01
 
