@@ -973,5 +973,25 @@
       "pgp_signature": null
     },
     "description": "Bundles the RequireJS modules each page type really loads into one file per theme, locale and page type, built in PHP without Node; replaces MageSuite Magepack."
+  },
+  {
+    "vendor": "SMCstylus",
+    "module": "SMCstylus_ProductAddons",
+    "slug": "product-addons",
+    "title": "Product Add-ons",
+    "version": "1.0.0",
+    "license": "MIT",
+    "release_date": "2026-11-01",
+    "magento": {"min": "2.4.6", "maxTested": "2.4.6-p15", "edition": ["CE"]},
+    "php": {"min": "8.1", "maxTested": "8.1"},
+    "requires": ["SMCstylus_MainCore>=1.12.0"],
+    "urls": {
+      "repository": "https://github.com/smcstylus/magento2-product-addons",
+      "docs": "https://github.com/smcstylus/magento2-product-addons#readme",
+      "changelog": "https://github.com/smcstylus/magento2-product-addons/blob/main/CHANGELOG.md"
+    },
+    "assets": {"icon_class": "ri-shopping-basket-2-line"},
+    "security": {"checksum_sha256": null, "pgp_signature": null},
+    "description": "Configurable supplies and accessories with consumption, coverage and fixed quantities; editable types and store-level associations, combined cart requirements, native stock validation, calculation previews and safe legacy imports."
   }
 ]

@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- Registry: Product Add-ons 1.0.0.
+
 ## [1.18.1] - 2026-11-01
 
 ### Changed
