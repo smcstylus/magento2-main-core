@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+## [1.18.1] - 2026-11-01
+
+### Changed
+
+- Neutral `Vendor/theme` example in the `Model\StaticAsset\Locator` doc comment (was a client theme name).
+- The HTTP client's User-Agent carries 1.18.1.
+- Registry: Google Tag Manager 1.1.1, JS Bundler 1.0.1.
+
 ## [1.18.0] - 2026-10-31
 
 ### Added

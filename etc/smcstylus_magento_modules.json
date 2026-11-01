@@ -4,9 +4,9 @@
     "module": "SMCstylus_MainCore",
     "slug": "main-core",
     "title": "Main Core",
-    "version": "1.18.0",
+    "version": "1.18.1",
     "license": "MIT",
-    "release_date": "2026-10-31",
+    "release_date": "2026-11-01",
     "magento": {
       "min": "2.4.5",
       "maxTested": "2.4.6-p15",
@@ -683,7 +683,7 @@
     "module": "SMCstylus_GoogleTagManager",
     "slug": "google-tag-manager",
     "title": "Google Tag Manager",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "license": "MIT",
     "release_date": "2026-11-01",
     "magento": {
@@ -942,7 +942,7 @@
     "module": "SMCstylus_JsBundler",
     "slug": "js-bundler",
     "title": "JS Bundler",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "license": "MIT",
     "release_date": "2026-11-01",
     "magento": {
