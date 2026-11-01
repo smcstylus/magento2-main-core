@@ -1087,5 +1087,25 @@
     "assets": {"icon_class": "ri-shapes-line"},
     "security": {"checksum_sha256": null, "pgp_signature": null},
     "description": "Feature icons on product pages driven by Yes/No attributes: per-store name, picture, order and visibility, library icon, SVG or image with Generate PNG, a widget by SKU or product ID, and JSON import and export."
+  },
+  {
+    "vendor": "SMCstylus",
+    "module": "SMCstylus_Dashboard",
+    "slug": "dashboard",
+    "title": "Dashboard",
+    "version": "1.0.0",
+    "license": "MIT",
+    "release_date": "2026-11-01",
+    "magento": {"min": "2.4.6", "maxTested": "2.4.6-p15", "edition": ["CE", "EE"]},
+    "php": {"min": "8.1", "maxTested": "8.1"},
+    "requires": ["SMCstylus_MainCore>=1.20.3"],
+    "urls": {
+      "repository": "https://github.com/smcstylus/magento2-dashboard",
+      "docs": "https://github.com/smcstylus/magento2-dashboard#readme",
+      "changelog": "https://github.com/smcstylus/magento2-dashboard/blob/main/CHANGELOG.md"
+    },
+    "assets": {"icon_class": "ri-dashboard-3-line"},
+    "security": {"checksum_sha256": null, "pgp_signature": null},
+    "description": "A modern admin dashboard that replaces the Magento one: everything it showed plus target, insights, order flow, sales map, stock, buying hours, live activity and store health, in one currency, with five themes, per-user settings and a permission per card."
   }
 ]
