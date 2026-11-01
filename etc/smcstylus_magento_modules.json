@@ -1093,9 +1093,9 @@
     "module": "SMCstylus_Dashboard",
     "slug": "dashboard",
     "title": "Dashboard",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "license": "MIT",
-    "release_date": "2026-11-01",
+    "release_date": "2026-11-02",
     "magento": {"min": "2.4.6", "maxTested": "2.4.6-p15", "edition": ["CE", "EE"]},
     "php": {"min": "8.1", "maxTested": "8.1"},
     "requires": ["SMCstylus_MainCore>=1.20.3"],
@@ -1106,7 +1106,7 @@
     },
     "assets": {"icon_class": "ri-dashboard-3-line"},
     "security": {"checksum_sha256": null, "pgp_signature": null},
-    "description": "A modern admin dashboard that replaces the Magento one: everything it showed plus target, insights, order flow, sales map, stock, buying hours, live activity and store health, in one currency, with five themes, per-user settings and a permission per card."
+    "description": "A modern admin dashboard that replaces the Magento one: everything it showed plus target, insights, order flow, sales map, stock, buying hours, live activity and store health, in one currency, with five themes, per-user settings, a permission per card and optional Google Analytics and Cloudflare cards."
   },
   {
     "vendor": "SMCstylus",
