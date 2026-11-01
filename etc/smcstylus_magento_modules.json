@@ -1107,5 +1107,25 @@
     "assets": {"icon_class": "ri-dashboard-3-line"},
     "security": {"checksum_sha256": null, "pgp_signature": null},
     "description": "A modern admin dashboard that replaces the Magento one: everything it showed plus target, insights, order flow, sales map, stock, buying hours, live activity and store health, in one currency, with five themes, per-user settings and a permission per card."
+  },
+  {
+    "vendor": "SMCstylus",
+    "module": "SMCstylus_Rma",
+    "slug": "rma",
+    "title": "RMA",
+    "version": "1.1.1",
+    "license": "MIT",
+    "release_date": "2026-11-01",
+    "magento": {"min": "2.4.6", "maxTested": "2.4.6-p15", "edition": ["CE", "EE"]},
+    "php": {"min": "8.1", "maxTested": "8.1"},
+    "requires": ["SMCstylus_MainCore>=1.20.1"],
+    "urls": {
+      "repository": "https://github.com/smcstylus/magento2-rma",
+      "docs": "https://github.com/smcstylus/magento2-rma#readme",
+      "changelog": "https://github.com/smcstylus/magento2-rma/blob/main/CHANGELOG.md"
+    },
+    "assets": {"icon_class": "ri-arrow-go-back-line"},
+    "security": {"checksum_sha256": null, "pgp_signature": null},
+    "description": "Return requests and the EU online withdrawal function: a withdrawal link and confirmation for customers and guests, returns and complaints with messages and attachments, return rules, tracking and return labels, and admin processing with statuses, history and emails."
   }
 ]
