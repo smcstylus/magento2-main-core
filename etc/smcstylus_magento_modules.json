@@ -4,7 +4,7 @@
     "module": "SMCstylus_MainCore",
     "slug": "main-core",
     "title": "Main Core",
-    "version": "1.18.1",
+    "version": "1.20.1",
     "license": "MIT",
     "release_date": "2026-11-01",
     "magento": {
@@ -905,9 +905,9 @@
     "module": "SMCstylus_ProductAttachments",
     "slug": "product-attachments",
     "title": "Product Attachments",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "license": "MIT",
-    "release_date": "2026-10-31",
+    "release_date": "2026-11-01",
     "magento": {
       "min": "2.4.6",
       "maxTested": "2.4.6-p15",
@@ -921,7 +921,7 @@
       "maxTested": "8.1"
     },
     "requires": [
-      "SMCstylus_MainCore>=1.15.0"
+      "SMCstylus_MainCore>=1.20.0"
     ],
     "urls": {
       "repository": "https://github.com/smcstylus/magento2-product-attachments",
@@ -942,7 +942,7 @@
     "module": "SMCstylus_JsBundler",
     "slug": "js-bundler",
     "title": "JS Bundler",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "license": "MIT",
     "release_date": "2026-11-01",
     "magento": {
@@ -973,6 +973,43 @@
       "pgp_signature": null
     },
     "description": "Bundles the RequireJS modules each page type really loads into one file per theme, locale and page type, built in PHP without Node; replaces MageSuite Magepack."
+  },
+  {
+    "vendor": "SMCstylus",
+    "module": "SMCstylus_JsGuard",
+    "slug": "js-guard",
+    "title": "JS Guard",
+    "version": "1.0.0",
+    "license": "MIT",
+    "release_date": "2026-11-01",
+    "magento": {
+      "min": "2.4.6-p6",
+      "maxTested": "2.4.6-p15",
+      "edition": [
+        "CE",
+        "EE"
+      ]
+    },
+    "php": {
+      "min": "8.1",
+      "maxTested": "8.1"
+    },
+    "requires": [
+      "SMCstylus_MainCore>=1.19.0"
+    ],
+    "urls": {
+      "repository": "https://github.com/smcstylus/magento2-js-guard",
+      "docs": "https://github.com/smcstylus/magento2-js-guard#readme",
+      "changelog": "https://github.com/smcstylus/magento2-js-guard/blob/main/CHANGELOG.md"
+    },
+    "assets": {
+      "icon_class": "ri-shield-check-line"
+    },
+    "security": {
+      "checksum_sha256": null,
+      "pgp_signature": null
+    },
+    "description": "Anti-Magecart guard for storefront JavaScript: checksums the scripts and the places a script can be injected, alerts on change and restores the good copy."
   },
   {
     "vendor": "SMCstylus",

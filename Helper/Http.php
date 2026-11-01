@@ -43,7 +43,7 @@ class Http
     private const DEFAULT_BACKOFF_MS = 200;
 
     /** Module UA token. */
-    private const UA_TOKEN = 'SMCstylus-MainCore/1.18.1';
+    private const UA_TOKEN = 'SMCstylus-MainCore/1.20.1';
 
     private Curl $curl;
     private JsonHelper $json;

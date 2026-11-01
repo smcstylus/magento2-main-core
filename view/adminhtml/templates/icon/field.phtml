@@ -1,0 +1,62 @@
+<?php
+/**
+ * SMCstylus_MainCore – reusable icon picker field (see Block\Adminhtml\IconField).
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-main-core
+ */
+declare(strict_types=1);
+
+/** @var \SMCstylus\MainCore\Block\Adminhtml\IconField $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$e = static fn($v) => $escaper->escapeHtml((string)$v);
+$at = static fn($v) => $escaper->escapeHtmlAttr((string)$v);
+$kind = (string)$block->getValue('kind');
+$color = (string)$block->getValue('color');
+$uid = 'smc-iconfield-' . substr(md5($block->getInputName('kind') . spl_object_id($block)), 0, 8);
+?>
+<link rel="stylesheet" type="text/css" href="<?= $escaper->escapeUrl($block->getViewFileUrl('SMCstylus_MainCore::css/icon-field.css')) ?>">
+<div class="smc-iconfield" id="<?= $at($uid) ?>" data-kind="<?= $at($kind) ?>">
+    <?php $kinds = $block->getKinds(); ?>
+    <div class="smc-iconfield__kinds"<?= count($kinds) < 2 ? ' hidden' : '' ?>>
+        <?php foreach ($kinds as $value => $label): ?>
+            <label class="smc-iconfield__kind"><input type="radio" name="<?= $at($block->getInputName('kind')) ?>" value="<?= $at($value) ?>"
+                <?= $value === $kind ? 'checked' : '' ?> data-if-kind> <?= $e($label) ?></label>
+        <?php endforeach; ?>
+    </div>
+
+    <div class="smc-iconfield__row">
+        <span class="smc-iconfield__preview" data-if-preview aria-hidden="true"></span>
+        <span class="smc-iconfield__when" data-if-when="icon">
+            <input type="hidden" name="<?= $at($block->getInputName('remix')) ?>" value="<?= $at($block->getValue('remix')) ?>" data-if-remix>
+            <code data-if-name><?= $e($block->getValue('remix')) ?></code>
+            <button type="button" class="action-default" data-if-pick><span><?= $e(__('Choose an icon')) ?></span></button>
+        </span>
+        <span class="smc-iconfield__when" data-if-when="icon svg">
+            <label><?= $e(__('Color')) ?> <input type="color" name="<?= $at($block->getInputName('color')) ?>" value="<?= $at($color) ?>" data-if-color></label>
+        </span>
+    </div>
+
+    <?php if ($block->isSvgAllowed()): ?>
+        <div class="smc-iconfield__row" data-if-when="svg">
+            <label><?= $e(__('SVG file')) ?> <input type="file" accept="image/svg+xml" data-if-svgfile></label>
+            <textarea name="<?= $at($block->getInputName('svg')) ?>" hidden data-if-svg><?= $e($block->getValue('svg')) ?></textarea>
+        </div>
+    <?php endif; ?>
+
+    <?php if ($block->isUploadAllowed()): ?>
+        <div class="smc-iconfield__row" data-if-when="image">
+            <input type="file" name="<?= $at($block->getInputName('image')) ?>" accept="image/png,image/jpeg,image/webp" data-if-image>
+            <input type="hidden" name="<?= $at($block->getInputName('generated')) ?>" value="0" data-if-generated>
+            <div class="smc-iconfield__hint"><?= $e(__('PNG, JPG or WebP, up to 512 KB and 512 x 512 pixels.')) ?></div>
+        </div>
+        <div class="smc-iconfield__row" data-if-when="icon svg">
+            <button type="button" class="action-default" data-if-generate><span><?= $e(__('Generate PNG')) ?></span></button>
+        </div>
+    <?php endif; ?>
+    <input type="hidden" name="<?= $at($block->getInputName('use_image')) ?>" value="<?= $kind === 'image' ? '1' : '0' ?>" data-if-useimage>
+    <div class="smc-iconfield__err" role="alert" data-if-error hidden></div>
+</div>
+<script type="text/x-magento-init"><?= /* JSON from the block, escaped for a script tag */ '{"#' . $uid . '":{"SMCstylus_MainCore/js/icon-field":' . $block->getFieldConfigJson() . '}}' ?></script>

@@ -1,0 +1,53 @@
+/**
+ * SMCstylus_MainCore – Admin Autocomplete Styles.
+ *
+ * Styles the dropdown built by js/autocomplete.js. Add it from the
+ * consuming layout: <css src="SMCstylus_MainCore::css/autocomplete.css"/>
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-main-core
+ */
+
+.smc-ac {
+    position: absolute;
+    z-index: 900;
+    left: 0;
+    right: 0;
+    max-height: 320px;
+    margin: 2px 0 0;
+    padding: 0;
+    overflow-y: auto;
+    list-style: none;
+    background: #fff;
+    border: 1px solid #adadad;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, .2);
+}
+
+.smc-ac[hidden] {
+    display: none;
+}
+
+.smc-ac__option,
+.smc-ac__none {
+    margin: 0;
+    padding: 6px 10px;
+    font-size: 13px;
+    line-height: 1.4;
+    color: #303030;
+}
+
+.smc-ac__option {
+    cursor: pointer;
+}
+
+.smc-ac__option:hover,
+.smc-ac__option.is-active {
+    background: #e0f6fe;
+}
+
+.smc-ac__none {
+    color: #757575;
+    font-style: italic;
+}

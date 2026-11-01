@@ -1,0 +1,18 @@
+/**
+ * SMCstylus_MainCore – icon picker field styles (js/icon-field.js, templates/icon/field.phtml).
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-main-core
+ */
+
+.smc-iconfield__kind { display: inline-block; margin-right: 16px; }
+.smc-iconfield__row { margin-top: 10px; }
+.smc-iconfield__row > * { vertical-align: middle; }
+.smc-iconfield__when { margin-right: 12px; }
+.smc-iconfield__hint { color: #6b6b6b; font-size: 12px; margin-top: 4px; }
+.smc-iconfield__err { color: #e22626; margin-top: 8px; }
+.smc-iconfield__preview { display: inline-block; font-size: 28px; line-height: 1; margin-right: 8px; vertical-align: middle; }
+.smc-iconfield__preview img, .smc-iconfield__preview svg { width: 28px; height: 28px; object-fit: contain; vertical-align: middle; }
+.smc-iconfield [hidden] { display: none !important; }

@@ -4,7 +4,49 @@
 
 ### Added
 
-- Registry: Product Add-ons 1.0.0.
+- Registry: Product Add-ons 1.0.0 (configurable supplies and product associations); no MainCore version change.
+
+## [1.20.1] - 2026-11-01
+
+### Fixed
+
+- `IconMarkup::svgHtml()` prints a stored custom SVG cleaned again by `customSvg()` instead of requiring it to equal its cleaned form, so a later sanitizer change no longer hides stored icons; an SVG that cannot be cleaned still prints nothing.
+- `IconMarkup::customSvg()` drops `style` and `class` from the SVG root, so an icon cannot position itself over the page.
+- Icon field: a generated PNG is emptied (and `generated` set back to 0) when another icon is picked, the colour changes or another SVG is loaded, so the form no longer submits a PNG of the previous icon.
+
+### Changed
+
+- Icon field: the kind radios are hidden when only one kind is allowed; an icon library stylesheet already on the page is recognised by its exact `href`.
+- Help: "Services for other modules" lists `RemixSvg`, `IconSvg`, `IconMarkup`, `IconImageStore`, `IconField` (with `smcmaincore/icon/svg`), `AlertMailer`, the autocomplete widget and `LikeEscape`, in the five locales.
+- `IconField` docblock: Remix-only in practice, Generate PNG draws 128 x 128, needs a plain multipart form (not a UI-component form).
+- Self-checks: icon image store tests a stripped trailing payload, a file whose name and content disagree, and that `store('../etc')` writes nothing; icon markup tests the cleaned re-render and the root `style` / `class` removal.
+- The HTTP client's User-Agent carries 1.20.1.
+- Registry: MainCore 1.20.1; Product Attachments 1.3.0 (2026-11-01, requires `SMCstylus_MainCore>=1.20.0`).
+
+## [1.20.0] - 2026-11-01
+
+### Added
+
+- `Model\Icon\IconImageStore`: validated icon image store (PNG, JPG or WebP up to 512 KB and 512 x 512 pixels, re-encoded with GD) under `pub/media/smcstylus/<folder>`.
+- `Model\Icon\IconMarkup`: icon markup for storefronts and emails, with custom SVG support cleaned by `SvgSanitizer` (needs a viewBox, up to 64 KB).
+- `Block\Adminhtml\IconField`: reusable icon picker field (library icon, colour, own SVG, image) with a Generate PNG button; the new admin endpoint `smcmaincore/icon/svg` returns the SVG of a library icon.
+- Admin autocomplete widget (`view/adminhtml/web/js/autocomplete.js`) and `Model\Db\LikeEscape` for safe `LIKE` searches.
+- i18n: new phrases in the five locales (and their short copies).
+
+### Changed
+
+- The HTTP client's User-Agent carries 1.20.0.
+- Registry: MainCore 1.20.0.
+
+## [1.19.0] - 2026-11-01
+
+### Added
+
+- `Model\Mail\AlertMailer` (first published together with 1.20.1; 1.19.0 and 1.20.0 were not exported on their own): generic alert email sender (template id, recipients, variables, sender identity); drops and logs invalid addresses, returns false instead of throwing.
+
+### Changed
+
+- The HTTP client's User-Agent carries 1.19.0.
 
 ## [1.18.1] - 2026-11-01
 
