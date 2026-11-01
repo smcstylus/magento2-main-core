@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [1.20.3] - 2026-11-01
+
+### Changed
+
+- "SMCstylus Tools" menu: inside each group the modules are listed alphabetically by their displayed (translated) title, case-insensitive and locale-aware, instead of by sort order. Pages inside a module and the order of the groups are unchanged.
+- The HTTP client's User-Agent carries 1.20.3. Registry: MainCore 1.20.3.
+
 ## [1.20.2] - 2026-11-01
 
 ### Fixed

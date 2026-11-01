@@ -8,7 +8,8 @@
  * points at a parent that an older Main Core would not have. A module picks
  * its group with composer.json extra.smcstylus.menu_group; the modules that
  * predate the field are listed here; anything else lands in "Other".
- * Main Core's own section stays first, outside the groups.
+ * Main Core's own section stays first, outside the groups. Inside a group the
+ * modules are sorted alphabetically by their displayed (translated) title.
  *
  * It also settles the root's place in the sidebar: right below "System", above
  * "Find Partners & Extensions". Magento gives both System and Partners sortOrder 80
@@ -32,6 +33,7 @@ use Magento\Backend\Model\Menu;
 use Magento\Backend\Model\Menu\Config;
 use Magento\Backend\Model\Menu\Item\Factory as ItemFactory;
 use Magento\Framework\App\Config\ScopeConfigInterface;
+use Magento\Framework\Locale\ResolverInterface;
 use Psr\Log\LoggerInterface;
 use SMCstylus\MainCore\Helper\ModuleMeta;
 use SMCstylus\MainCore\Model\Config\Source\MenuLayout;
@@ -82,7 +84,8 @@ class MenuGroups
         private readonly ScopeConfigInterface $scopeConfig,
         private readonly ItemFactory $itemFactory,
         private readonly ModuleMeta $moduleMeta,
-        private readonly LoggerInterface $logger
+        private readonly LoggerInterface $logger,
+        private readonly ResolverInterface $localeResolver
     ) {
     }
 
@@ -107,7 +110,7 @@ class MenuGroups
         }
 
         $moves = [];
-        foreach ($root->getChildren() as $sortOrder => $item) {
+        foreach ($root->getChildren() as $item) {
             $id = (string)$item->getId();
             if (str_starts_with($id, self::GROUP_PREFIX)) {
                 return $menu;
@@ -116,8 +119,13 @@ class MenuGroups
             if ($module === 'SMCstylus_MainCore') {
                 continue;
             }
-            $moves[] = [$id, $this->groupOf($module), (int)$sortOrder];
+            $moves[] = [$id, $this->groupOf($module), (string)$item->getTitle()];
         }
+        // Modules inside a group are listed A-Z by their displayed title (their pages keep their own order).
+        $collator = class_exists(\Collator::class) ? new \Collator($this->localeResolver->getLocale()) : null;
+        usort($moves, static fn (array $a, array $b): int => $collator
+            ? $collator->compare($a[2], $b[2])
+            : strcasecmp($a[2], $b[2]));
 
         try {
             foreach (array_unique(array_column($moves, 1)) as $group) {
@@ -128,8 +136,8 @@ class MenuGroups
                     'resource' => 'Magento_Backend::admin',
                 ]), null, self::GROUPS[$group][0]);
             }
-            foreach ($moves as [$id, $group, $sortOrder]) {
-                $menu->move($id, self::GROUP_PREFIX . $group, $sortOrder);
+            foreach ($moves as $position => [$id, $group]) {
+                $menu->move($id, self::GROUP_PREFIX . $group, ($position + 1) * 10);
             }
         } catch (\Throwable $e) {
             // A half-grouped menu still lists every page; never break the admin over it.

@@ -24,7 +24,7 @@
     <!-- ===================================================== -->
     <!-- Module Definition -->
     <!-- ===================================================== -->
-    <module name="SMCstylus_MainCore" setup_version="1.20.2">
+    <module name="SMCstylus_MainCore" setup_version="1.20.3">
         <sequence>
             <module name="Magento_Backend"/>
         </sequence>
