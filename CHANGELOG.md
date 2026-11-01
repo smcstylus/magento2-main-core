@@ -143,7 +143,7 @@
 - Registry: Product Feed 1.3.2.
 - Registry: Product Feed 1.3.3.
 - Registry: Newsletter Coupon 1.2.2.
-- Registry: Blog on Steroids 3.51.0.
+- Registry: Blog on Steroids 3.51.1.
 - Registry: Product Attachments 1.0.0.
 
 ## [1.14.0] - 2026-10-29
