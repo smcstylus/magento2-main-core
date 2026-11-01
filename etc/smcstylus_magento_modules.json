@@ -905,7 +905,7 @@
     "module": "SMCstylus_ProductAttachments",
     "slug": "product-attachments",
     "title": "Product Attachments",
-    "version": "1.3.0",
+    "version": "1.4.0",
     "license": "MIT",
     "release_date": "2026-11-01",
     "magento": {
@@ -935,7 +935,7 @@
       "checksum_sha256": null,
       "pgp_signature": null
     },
-    "description": "Product downloads for the storefront: private files and links served through checked, never guessable URLs, sections, icons, customer groups, per store view labels, automatic rules, CSV and ZIP import, download limits and robot checks, download analytics, and an import of Amasty Product Attachments with its download history."
+    "description": "Product downloads for the storefront: private files and links served through checked, never guessable URLs, sections, icons, customer groups, per store view labels and product links, automatic rules, CSV and ZIP import, download limits and robot checks, download analytics, and an import of Amasty Product Attachments with its download history."
   },
   {
     "vendor": "SMCstylus",
