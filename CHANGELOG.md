@@ -3,7 +3,7 @@
 ## [Unreleased]
 
 - Registry: SMCstylus Dashboard 1.1.0.
-- Registry: SMCstylus RMA 1.1.1.
+- Registry: SMCstylus RMA 1.1.2.
 
 ## [1.20.3] - 2026-11-01
 
