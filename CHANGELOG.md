@@ -2,11 +2,21 @@
 
 ## [Unreleased]
 
-### Added
+## [1.20.2] - 2026-11-01
 
+### Fixed
+
+- About page: a module the registry does not list yet reads its own `composer.json` (`extra.smcstylus`: requires, Magento, PHP, licence, release date) for the Technical rows; "Nothing beyond Magento" now shows only when the module really requires nothing (MainCore itself).
+- Registry feed cache: a registry-only change in the bundled copy (same MainCore version) is no longer hidden by an older cached copy while the remote is unreachable. The cache keeps a note (`plugin_feed.bundled`) of the hash of the bundled file it was written beside; when the note is missing or the hash differs, the bundled copy wins and is cached again.
+
+### Changed
+
+- The HTTP client's User-Agent carries 1.20.2.
+- Self-check `check-plugin-feed.php` covers both fixes.
+- Registry: MainCore 1.20.2; Order Number Format 1.0.0 (digits of order, invoice, shipment and credit memo numbers); Tab Manager 2.9.0 (data sheet block).
 - Registry: Product Add-ons 1.0.1 (configurable supplies and product associations); no MainCore version change.
-- Registry: Product Type Attribute 1.1.7 (uninstall keeps a product_type the module did not create); no MainCore version change.
 - Registry: Product Icons 1.0.0 (feature icons from Yes/No attributes); no MainCore version change.
+- Registry: Product Type Attribute 1.1.7 (uninstall keeps a product_type the module did not create); no MainCore version change.
 - Registry: Cron Manager 1.0.1 (admin grids fix); no MainCore version change.
 - Registry: Product Attachments 1.4.0 (product links per store view); no MainCore version change.
 
@@ -46,7 +56,7 @@
 
 ### Added
 
-- `Model\Mail\AlertMailer` (first published together with 1.20.1; 1.19.0 and 1.20.0 were not exported on their own): generic alert email sender (template id, recipients, variables, sender identity); drops and logs invalid addresses, returns false instead of throwing.
+- `Model\Mail\AlertMailer`: generic alert email sender (template id, recipients, variables, sender identity); drops and logs invalid addresses, returns false instead of throwing.
 
 ### Changed
 

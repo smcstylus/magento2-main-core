@@ -7,7 +7,8 @@
  *   1) cache var/smcstylus/maincore/plugin_feed.json while younger than 15 min
  *   2) remote JSON (the public repo-status repository, then smcstylus.com), saved to the cache
  *   3) the cache of any age (an offline install keeps the last list it downloaded),
- *      unless the bundled copy records a newer SMCstylus_MainCore version (fresh upgrade)
+ *      unless the bundled copy changed since the cache was written (its hash differs from the one noted
+ *      next to the cache) or records a newer SMCstylus_MainCore version (fresh upgrade)
  *   4) the copy bundled in etc/smcstylus_magento_modules.json
  * 3/4 re-save the cache, so the remote is retried at most once per TTL.
  * refresh() (setup:upgrade, cron) does step 2 alone.
@@ -111,6 +112,9 @@ class PluginFeed
     /** Cache filename under var/smcstylus/maincore/. */
     public const CACHE_FILENAME = 'plugin_feed.json';
 
+    /** Next to the cache: hash of the bundled copy that was in place when the cache was written. */
+    private const BUNDLED_MARKER_FILENAME = 'plugin_feed.bundled';
+
     /** Cache TTL in seconds. */
     private const CACHE_TTL = 900; // 15 minutes
 
@@ -172,7 +176,8 @@ class PluginFeed
         //    at most once per TTL instead of on every page view while it is down.
         $stale = $this->loadFromCache(true) ?? [];
         $local = $this->loadLocalFallback();
-        if ($stale !== [] && version_compare($this->mainCoreVersion($local), $this->mainCoreVersion($stale), '<=')) {
+        if ($stale !== [] && !$this->bundledChanged()
+            && version_compare($this->mainCoreVersion($local), $this->mainCoreVersion($stale), '<=')) {
             $this->log->info('PluginFeed: remote unreachable, serving the stale cache', ['count' => \count($stale)]);
             $local = $stale;
         }
@@ -183,6 +188,36 @@ class PluginFeed
 
         $this->log->warning('PluginFeed: no data available (remote+local failed)');
         return [];
+    }
+
+    /**
+     * Whether the bundled copy differs from the one noted when the cache was written (a registry-only
+     * change keeps the MainCore version, so the version alone cannot tell). No note = changed (the cache predates the note).
+     */
+    private function bundledChanged(): bool
+    {
+        try {
+            $file = $this->bundledFile();
+            $marker = $this->paths->resolve(self::BUNDLED_MARKER_FILENAME, 'maincore');
+            if (!is_file($file)) {
+                return false;
+            }
+
+            // no note: a cache written before the note existed, of unknown origin, so the bundled copy wins once
+            return !is_file($marker) || trim((string)@file_get_contents($marker)) !== md5_file($file);
+        } catch (\Throwable $e) {
+            return false;
+        }
+    }
+
+    /**
+     * Path of the registry copy bundled in this module's etc/.
+     */
+    private function bundledFile(): string
+    {
+        $etcDir = rtrim($this->moduleDirReader->getModuleDir(Dir::MODULE_ETC_DIR, 'SMCstylus_MainCore'), DIRECTORY_SEPARATOR);
+
+        return $etcDir . DIRECTORY_SEPARATOR . self::LOCAL_ETC_FILENAME;
     }
 
     /**
@@ -261,8 +296,7 @@ class PluginFeed
     private function loadLocalFallback(): array
     {
         try {
-            $etcDir = rtrim($this->moduleDirReader->getModuleDir(Dir::MODULE_ETC_DIR, 'SMCstylus_MainCore'), DIRECTORY_SEPARATOR);
-            $file   = $etcDir . DIRECTORY_SEPARATOR . self::LOCAL_ETC_FILENAME;
+            $file = $this->bundledFile();
 
             if (!is_file($file)) {
                 $this->log->warning('PluginFeed: local fallback not found', ['path' => $file]);
@@ -417,6 +451,10 @@ class PluginFeed
         try {
             $payload = $this->json->encode($plugins, true);
             $this->paths->putContents(self::CACHE_FILENAME, $payload, 'maincore');
+            $bundled = $this->bundledFile();
+            if (is_file($bundled)) {
+                $this->paths->putContents(self::BUNDLED_MARKER_FILENAME, (string)md5_file($bundled), 'maincore');
+            }
         } catch (\Throwable $e) {
             // best effort – ignore errors, log for diagnosis
             $this->log->warning('PluginFeed: saveToCache failed', ['error' => $e->getMessage()]);

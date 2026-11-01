@@ -232,7 +232,8 @@ abstract class AbstractAbout extends Template
      */
     public function getSpecRows(): array
     {
-        $entry = $this->getCatalogueEntry();
+        // a module the registry does not list yet reads its own composer.json (extra.smcstylus)
+        $entry = $this->getCatalogueEntry() ?: $this->moduleMeta->getComposerMeta($this->getModuleSystemName());
         $magento = $entry['magento'] ?? [];
         $php = $entry['php'] ?? [];
         $requires = $entry['requires'] ?? [];

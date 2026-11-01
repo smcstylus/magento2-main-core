@@ -4,7 +4,7 @@
     "module": "SMCstylus_MainCore",
     "slug": "main-core",
     "title": "Main Core",
-    "version": "1.20.1",
+    "version": "1.20.2",
     "license": "MIT",
     "release_date": "2026-11-01",
     "magento": {
@@ -304,9 +304,9 @@
     "module": "SMCstylus_TabManager",
     "slug": "tab-manager",
     "title": "Tab Manager",
-    "version": "2.8.0",
+    "version": "2.9.0",
     "license": "MIT",
-    "release_date": "2026-10-31",
+    "release_date": "2026-11-01",
     "magento": {
       "min": "2.4.5",
       "maxTested": "2.4.6-p15",
@@ -1010,6 +1010,43 @@
       "pgp_signature": null
     },
     "description": "Anti-Magecart guard for storefront JavaScript: checksums the scripts and the places a script can be injected, alerts on change and restores the good copy."
+  },
+  {
+    "vendor": "SMCstylus",
+    "module": "SMCstylus_OrderNumberFormat",
+    "slug": "order-number-format",
+    "title": "Order Number Format",
+    "version": "1.0.0",
+    "license": "MIT",
+    "release_date": "2026-11-01",
+    "magento": {
+      "min": "2.4.6-p6",
+      "maxTested": "2.4.6-p15",
+      "edition": [
+        "CE",
+        "EE"
+      ]
+    },
+    "php": {
+      "min": "8.1",
+      "maxTested": "8.1"
+    },
+    "requires": [
+      "SMCstylus_MainCore>=1.19.0"
+    ],
+    "urls": {
+      "repository": "https://github.com/smcstylus/magento2-order-number-format",
+      "docs": "https://github.com/smcstylus/magento2-order-number-format#readme",
+      "changelog": "https://github.com/smcstylus/magento2-order-number-format/blob/main/CHANGELOG.md"
+    },
+    "assets": {
+      "icon_class": "ri-hashtag"
+    },
+    "security": {
+      "checksum_sha256": null,
+      "pgp_signature": null
+    },
+    "description": "Sets the number of digits of order, invoice, shipment and credit memo numbers from the admin."
   },
   {
     "vendor": "SMCstylus",
