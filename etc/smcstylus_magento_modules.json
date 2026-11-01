@@ -4,7 +4,7 @@
     "module": "SMCstylus_MainCore",
     "slug": "main-core",
     "title": "Main Core",
-    "version": "1.17.0",
+    "version": "1.18.0",
     "license": "MIT",
     "release_date": "2026-10-31",
     "magento": {
@@ -683,9 +683,9 @@
     "module": "SMCstylus_GoogleTagManager",
     "slug": "google-tag-manager",
     "title": "Google Tag Manager",
-    "version": "1.0.4",
+    "version": "1.1.0",
     "license": "MIT",
-    "release_date": "2026-10-28",
+    "release_date": "2026-11-01",
     "magento": {
       "min": "2.4.6",
       "maxTested": "2.4.6-p15",
@@ -699,7 +699,7 @@
       "maxTested": "8.1"
     },
     "requires": [
-      "SMCstylus_MainCore>=1.8.4"
+      "SMCstylus_MainCore>=1.18.0"
     ],
     "urls": {
       "repository": "https://github.com/smcstylus/magento2-google-tag-manager",
@@ -936,5 +936,42 @@
       "pgp_signature": null
     },
     "description": "Product downloads for the storefront: private files and links served through checked, never guessable URLs, sections, icons, customer groups, per store view labels, automatic rules, CSV and ZIP import, download limits and robot checks, download analytics, and an import of Amasty Product Attachments with its download history."
+  },
+  {
+    "vendor": "SMCstylus",
+    "module": "SMCstylus_JsBundler",
+    "slug": "js-bundler",
+    "title": "JS Bundler",
+    "version": "1.0.0",
+    "license": "MIT",
+    "release_date": "2026-11-01",
+    "magento": {
+      "min": "2.4.6-p6",
+      "maxTested": "2.4.6-p15",
+      "edition": [
+        "CE",
+        "EE"
+      ]
+    },
+    "php": {
+      "min": "8.1",
+      "maxTested": "8.1"
+    },
+    "requires": [
+      "SMCstylus_MainCore>=1.18.0"
+    ],
+    "urls": {
+      "repository": "https://github.com/smcstylus/magento2-js-bundler",
+      "docs": "https://github.com/smcstylus/magento2-js-bundler#readme",
+      "changelog": "https://github.com/smcstylus/magento2-js-bundler/blob/main/CHANGELOG.md"
+    },
+    "assets": {
+      "icon_class": "ri-stack-line"
+    },
+    "security": {
+      "checksum_sha256": null,
+      "pgp_signature": null
+    },
+    "description": "Bundles the RequireJS modules each page type really loads into one file per theme, locale and page type, built in PHP without Node; replaces MageSuite Magepack."
   }
 ]

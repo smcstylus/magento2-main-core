@@ -2,6 +2,17 @@
 
 ## [Unreleased]
 
+## [1.18.0] - 2026-10-31
+
+### Added
+
+- Request-scoped tracking switch `Model\Tracking\Suppression` (`suppress($reason)`, `isSuppressed()`, `reason()`): a module that opens storefront pages on purpose (JS Bundler collector) sets it, and tracking modules (Google Tag Manager, native Google Analytics) print nothing for that request. One shared instance per request, no session or cookie. Self-check: `Test/check-tracking-suppression.php`.
+- Static asset locator and sha256 manifest (for JsBundler and JsGuard): `Model\StaticAsset\Locator` (deployed version, deployed theme/locale pairs, safe absolute path inside `pub/static`) and `Manifest` (sha256 and size of files, diff of two manifests). The SRI writer lives in JsBundler (`Model\Sri\Writer`) so MainCore keeps no dependency on Magento_Csp. Self-check: `Test/check-static-asset.php`.
+
+### Changed
+
+- The HTTP client's User-Agent carries 1.18.0.
+
 ## [1.17.0] - 2026-10-31
 
 ### Added
@@ -29,7 +40,7 @@
 
 ### Fixed
 
-- A browser that still asks for the customer-data section of a removed module (it keeps every section it ever received in localStorage) no longer gets a 400 "section source isn't supported" on every page, which also made the known sections (cart, customer, ...) in the same request fail. On the storefront, `Plugin\Customer\SkipUnknownSections` leaves the unknown names out of the core call and answers each with an empty section carrying a `data_id`, so the browser stores it and stops asking. A request for all sections is untouched.
+- A browser that still asks for the customer-data section of a removed module (it keeps every section it ever received in localStorage) no longer gets a 400 "section source isn't supported" on every page, which also made the known sections (cart, customer, ...) in the same request fail. On the storefront, `Plugin\Customer\SkipUnknownSections` leaves the unknown names out of the core call and answers each with an empty section carrying a `data_id`, so the browser stores it and stops asking. A request for all sections is untouched. Self-check: `Test/check-skip-unknown-sections.php`.
 
 ### Changed
 
@@ -40,7 +51,7 @@
 
 ### Added
 
-- `Model\Icon\RemixSvg`, a service for other modules: `get('file-pdf-2-fill')` returns that Remix Icon as a small standalone, sanitized inline `<svg>` (viewBox 24, one `<path>`, `currentColor`, `aria-hidden`), or `null` for an unknown or malformed name. It reads the official Remix Icon 4.9.1 symbol sprite now bundled in `Resources/remixicon/` (with the Remix Icon licence next to it; listed in `NOTICE`), without DTD or entities, rebuilds the markup instead of copying it, and caches per request and in the Magento cache. Documented in the README.
+- `Model\Icon\RemixSvg`, a service for other modules: `get('file-pdf-2-fill')` returns that Remix Icon as a small standalone, sanitized inline `<svg>` (viewBox 24, one `<path>`, `currentColor`, `aria-hidden`), or `null` for an unknown or malformed name. It reads the official Remix Icon 4.9.1 symbol sprite now bundled in `Resources/remixicon/` (with the Remix Icon licence next to it; listed in `NOTICE`), without DTD or entities, rebuilds the markup instead of copying it, and caches per request and in the Magento cache. Self-check: `Test/check-remix-svg.php`. Documented in the README.
 
 ### Changed
 
@@ -56,36 +67,33 @@
 - Registry: Newsletter Coupon 1.2.2.
 - Registry: Blog on Steroids 3.51.0.
 - Registry: Product Attachments 1.0.0.
-- Registry: Product Attachments 1.1.0.
 
 ## [1.14.0] - 2026-10-29
 
 ### Added
 
-- `Job\BoundedRun` reports every run it returns through the `smcstylus_job_run_after` event, also a run stopped by the lock: `job_code` (new optional last argument of `execute()`, the lock name when not given) and `summary` (the `RunSummary`). A listener that throws is logged and never changes the result. Existing callers need no change. Documented in the README and on the Help page, with translations.
+- `Job\BoundedRun` reports every run it returns through the `smcstylus_job_run_after` event, also a run stopped by the lock: `job_code` (new optional last argument of `execute()`, the lock name when not given) and `summary` (the `RunSummary`). A listener that throws is logged and never changes the result. Existing callers need no change. Self-check: `Test/check-bounded-run.php`. Documented in the README and on the Help page, with translations.
 
 ### Changed
 
 - The HTTP client's User-Agent carries 1.14.0.
-- Registry: the bundled snapshot lists Main Core 1.14.0.
 
 ## [1.13.0] - 2026-10-29
 
 ### Added
 
-- `Model\Security\VisitorIp`, a service for other modules: `get()` returns the visitor's address. Behind Cloudflare it is the `CF-Connecting-IP` header, believed only when the connection comes from one of Cloudflare's published networks (IPv4 and IPv6, listed in the class), so a forged header sent straight to the server changes nothing; otherwise the connection's own address. `resolve()` and `isCloudflare()` are the pure checks behind it. Documented in the README and on the Help page, with translations.
+- `Model\Security\VisitorIp`, a service for other modules: `get()` returns the visitor's address. Behind Cloudflare it is the `CF-Connecting-IP` header, believed only when the connection comes from one of Cloudflare's published networks (IPv4 and IPv6, listed in the class), so a forged header sent straight to the server changes nothing; otherwise the connection's own address. `resolve()` and `isCloudflare()` are the pure checks behind it. Self-check: `Test/check-visitor-ip.php`. Documented in the README and on the Help page, with translations.
 
 ### Changed
 
 - The HTTP client's User-Agent carries 1.13.0.
-- Registry: Main Core 1.13.0 and Newsletter Coupon 1.2.1.
 
 ## [1.12.0] - 2026-10-28
 
 ### Added
 
 - **SMCstylus Tools menu layout**, a new setting (Stores > Configuration > SMCstylus > Main Core > Admin menu, `smc_main_core/menu/layout`): **Submenu** (default) groups the modules by domain, group > module > pages, and a module opens its pages on click (one at a time, the one holding the current page first); **Tabs** shows one tab per group with its modules side by side and remembers the last tab; **As declared** keeps one column per module, as before. Saving the setting clears Magento's cached admin menu.
-- The grouping happens when the menu is shown (`Plugin\Backend\MenuGroups`, after `Magento\Backend\Model\Menu\Config::getMenu()`): modules keep declaring their section under `SMCstylus_MainCore::root`, so no `menu.xml` points at a parent an older Main Core lacks. Groups: Catalog & Products, Checkout & Customers, Navigation & Content, Marketing & Traffic, Security, Development, Other. A module picks one with `composer.json` `extra.smcstylus.menu_group` (`ModuleMeta::getComposerMeta()` returns it); the modules released before the field are listed in the plugin; anything else lands in Other. Main Core's own section stays first. Without JavaScript the grouped menu shows fully expanded.
+- The grouping happens when the menu is shown (`Plugin\Backend\MenuGroups`, after `Magento\Backend\Model\Menu\Config::getMenu()`): modules keep declaring their section under `SMCstylus_MainCore::root`, so no `menu.xml` points at a parent an older Main Core lacks. Groups: Catalog & Products, Checkout & Customers, Navigation & Content, Marketing & Traffic, Security, Development, Other. A module picks one with `composer.json` `extra.smcstylus.menu_group` (`ModuleMeta::getComposerMeta()` returns it); the modules released before the field are listed in the plugin; anything else lands in Other. Main Core's own section stays first. Without JavaScript the grouped menu shows fully expanded. Self-check: `Test/check-menu-groups.php`.
 - Translations of the new texts in Romanian, French, German and Italian.
 
 ### Changed
@@ -149,7 +157,6 @@
 - Help and README describe the module registry: source, local copy, refresh schedule, behaviour offline.
 - Registry: Tab Manager 2.7.0 recorded (icons from the isolated libraries of this module; needs Main Core 1.8.9).
 - Registry: Blog on Steroids 3.50.7 recorded (uses `SignedToken` and `CachedResizer` from this module).
-- Changelog text translated into English.
 
 ## [1.8.9] - 2026-10-22
 
@@ -174,14 +181,14 @@
 
 ### Changed
 
-- The SMCstylus Modules page shows CSP Manager with its shield icon, the one on its About page.
+- The **SMCstylus Modules** page shows CSP Manager with its shield icon, the one on its About page.
 - The module catalogue lists CSP Manager 1.0.0, a new module.
 
 ## [1.8.7] - 2026-10-20
 
 ### Changed
 
-- The SMCstylus Modules page shows ICU Calendar Fix with its calendar icon and Postcode Normalizer with its map icon, the ones on their About pages; both had the neutral puzzle piece.
+- The **SMCstylus Modules** page shows ICU Calendar Fix with its calendar icon and Postcode Normalizer with its map icon, the ones on their About pages; both had the neutral puzzle piece.
 - The module catalogue lists Blog on Steroids 3.50.6.
 - The module catalogue lists ICU Calendar Fix 1.0.0, a new module.
 
@@ -189,7 +196,7 @@
 
 ### Fixed
 
-- Every request of the HTTP client failed on Magento 2.4.6, so the module catalogue never reached its remote sources and always fell back to the local copy: it called `setConnectTimeout()`, `put()` and `delete()`, which Magento's Curl client does not have before 2.4.7. The connect timeout is now a cURL option, PUT and DELETE go through the client's POST/GET transport with their own verb.
+- **Every request of the HTTP client failed on Magento 2.4.6**, so the module catalogue never reached GitHub or smcstylus.com and always fell back to the local copy (visible since 1.7.5, when the log started writing in production): it called `setConnectTimeout()`, `put()` and `delete()`, which Magento's Curl client does not have before 2.4.7. The connect timeout is now a cURL option, PUT and DELETE go through the client's POST/GET transport with their own verb.
 - A PATCH, PUT or DELETE verb, or a body, no longer carries over to the next request made with the same client: the cURL options are reset before every request.
 
 ### Changed
@@ -312,9 +319,9 @@
 - Updated the Blog catalogue entry to release `3.0.5`, using Magento's native Add New form container for bulk taxonomy pages.
 - Updated the Blog catalogue entry to release `3.0.4`, including the native Add New-style bulk taxonomy pages and ordered grid buttons.
 
-All notable changes to this module are documented in this file.
+Toate modificările importante ale modulului sunt documentate în acest fișier.
 
-The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+Formatul urmează [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [1.7.3] - 2026-10-17
 
@@ -327,14 +334,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
-- Administrative entries and icons for Guest VAT Checkout and Company Name Normalizer.
+- Înregistrări și pictograme administrative pentru Guest VAT Checkout și Company Name Normalizer.
 
 ### Changed
 
-- The local catalogue reflects the current Blog 3.0.1 and Guest VAT Checkout 1.1.2 versions.
-- Corrected the modules’ declared compatibility to Magento 2.4.6-p3, the version actually tested.
+- Catalogul local reflectă versiunile curente Blog 3.0.1 și Guest VAT Checkout 1.1.2.
+- Compatibilitatea declarată a modulelor a fost corectată la Magento 2.4.6-p3, versiunea testată efectiv.
 
 ### Fixed
 
-- Image URL normalization in the admin table avoids duplicate path segments and preserves absolute URLs.
-- Removed two old SVG assets; the documentation now uses the active asset.
+- Normalizarea adreselor imaginilor din tabelul administrativ evită dublarea segmentelor de cale și păstrează adresele absolute.
+- Au fost eliminate două resurse SVG vechi, iar documentația folosește acum resursa activă.
