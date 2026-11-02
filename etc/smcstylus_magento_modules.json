@@ -1164,5 +1164,42 @@
       "pgp_signature": null
     },
     "description": "Warms the page cache by itself every night and after every full cache flush, the most visited pages first, slowly enough that the shop stays fast; with a Warm all cache button and a status page."
+  },
+  {
+    "vendor": "SMCstylus",
+    "module": "SMCstylus_CartReminder",
+    "slug": "cart-reminder",
+    "title": "Cart Reminder",
+    "version": "1.0.0",
+    "license": "MIT",
+    "release_date": "2026-11-02",
+    "magento": {
+      "min": "2.4.6",
+      "maxTested": "2.4.6-p15",
+      "edition": [
+        "CE",
+        "EE"
+      ]
+    },
+    "php": {
+      "min": "8.1",
+      "maxTested": "8.1"
+    },
+    "requires": [
+      "SMCstylus_MainCore>=1.14.0"
+    ],
+    "urls": {
+      "repository": "https://github.com/smcstylus/magento2-cart-reminder",
+      "docs": "https://github.com/smcstylus/magento2-cart-reminder#readme",
+      "changelog": "https://github.com/smcstylus/magento2-cart-reminder/blob/main/CHANGELOG.md"
+    },
+    "assets": {
+      "icon_class": "ri-shopping-cart-2-line"
+    },
+    "security": {
+      "checksum_sha256": null,
+      "pgp_signature": null
+    },
+    "description": "A popup reminds visitors of the products left in their cart, with a button to finish the order and, with SMCstylus Newsletter Coupon, its first-order discount offer for visitors who can still get it."
   }
 ]

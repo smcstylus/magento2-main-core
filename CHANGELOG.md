@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 - Registry: SMCstylus Cache Warmer 1.0.0 (new).
+- Registry: SMCstylus Cart Reminder 1.0.0 (new).
 - Registry: SMCstylus Cron Manager 1.1.0.
 - Registry: SMCstylus Newsletter Coupon 1.3.0.
 - Registry: SMCstylus Dashboard 1.6.0.
