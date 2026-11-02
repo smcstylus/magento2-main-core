@@ -5,7 +5,7 @@
 - Registry: SMCstylus Cache Warmer 1.0.0 (new).
 - Registry: SMCstylus Cron Manager 1.1.0.
 - Registry: SMCstylus Newsletter Coupon 1.3.0.
-- Registry: SMCstylus Dashboard 1.4.1.
+- Registry: SMCstylus Dashboard 1.5.0.
 
 ## [1.21.0] - 2026-11-02
 
