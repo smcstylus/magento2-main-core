@@ -831,9 +831,9 @@
     "module": "SMCstylus_CronManager",
     "slug": "cron-manager",
     "title": "Cron Manager",
-    "version": "1.0.1",
+    "version": "1.1.0",
     "license": "MIT",
-    "release_date": "2026-11-01",
+    "release_date": "2026-11-02",
     "magento": {
       "min": "2.4.6",
       "maxTested": "2.4.6-p15",
@@ -1127,5 +1127,42 @@
     "assets": {"icon_class": "ri-arrow-go-back-line"},
     "security": {"checksum_sha256": null, "pgp_signature": null},
     "description": "Return requests and the EU online withdrawal function: a withdrawal link and confirmation for customers and guests, returns and complaints with messages and attachments, return rules, tracking and return labels, and admin processing with statuses, history and emails."
+  },
+  {
+    "vendor": "SMCstylus",
+    "module": "SMCstylus_CacheWarmer",
+    "slug": "cache-warmer",
+    "title": "Cache Warmer",
+    "version": "1.0.0",
+    "license": "MIT",
+    "release_date": "2026-11-02",
+    "magento": {
+      "min": "2.4.6",
+      "maxTested": "2.4.6-p15",
+      "edition": [
+        "CE",
+        "EE"
+      ]
+    },
+    "php": {
+      "min": "8.1",
+      "maxTested": "8.1"
+    },
+    "requires": [
+      "SMCstylus_MainCore>=1.14.0"
+    ],
+    "urls": {
+      "repository": "https://github.com/smcstylus/magento2-cache-warmer",
+      "docs": "https://github.com/smcstylus/magento2-cache-warmer#readme",
+      "changelog": "https://github.com/smcstylus/magento2-cache-warmer/blob/main/CHANGELOG.md"
+    },
+    "assets": {
+      "icon_class": "ri-fire-line"
+    },
+    "security": {
+      "checksum_sha256": null,
+      "pgp_signature": null
+    },
+    "description": "Warms the page cache by itself every night and after every full cache flush, the most visited pages first, slowly enough that the shop stays fast; with a Warm all cache button and a status page."
   }
 ]
