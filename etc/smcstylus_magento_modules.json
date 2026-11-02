@@ -4,9 +4,9 @@
     "module": "SMCstylus_MainCore",
     "slug": "main-core",
     "title": "Main Core",
-    "version": "1.20.3",
+    "version": "1.21.0",
     "license": "MIT",
-    "release_date": "2026-11-01",
+    "release_date": "2026-11-02",
     "magento": {
       "min": "2.4.5",
       "maxTested": "2.4.6-p15",
@@ -646,9 +646,9 @@
     "module": "SMCstylus_GeoIPRedirect",
     "slug": "geoip-redirect",
     "title": "GeoIP Redirect",
-    "version": "1.0.2",
+    "version": "1.0.3",
     "license": "MIT",
-    "release_date": "2026-10-26",
+    "release_date": "2026-11-02",
     "magento": {
       "min": "2.4.6",
       "maxTested": "2.4.6-p15",
@@ -662,7 +662,7 @@
       "maxTested": "8.1"
     },
     "requires": [
-      "SMCstylus_MainCore>=1.8.4"
+      "SMCstylus_MainCore>=1.21.0"
     ],
     "urls": {
       "repository": "https://github.com/smcstylus/magento2-geoip-redirect",
@@ -757,9 +757,9 @@
     "module": "SMCstylus_GoogleCaptcha",
     "slug": "google-captcha",
     "title": "Google Captcha",
-    "version": "1.0.2",
+    "version": "1.0.3",
     "license": "MIT",
-    "release_date": "2026-10-26",
+    "release_date": "2026-11-02",
     "magento": {
       "min": "2.4.6",
       "maxTested": "2.4.6-p15",
@@ -773,7 +773,7 @@
       "maxTested": "8.1"
     },
     "requires": [
-      "SMCstylus_MainCore>=1.8.4"
+      "SMCstylus_MainCore>=1.21.0"
     ],
     "urls": {
       "repository": "https://github.com/smcstylus/magento2-google-captcha",
@@ -1093,12 +1093,12 @@
     "module": "SMCstylus_Dashboard",
     "slug": "dashboard",
     "title": "Dashboard",
-    "version": "1.2.0",
+    "version": "1.2.1",
     "license": "MIT",
     "release_date": "2026-11-02",
     "magento": {"min": "2.4.6", "maxTested": "2.4.6-p15", "edition": ["CE", "EE"]},
     "php": {"min": "8.1", "maxTested": "8.1"},
-    "requires": ["SMCstylus_MainCore>=1.20.3"],
+    "requires": ["SMCstylus_MainCore>=1.21.0"],
     "urls": {
       "repository": "https://github.com/smcstylus/magento2-dashboard",
       "docs": "https://github.com/smcstylus/magento2-dashboard#readme",

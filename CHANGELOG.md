@@ -2,8 +2,15 @@
 
 ## [Unreleased]
 
-- Registry: SMCstylus Dashboard 1.2.0.
-- Registry: SMCstylus RMA 1.1.3.
+## [1.21.0] - 2026-11-02
+
+### Added
+
+- `Block\Adminhtml\System\Config\NoAutofill`: frontend model for encrypted settings and the field before them. The browser no longer fills the administrator's saved login into them (`autocomplete="new-password"` / `off` plus an off-screen decoy pair that is never submitted), so a Save cannot store the login as a key.
+
+### Changed
+
+- Registry: SMCstylus Dashboard 1.2.1, RMA 1.1.3, Google reCAPTCHA 1.0.3, GeoIP Redirect 1.0.3.
 
 ## [1.20.3] - 2026-11-01
 
