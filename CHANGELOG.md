@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Registry: SMCstylus Tab Manager 2.9.1.
+- Registry: SMCstylus Order Number Format 1.0.1.
 - Registry: SMCstylus Cache Warmer 1.0.0 (new).
 - Registry: SMCstylus Cart Reminder 1.0.0 (new).
 - Registry: SMCstylus Cron Manager 1.1.0.

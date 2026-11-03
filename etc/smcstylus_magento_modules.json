@@ -304,9 +304,9 @@
     "module": "SMCstylus_TabManager",
     "slug": "tab-manager",
     "title": "Tab Manager",
-    "version": "2.9.0",
+    "version": "2.9.1",
     "license": "MIT",
-    "release_date": "2026-11-01",
+    "release_date": "2026-11-03",
     "magento": {
       "min": "2.4.5",
       "maxTested": "2.4.6-p15",
@@ -1016,9 +1016,9 @@
     "module": "SMCstylus_OrderNumberFormat",
     "slug": "order-number-format",
     "title": "Order Number Format",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "license": "MIT",
-    "release_date": "2026-11-01",
+    "release_date": "2026-11-03",
     "magento": {
       "min": "2.4.6-p6",
       "maxTested": "2.4.6-p15",
