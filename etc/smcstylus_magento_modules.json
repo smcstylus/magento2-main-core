@@ -831,9 +831,9 @@
     "module": "SMCstylus_CronManager",
     "slug": "cron-manager",
     "title": "Cron Manager",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "license": "MIT",
-    "release_date": "2026-11-02",
+    "release_date": "2026-11-03",
     "magento": {
       "min": "2.4.6",
       "maxTested": "2.4.6-p15",
