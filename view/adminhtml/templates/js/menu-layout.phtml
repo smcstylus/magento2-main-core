@@ -1,6 +1,6 @@
 <?php
 /**
- * SMCstylus_MainCore – Starts menu-layout.js for the tabs and submenu layouts.
+ * SMCstylus_MainCore – Starts menu-layout.js: tabs or submenu layout, and the SMCstylus rows in Magento's menus.
  *
  * @var \SMCstylus\MainCore\Block\Adminhtml\MenuLayout $block
  * @var \Magento\Framework\Escaper $escaper
@@ -11,10 +11,8 @@
  * @link      https://github.com/smcstylus/magento2-main-core
  */
 
+// Always started: the SMCstylus rows in Magento's own menus need it even with the flat layout.
 $layout = $block->getLayoutMode();
-if ($layout === '') {
-    return;
-}
 ?>
 <script type="text/x-magento-init">
 <?= /* @noEscape */ json_encode(['*' => ['SMCstylus_MainCore/js/menu-layout' => ['layout' => $layout]]], JSON_HEX_TAG | JSON_HEX_AMP) ?>

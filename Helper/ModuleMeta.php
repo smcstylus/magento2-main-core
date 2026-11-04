@@ -296,7 +296,7 @@ class ModuleMeta
      *
      * @return array{
      *   name?:string, description?:string, homepage?:string, version?:string,
-     *   license?:string, url?:string, release_date?:string, icon_class?:string, menu_group?:string,
+     *   license?:string, url?:string, release_date?:string, icon_class?:string, menu_group?:string, native_menu?:array<string,mixed>,
      *   magento?:array<string,mixed>, php?:array<string,mixed>, requires?:array<int,string>,
      *   urls?:array<string,mixed>, keywords?:array<int,string>
      * }
@@ -368,6 +368,9 @@ class ModuleMeta
                 }
                 if (!empty($sx['menu_group']) && is_string($sx['menu_group'])) {
                     $out['menu_group'] = trim($sx['menu_group']); // raw: Plugin\Backend\MenuGroups validates it
+                }
+                if (!empty($sx['native_menu']) && is_array($sx['native_menu'])) {
+                    $out['native_menu'] = $sx['native_menu']; // raw: Model\Menu\NativePlacements validates it
                 }
                 if (!empty($sx['release_date']) && is_string($sx['release_date'])) {
                     $out['release_date'] = $sx['release_date'];

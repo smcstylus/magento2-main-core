@@ -1,0 +1,81 @@
+{
+    "SMCstylus_Rma": {
+        "parent": "Magento_Sales::sales",
+        "section": "Magento_Sales::sales_operation",
+        "pages": ["SMCstylus_Rma::requests", "SMCstylus_Rma::rules"]
+    },
+    "SMCstylus_NewsletterCoupon": {
+        "parent": "Magento_Backend::marketing",
+        "section": "Magento_CatalogRule::promo",
+        "section_title": "Promotions",
+        "pages": ["SMCstylus_NewsletterCoupon::codes", "SMCstylus_NewsletterCoupon::send"]
+    },
+    "SMCstylus_ProductAddons": {
+        "parent": "Magento_Catalog::catalog",
+        "section_title": "Design",
+        "pages": ["SMCstylus_ProductAddons::view", "SMCstylus_ProductAddons::types"]
+    },
+    "SMCstylus_ProductAttachments": {
+        "parent": "Magento_Catalog::catalog",
+        "section_title": "Design",
+        "pages": [
+            "SMCstylus_ProductAttachments::icons",
+            "SMCstylus_ProductAttachments::files",
+            "SMCstylus_ProductAttachments::sections",
+            "SMCstylus_ProductAttachments::rules"
+        ]
+    },
+    "SMCstylus_ProductIcons": {
+        "parent": "Magento_Catalog::catalog",
+        "section_title": "Design",
+        "pages": ["SMCstylus_ProductIcons::associations"]
+    },
+    "SMCstylus_ProductFeed": {
+        "parent": "Magento_Catalog::catalog",
+        "section_title": "Tools",
+        "pages": ["SMCstylus_ProductFeed::feeds", "SMCstylus_ProductFeed::wizard"]
+    },
+    "SMCstylus_TabManager": {
+        "parent": "Magento_Backend::content",
+        "section": "Magento_Backend::content_elements",
+        "section_title": "Elements",
+        "pages": ["SMCstylus_TabManager::tabs"]
+    },
+    "SMCstylus_MegaMenu": {
+        "parent": "Magento_Backend::content",
+        "section": "Magento_Backend::system_design",
+        "section_title": "Design",
+        "pages": ["SMCstylus_MegaMenu::menus"]
+    },
+    "SMCstylus_CacheWarmer": {
+        "parent": "Magento_Backend::system",
+        "section": "Magento_Backend::system_tools",
+        "section_title": "Tools",
+        "pages": ["SMCstylus_CacheWarmer::status"]
+    },
+    "SMCstylus_CronManager": {
+        "parent": "Magento_Backend::system",
+        "section": "Magento_Backend::system_tools",
+        "section_title": "Tools",
+        "pages": [
+            "SMCstylus_CronManager::overview",
+            "SMCstylus_CronManager::jobs",
+            "SMCstylus_CronManager::history",
+            "SMCstylus_CronManager::smc"
+        ]
+    },
+    "SMCstylus_CspManager": {
+        "parent": "Magento_Backend::system",
+        "section_title": "Security",
+        "pages": [
+            "SMCstylus_CspManager::services",
+            "SMCstylus_CspManager::violations",
+            "SMCstylus_CspManager::inline_scripts"
+        ]
+    },
+    "SMCstylus_JsGuard": {
+        "parent": "Magento_Backend::system",
+        "section_title": "Security",
+        "pages": ["SMCstylus_JsGuard::status", "SMCstylus_JsGuard::incidents"]
+    }
+}

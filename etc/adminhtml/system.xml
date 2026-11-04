@@ -7,7 +7,7 @@
  * MainCore owns the "SMCstylus Tools" admin menu root. Every SMCstylus module
  * points its own section at this tab with <tab>smcstylus</tab> instead of
  * dropping its settings under Magento's General tab. MainCore's own section
- * holds the menu layout, the module registry refresh schedule and the coupon guard.
+ * holds the menu layout, the native menu switches, the module registry refresh schedule and the coupon guard.
  *
  * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
  * @copyright Copyright (c) 2026 Mihai Calin Simion
@@ -32,6 +32,11 @@
                     <backend_model>SMCstylus\MainCore\Model\Config\Backend\MenuLayout</backend_model>
                     <comment>How the SMCstylus Tools menu shows the modules. Submenu and Tabs group them by domain (Catalog, Checkout, Marketing...); As declared shows one column per module, in the order the modules set.</comment>
                 </field>
+            </group>
+            <group id="native_menu" translate="label comment" sortOrder="7" showInDefault="1">
+                <label>Show in Magento's menus</label>
+                <comment>Yes also lists the module's main pages in the Magento menu named under its switch, under the module's name and icon; they stay in SMCstylus Tools too. A missing section is created. Each administrator sees only the pages their role allows.</comment>
+                <!-- One field per module, added by Plugin\Config\NativeMenuFields -->
             </group>
             <group id="registry" translate="label comment" sortOrder="10" showInDefault="1">
                 <label>Module registry</label>

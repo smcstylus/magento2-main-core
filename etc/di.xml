@@ -42,6 +42,11 @@
         </arguments>
     </type>
 
+    <!-- One "Show in Magento's menus" switch per module placement; global, so config:set knows the fields too -->
+    <type name="Magento\Config\Model\Config\Structure\Data">
+        <plugin name="smcstylus_maincore_native_menu_fields" type="SMCstylus\MainCore\Plugin\Config\NativeMenuFields"/>
+    </type>
+
     <!-- Coupon guard: a code that gives nothing is refused; inside other modules' around plugins (sortOrder) -->
     <type name="Magento\Quote\Model\CouponManagement">
         <plugin name="smcstylus_maincore_coupon_guard" type="SMCstylus\MainCore\Plugin\Coupon\RefuseWithoutEffect" sortOrder="100"/>

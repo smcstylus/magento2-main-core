@@ -279,19 +279,24 @@ a[data-ui-id="menu-item-SMCstylus_MainCore::root"]::before {
  * Plugin\Backend\MenuGroups nests the modules under a group per domain;
  * js/menu-layout.js adds smc-menu--submenu or smc-menu--tabs to the root.
  * Without the script the grouped menu shows fully expanded.
+ * The module rows Plugin\Backend\NativeMenus adds to Magento's own menus
+ * (li.smc-native-module, set by menu-layout.js) share the submenu rules.
  * ============================================================ */
 
-#menu-smcstylus-maincore-root .submenu .level-1 .level-2.parent {
+#menu-smcstylus-maincore-root .submenu .level-1 .level-2.parent,
+.admin__menu .submenu .level-1 .level-2.smc-native-module {
     margin-bottom: 0;
 }
 
 /* --- submenu: group > module (toggle) > pages --- */
-#menu-smcstylus-maincore-root.smc-menu--submenu .level-2.parent > a {
+#menu-smcstylus-maincore-root.smc-menu--submenu .level-2.parent > a,
+.admin__menu li.level-2.smc-native-module > a {
     position: relative;
     padding-right: 3rem;
 }
 
-#menu-smcstylus-maincore-root.smc-menu--submenu .level-2.parent > a::after {
+#menu-smcstylus-maincore-root.smc-menu--submenu .level-2.parent > a::after,
+.admin__menu li.level-2.smc-native-module > a::after {
     content: "";
     position: absolute;
     right: 1.5rem;
@@ -305,27 +310,32 @@ a[data-ui-id="menu-item-SMCstylus_MainCore::root"]::before {
     transition: transform .2s ease;
 }
 
-#menu-smcstylus-maincore-root.smc-menu--submenu .level-2.parent.smc-open > a {
+#menu-smcstylus-maincore-root.smc-menu--submenu .level-2.parent.smc-open > a,
+.admin__menu li.level-2.smc-native-module.smc-open > a {
     color: #fff;
     font-weight: 600;
 }
 
-#menu-smcstylus-maincore-root.smc-menu--submenu .level-2.parent.smc-open > a::after {
+#menu-smcstylus-maincore-root.smc-menu--submenu .level-2.parent.smc-open > a::after,
+.admin__menu li.level-2.smc-native-module.smc-open > a::after {
     transform: rotate(45deg);
     border-color: #eb5202;
 }
 
-#menu-smcstylus-maincore-root.smc-menu--submenu .level-2.parent > .submenu {
+#menu-smcstylus-maincore-root.smc-menu--submenu .level-2.parent > .submenu,
+.admin__menu li.level-2.smc-native-module > .submenu {
     display: none;
     margin: 0 0 .8rem 1.5rem;
     border-left: 2px solid rgba(235, 82, 2, .55);
 }
 
-#menu-smcstylus-maincore-root.smc-menu--submenu .level-2.parent.smc-open > .submenu {
+#menu-smcstylus-maincore-root.smc-menu--submenu .level-2.parent.smc-open > .submenu,
+.admin__menu li.level-2.smc-native-module.smc-open > .submenu {
     display: block;
 }
 
-#menu-smcstylus-maincore-root.smc-menu--submenu .level-3 a {
+#menu-smcstylus-maincore-root.smc-menu--submenu .level-3 a,
+.admin__menu li.smc-native-module .level-3 a {
     padding: .7rem 1.5rem .8rem 1.2rem;
     font-size: 1.3rem;
 }
@@ -407,12 +417,14 @@ a[data-ui-id="menu-item-SMCstylus_MainCore::root"]::before {
  * stays under its own first line.
  * ============================================================ */
 
-#menu-smcstylus-maincore-root a.smc-has-ico {
+#menu-smcstylus-maincore-root a.smc-has-ico,
+.admin__menu li.parent[data-ui-id^="menu-smcstylus-maincore-native-"] > a.smc-has-ico {
     display: flex;
     align-items: baseline;
 }
 
-#menu-smcstylus-maincore-root .smc-menu-ico {
+#menu-smcstylus-maincore-root .smc-menu-ico,
+.admin__menu li.parent[data-ui-id^="menu-smcstylus-maincore-native-"] > a .smc-menu-ico {
     flex: 0 0 1.8rem;
     width: 1.8rem;
     height: 1.8rem;
@@ -426,11 +438,14 @@ a[data-ui-id="menu-item-SMCstylus_MainCore::root"]::before {
 #menu-smcstylus-maincore-root a:hover .smc-menu-ico,
 #menu-smcstylus-maincore-root a:focus-visible .smc-menu-ico,
 #menu-smcstylus-maincore-root ._current > a .smc-menu-ico,
-#menu-smcstylus-maincore-root .smc-open > a .smc-menu-ico {
+#menu-smcstylus-maincore-root .smc-open > a .smc-menu-ico,
+.admin__menu li.smc-native-module:hover > a .smc-menu-ico,
+.admin__menu li.smc-native-module.smc-open > a .smc-menu-ico {
     opacity: 1;
 }
 
-#menu-smcstylus-maincore-root .smc-menu-ico svg {
+#menu-smcstylus-maincore-root .smc-menu-ico svg,
+.admin__menu li.parent[data-ui-id^="menu-smcstylus-maincore-native-"] > a .smc-menu-ico svg {
     display: block;
     width: 100%;
     height: 100%;

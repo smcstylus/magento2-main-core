@@ -74,6 +74,7 @@ class Index extends AbstractHelp
                         (string)__('The bundled icon fonts — Font Awesome 4.7, Font Awesome 6 Free (solid, regular, brands), Bootstrap Icons and Remix Icon — available to every module and to the storefront. All but Remix are scoped under their own classes (`smc-fa47`, `smc-fa6s`, `smc-fa6r`, `smc-fa6b`, `smc-bi`) with renamed font families, so they work next to whatever Font Awesome or Bootstrap the theme loads.'),
                         (string)__('`Security\\SvgSanitizer` (cleans uploaded SVGs) and `Security\\SignedToken` (HMAC-SHA256 signatures with a key per purpose, derived from the install\'s crypt key; nothing is signed or verified without one).'),
                         (string)__('The coupon guard: a storefront coupon code that gives nothing is refused and never shown next to shipping (see below).'),
+                        (string)__('Optional copies of some modules\' pages in Magento\'s own menus, under the module\'s name and icon (see below).'),
                     ]],
                     ['type' => 'note', 'text' => (string)__('Every other SMCstylus module declares a `<sequence>` dependency on `SMCstylus_MainCore` in its `module.xml`, so MainCore is always installed and enabled before any module that needs it.')],
                 ],
@@ -176,6 +177,21 @@ class Index extends AbstractHelp
                         (string)__('**No Coupon Code Next to Shipping**: the order, invoice and credit memo totals in the customer account, the emails and the admin show the shipping line without the code in brackets, also next to "Excl. Tax" and "Incl. Tax". The discount line keeps its description.'),
                     ]],
                     ['type' => 'note', 'text' => (string)__('A module that explains its own codes, such as Newsletter Coupon, keeps its messages: for its codes its reason replaces the guard\'s message. Switching a setting off brings back Magento\'s behaviour.')],
+                ],
+            ],
+            [
+                'id' => 'native-menus',
+                'title' => (string)__('Pages in Magento\'s own menus'),
+                'blocks' => [
+                    ['type' => 'p', 'text' => (string)__('Some modules can also list their main pages in Magento\'s own admin menus, next to the pages they belong with: for example the return requests under Sales, the feeds under Catalog › Tools, Cron Manager under System › Tools. The pages stay in SMCstylus Tools too. In the native menu the module shows as in SMCstylus Tools: its icon and name, and its pages open under it on a click.')],
+                    ['type' => 'p', 'text' => (string)__('`Stores > Configuration > SMCstylus > Main Core > Show in Magento\'s menus` has one switch per installed module that has a place, with the place written under it. All are off by default. Saving a switch rebuilds the admin menu; no cache flush is needed.')],
+                    ['type' => 'ul', 'items' => [
+                        (string)__('A section that Magento does not have (Catalog › Design, Catalog › Tools, System › Security) is created at the end of that menu, once, even when several modules use it.'),
+                        (string)__('The copies open the same pages and use the same permissions as the originals: an administrator sees only the pages their role allows, and a module or section with no allowed page is not shown.'),
+                        (string)__('A module that is not installed or is disabled, a page that does not exist and a native menu this Magento version does not have are skipped.'),
+                    ]],
+                    ['type' => 'p', 'text' => (string)__('A module chooses its place in `composer.json`, `extra.smcstylus.native_menu`: `parent` (the native menu item, for example `Magento_Backend::system`), `section` (an existing section id, optional), `section_title` (the section found by this title, or created with it) and `pages` (the module\'s own menu item ids, in order). Main Core carries the places of the modules released before the field in `etc/smcstylus_native_menus.json`; a module\'s own declaration wins.')],
+                    ['type' => 'code', 'text' => "\"extra\": { \"smcstylus\": { \"native_menu\": {\n    \"parent\": \"Magento_Backend::system\",\n    \"section\": \"Magento_Backend::system_tools\",\n    \"section_title\": \"Tools\",\n    \"pages\": [\"SMCstylus_CronManager::overview\", \"SMCstylus_CronManager::jobs\"]\n} } }"],
                 ],
             ],
             [

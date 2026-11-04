@@ -2,6 +2,27 @@
 
 ## [Unreleased]
 
+## [1.23.0] - 2026-11-04
+
+### Added
+
+- Native menu placement: some modules' pages can also be listed in Magento's own admin menus (they stay in SMCstylus Tools). In the native menu the module looks and behaves as in the SMCstylus Tools "Submenu" layout: a collapsible row with its Remix icon, name and chevron, its pages underneath on a click (same CSS rules and the same `initSubmenu` of `menu-layout.js`, whatever the SMCstylus Tools layout setting).
+  - `Plugin\Backend\NativeMenus` (after `Backend\Model\Menu\Config::getMenu`, next to `MenuGroups`): finds the native section by id, then by title, or creates it at the end of the native menu (once, shared by every module that names it); appends the module's title (`SMCstylus_MainCore::native_<key>`) with copies of its pages (`..._<n>`) carrying the original action and ACL resource. Only pages the current admin may open are copied, so a title or a created section never shows empty; a missing parent, section or page is skipped and logged, never thrown.
+  - Placements: `composer.json` `extra.smcstylus.native_menu` (`parent`, `section`, `section_title`, `pages`), else the built-in `etc/smcstylus_native_menus.json` (`Model\Menu\NativePlacements`); installed, enabled modules only; pages must be the module's own menu items. Built in: RMA (Sales › Operations), Newsletter Coupon (Marketing › Promotions), Product Add-ons, Product Attachments, Product Icons (Catalog › Design), Product Feed (Catalog › Tools), Tab Manager (Content › Elements), Mega Menu (Content › Design), Cache Warmer and Cron Manager (System › Tools), CSP Manager and JS Guard (System › Security).
+  - Settings `Stores > Configuration > SMCstylus > Main Core > Show in Magento's menus`: one Yes/No per module with a placement (`smc_main_core/native_menu/<key>`, default scope, off by default), added to the configuration structure by `Plugin\Config\NativeMenuFields` (global, so `bin/magento config:set` accepts them); `Block\Adminhtml\System\Config\NativeMenuField` labels each with the module's menu title and its place.
+- `Model\Config\Backend\CleanMenuCache`: a changed value cleans the cached admin menu (`BACKEND_MAINMENU`), from the admin and from `config:set`.
+- Help page section "Pages in Magento's own menus"; texts in en/ro/fr/de/it.
+- Self-check `Test/check-native-menus.php` (31 checks; a temporary `zz_native_*` role and user, deleted at the end).
+
+### Changed
+
+- `Model\Config\Backend\MenuLayout` extends `CleanMenuCache`. Fixed on the way: the menu cache was never cleaned on a layout change, because `isValueChanged()` already sees the new value in `afterSave()`; it is now read in `beforeSave()`.
+- `menu-icons.js` puts icons in the whole admin menu, not only in SMCstylus Tools; `menu-layout.js` is always started (also for the flat layout) for the native rows.
+- `ModuleMeta::getComposerMeta()` passes `native_menu` through. `composer.json` requires `magento/module-config`.
+- The HTTP client's User-Agent carries 1.23.0; the version assertions in `check-alert-mailer.php` and `check-static-asset.php` follow. Registry: MainCore 1.23.0.
+
+### Registry
+
 - Registry: SMCstylus Newsletter Coupon 1.4.0.
 - Registry: SMCstylus Dashboard 1.9.0.
 - Registry: SMCstylus Product Addons 1.0.2.

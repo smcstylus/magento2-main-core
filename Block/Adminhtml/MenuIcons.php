@@ -2,8 +2,9 @@
 /**
  * SMCstylus_MainCore – Icons for the "SMCstylus Tools" menu.
  *
- * Builds {data-ui-id: inline svg} for every module section in the (grouped) menu and for Main Core's own About
- * pages; js/menu-icons.js puts each svg before its label. Inline svg from the bundled Remix sprite, so the
+ * Builds {data-ui-id: inline svg} for every module section in the (grouped) menu, for Main Core's own About
+ * pages and for the module titles Plugin\Backend\NativeMenus adds to Magento's own menus; js/menu-icons.js
+ * puts each svg before its label. Inline svg from the bundled Remix sprite, so the
  * icon font is not loaded on every admin page.
  *
  * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
@@ -22,7 +23,9 @@ use Magento\Backend\Model\Menu\Config;
 use Magento\Backend\Model\Menu\Item;
 use SMCstylus\MainCore\Model\Icon\ModuleIcon;
 use SMCstylus\MainCore\Model\Icon\RemixSvg;
+use SMCstylus\MainCore\Model\Menu\NativePlacements;
 use SMCstylus\MainCore\Plugin\Backend\MenuGroups;
+use SMCstylus\MainCore\Plugin\Backend\NativeMenus;
 
 class MenuIcons extends Template
 {
@@ -31,6 +34,7 @@ class MenuIcons extends Template
         private readonly Config $menuConfig,
         private readonly ModuleIcon $moduleIcon,
         private readonly RemixSvg $svg,
+        private readonly NativePlacements $placements,
         array $data = []
     ) {
         parent::__construct($context, $data);
@@ -39,12 +43,17 @@ class MenuIcons extends Template
     /** @return array<string,string> data-ui-id => svg */
     public function getIcons(): array
     {
-        $root = $this->menuConfig->getMenu()->get(MenuGroups::ROOT);
+        $menu = $this->menuConfig->getMenu();
+        $root = $menu->get(MenuGroups::ROOT);
         $icons = [];
-        if ($root === null || !$root->hasChildren()) {
-            return $icons;
+        if ($root !== null) {
+            $this->walk($root, $icons, 0);
         }
-        $this->walk($root, $icons, 0);
+        foreach (array_keys($this->placements->enabled()) as $module) {
+            if ($menu->get(NativeMenus::titleId($module)) !== null) {
+                $this->put($icons, NativeMenus::titleId($module), $this->moduleIcon->forModule($module));
+            }
+        }
 
         return $icons;
     }
@@ -78,6 +87,12 @@ class MenuIcons extends Template
         } else {
             return;
         }
+        $this->put($icons, $id, $class);
+    }
+
+    /** @param array<string,string> $icons */
+    private function put(array &$icons, string $id, string $class): void
+    {
         $svg = $this->svg->get(substr($class, 3))
             ?? $this->svg->get(substr(ModuleIcon::FALLBACK, 3));
         if ($svg !== null) {

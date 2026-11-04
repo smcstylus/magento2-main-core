@@ -3,7 +3,8 @@
 /**
  * SMCstylus_MainCore – Admin DI.
  *
- * Groups the "SMCstylus Tools" menu by domain (see Plugin\Backend\MenuGroups).
+ * Groups the "SMCstylus Tools" menu by domain (see Plugin\Backend\MenuGroups) and lists some module pages
+ * in Magento's own menus too (Plugin\Backend\NativeMenus).
  *
  * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
  * @copyright Copyright (c) 2026 Mihai Calin Simion
@@ -15,5 +16,6 @@
         xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
     <type name="Magento\Backend\Model\Menu\Config">
         <plugin name="smcstylus_maincore_menu_groups" type="SMCstylus\MainCore\Plugin\Backend\MenuGroups"/>
+        <plugin name="smcstylus_maincore_native_menus" type="SMCstylus\MainCore\Plugin\Backend\NativeMenus"/>
     </type>
 </config>

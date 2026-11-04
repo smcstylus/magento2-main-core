@@ -1,5 +1,5 @@
 /**
- * SMCstylus_MainCore – Icons in the "SMCstylus Tools" menu.
+ * SMCstylus_MainCore – Icons in the "SMCstylus Tools" menu and before the SMCstylus module titles in Magento's menus.
  *
  * config.icons maps a menu item's data-ui-id to a sanitized inline svg built on the server
  * (Block\Adminhtml\MenuIcons); the svg goes before the item's label. Runs once per page and
@@ -15,7 +15,8 @@ define([], function () {
     'use strict';
 
     return function (config) {
-        var root = document.getElementById('menu-smcstylus-maincore-root');
+        // SMCstylus Tools and the module titles in Magento's own menus (Plugin\Backend\NativeMenus)
+        var root = document.querySelector('.admin__menu');
 
         if (!root) {
             return;

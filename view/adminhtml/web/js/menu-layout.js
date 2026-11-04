@@ -8,6 +8,8 @@
  *  • tabs:    one tab per level-1 item; the chosen tab shows its modules
  *    side by side, every page visible. The last tab is remembered.
  * Without this script the grouped menu still works, fully expanded.
+ * The module rows Plugin\Backend\NativeMenus adds to Magento's own menus
+ * always behave like the submenu layout, whatever the layout setting.
  *
  * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
  * @copyright Copyright (c) 2026 Mihai Calin Simion
@@ -19,6 +21,7 @@ define([], function () {
     'use strict';
 
     var ROOT_ID = 'menu-smcstylus-maincore-root',
+        NATIVE = 'li.level-2.parent[data-ui-id^="menu-smcstylus-maincore-native-"]',
         TAB_KEY = 'smcstylus.maincore.menuTab';
 
     function children(el, selector) {
@@ -40,9 +43,9 @@ define([], function () {
         return null;
     }
 
-    function initSubmenu(root) {
+    function initSubmenu(root, selector) {
         // Magento renders a level-2 item without action as <a href="#" onclick="return false;">
-        var modules = Array.prototype.slice.call(root.querySelectorAll('li.level-2.parent'));
+        var modules = Array.prototype.slice.call(root.querySelectorAll(selector || 'li.level-2.parent'));
 
         function open(li) {
             modules.forEach(function (other) {
@@ -145,10 +148,25 @@ define([], function () {
         select(Math.max(start, 0));
     }
 
+    // One accordion per native top-level menu holding SMCstylus module rows.
+    function initNative() {
+        Array.prototype.forEach.call(document.querySelectorAll('.admin__menu li.level-0'), function (top) {
+            if (top.id === ROOT_ID || top.classList.contains('smc-native-init') || !top.querySelector(NATIVE)) {
+                return;
+            }
+            top.classList.add('smc-native-init');
+            Array.prototype.forEach.call(top.querySelectorAll(NATIVE), function (li) {
+                li.classList.add('smc-native-module');
+            });
+            initSubmenu(top, NATIVE);
+        });
+    }
+
     return function (config) {
         var root = document.getElementById(ROOT_ID);
 
-        if (!root || root.classList.contains('smc-menu--' + config.layout)) {
+        initNative();
+        if (!root || !config.layout || root.classList.contains('smc-menu--' + config.layout)) {
             return;
         }
         root.classList.add('smc-menu--' + config.layout);
