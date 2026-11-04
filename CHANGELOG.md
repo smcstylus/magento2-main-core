@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 - Registry: SMCstylus Dashboard 1.10.0.
+- Registry: SMCstylus Slider 1.0.0 (new), SMCstylus Blog 3.52.0.
 
 ## [1.23.0] - 2026-11-04
 
