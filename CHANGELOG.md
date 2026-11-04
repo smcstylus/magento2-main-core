@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Registry: SMCstylus Newsletter Coupon 1.4.0.
+
 ## [1.22.0] - 2026-11-04
 
 ### Added
