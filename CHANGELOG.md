@@ -2,7 +2,7 @@
 
 ## [Unreleased]
 
-- Registry: SMCstylus Dashboard 1.9.1.
+- Registry: SMCstylus Dashboard 1.10.0.
 
 ## [1.23.0] - 2026-11-04
 
