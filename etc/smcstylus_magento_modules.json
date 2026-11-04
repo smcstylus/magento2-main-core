@@ -1207,7 +1207,7 @@
     "module": "SMCstylus_Reviews",
     "slug": "reviews",
     "title": "Reviews",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "license": "MIT",
     "release_date": "2026-11-04",
     "magento": {
