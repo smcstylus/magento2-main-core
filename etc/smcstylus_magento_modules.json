@@ -4,9 +4,9 @@
     "module": "SMCstylus_MainCore",
     "slug": "main-core",
     "title": "Main Core",
-    "version": "1.21.0",
+    "version": "1.22.0",
     "license": "MIT",
-    "release_date": "2026-11-02",
+    "release_date": "2026-11-04",
     "magento": {
       "min": "2.4.5",
       "maxTested": "2.4.6-p15",

@@ -7,7 +7,7 @@
  * MainCore owns the "SMCstylus Tools" admin menu root. Every SMCstylus module
  * points its own section at this tab with <tab>smcstylus</tab> instead of
  * dropping its settings under Magento's General tab. MainCore's own section
- * holds the module registry refresh schedule.
+ * holds the menu layout, the module registry refresh schedule and the coupon guard.
  *
  * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
  * @copyright Copyright (c) 2026 Mihai Calin Simion
@@ -20,7 +20,7 @@
         <tab id="smcstylus" translate="label" sortOrder="400" class="smc-config-tab">
             <label>SMCstylus</label>
         </tab>
-        <section id="smc_main_core" translate="label" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+        <section id="smc_main_core" translate="label" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
             <label>Main Core</label>
             <tab>smcstylus</tab>
             <resource>SMCstylus_MainCore::config</resource>
@@ -41,6 +41,20 @@
                     <source_model>SMCstylus\MainCore\Model\Config\Source\RefreshSchedule</source_model>
                     <backend_model>SMCstylus\MainCore\Model\Config\Backend\RegistryRefreshCron</backend_model>
                     <comment>Off keeps the last downloaded copy, or the one bundled with the module, until the next setup:upgrade. Needs Magento's cron.</comment>
+                </field>
+            </group>
+            <group id="coupons" translate="label comment" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Coupons</label>
+                <comment>Storefront coupon codes. Works with any cart price rule; a module that explains its own codes (Newsletter Coupon) keeps its messages.</comment>
+                <field id="refuse_without_effect" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Refuse Codes That Give Nothing</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>A code whose rule gives no discount and no free shipping to the cart is taken off again, with "The coupon code ... does not apply to the products in your cart." When an order is placed, such a code is not stored on it (for example when the carrier still charges for shipping, or the cart changed after the code was accepted). No: Magento's behaviour, the code is kept and saved on the order.</comment>
+                </field>
+                <field id="plain_shipping_label" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>No Coupon Code Next to Shipping</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Order, invoice and credit memo totals (account, emails, admin) show "Shipping &amp; Handling" without the coupon code Magento adds in brackets when the order has no discount line. The discount line keeps its description.</comment>
                 </field>
             </group>
         </section>

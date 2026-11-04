@@ -41,4 +41,21 @@
             <argument name="context" xsi:type="object">Magento\Framework\App\Helper\Context</argument>
         </arguments>
     </type>
+
+    <!-- Coupon guard: a code that gives nothing is refused; inside other modules' around plugins (sortOrder) -->
+    <type name="Magento\Quote\Model\CouponManagement">
+        <plugin name="smcstylus_maincore_coupon_guard" type="SMCstylus\MainCore\Plugin\Coupon\RefuseWithoutEffect" sortOrder="100"/>
+    </type>
+    <type name="Magento\Checkout\Controller\Cart\CouponPost">
+        <plugin name="smcstylus_maincore_coupon_guard" type="SMCstylus\MainCore\Plugin\Coupon\RefuseWithoutEffect" sortOrder="100"/>
+    </type>
+    <type name="SMCstylus\MainCore\Plugin\Coupon\RefuseWithoutEffect">
+        <arguments>
+            <argument name="checkoutSession" xsi:type="object">Magento\Checkout\Model\Session\Proxy</argument>
+        </arguments>
+    </type>
+    <!-- Order, invoice and credit memo totals (storefront, emails, admin): no coupon code next to shipping -->
+    <type name="Magento\Sales\Block\Order\Totals">
+        <plugin name="smcstylus_maincore_plain_shipping_label" type="SMCstylus\MainCore\Plugin\Sales\PlainShippingLabel"/>
+    </type>
 </config>

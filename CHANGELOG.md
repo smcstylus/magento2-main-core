@@ -2,6 +2,24 @@
 
 ## [Unreleased]
 
+## [1.22.0] - 2026-11-04
+
+### Added
+
+- Coupon guard, `Stores > Configuration > SMCstylus > Main Core > Coupons` (both settings on by default, store-view scope):
+  - **Refuse Codes That Give Nothing** (`smc_main_core/coupons/refuse_without_effect`): after Magento applied a code on the cart page (`Checkout\Controller\Cart\CouponPost`) or through `Quote\Model\CouponManagement::set` (checkout, REST, GraphQL `applyCouponToCart`), a code whose rule gives the cart no discount and no free shipping is taken off again with "The coupon code "%1" does not apply to the products in your cart." Discount is read per rule from the address breakdown (any address discount when the breakdown is not there); free shipping granted by the coupon's rule counts as an effect. The plugins run with sortOrder 100, inside other modules' around plugins, so Newsletter Coupon's own messages still win for its codes.
+  - Order safety net on `sales_model_service_quote_submit_before`: an order with no discount whose coupon gave nothing loses the coupon code, rule name and discount description, and so does the cart. Free shipping from the coupon's rule counts here only when the order's shipping really is 0 and the order is not virtual: a carrier that still charges (table rates, the FREEDELIVERY20 case) means the code gave nothing. While applying a code the method is not known, so a free-shipping code is accepted. Orders with a discount are untouched. Nothing is logged.
+  - **No Coupon Code Next to Shipping** (`smc_main_core/coupons/plain_shipping_label`): plugin after `Sales\Block\Order\Totals::getTotals()` (storefront order, invoice and credit memo totals, the `sales_email_*` totals and the admin subclasses) cuts the trailing " (CODE)" / " (discount description)" from the `shipping` and `shipping_incl` totals, also after the tax block's "(Excl.Tax)" / "(Incl.Tax)".
+- Help page section "Coupon guard"; texts in en/ro/fr/de/it.
+- Self-check `Test/check-coupon-guard.php` (temporary `zz-guard-*` rules, guest carts, an order built but never placed; everything deleted at the end).
+
+### Changed
+
+- `composer.json` requires `magento/module-checkout`, `module-quote`, `module-sales` and `module-sales-rule`, which the guard uses.
+- The HTTP client's User-Agent carries 1.22.0 (it still said 1.20.3); the version assertions in `check-alert-mailer.php` and `check-static-asset.php` follow. Registry: MainCore 1.22.0.
+
+### Registry
+
 - Registry: SMCstylus Tab Manager 2.9.1.
 - Registry: SMCstylus Order Number Format 1.0.1.
 - Registry: SMCstylus Cache Warmer 1.0.0 (new).
@@ -25,7 +43,8 @@
 
 ### Changed
 
-- "SMCstylus Tools" menu: inside each group the modules are listed alphabetically by their displayed (translated) title, case-insensitive and locale-aware, instead of by sort order. Pages inside a module and the order of the groups are unchanged.
+- "SMCstylus Tools" menu: inside each group the modules are listed alphabetically by their displayed (translated) title, case-insensitive and locale-aware (`Collator` when intl is available, `strcasecmp` otherwise), instead of by sort order. Pages inside a module and the order of the groups are unchanged.
+- Self-check `check-menu-groups.php` asserts the alphabetical order inside each group and the unchanged group order.
 - The HTTP client's User-Agent carries 1.20.3. Registry: MainCore 1.20.3.
 
 ## [1.20.2] - 2026-11-01

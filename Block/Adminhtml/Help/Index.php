@@ -73,6 +73,7 @@ class Index extends AbstractHelp
                         (string)__('`IconFontProvider` and the form-widgets JS/CSS: an icon picker and an attribute inserter any module\'s edit form can turn on.'),
                         (string)__('The bundled icon fonts — Font Awesome 4.7, Font Awesome 6 Free (solid, regular, brands), Bootstrap Icons and Remix Icon — available to every module and to the storefront. All but Remix are scoped under their own classes (`smc-fa47`, `smc-fa6s`, `smc-fa6r`, `smc-fa6b`, `smc-bi`) with renamed font families, so they work next to whatever Font Awesome or Bootstrap the theme loads.'),
                         (string)__('`Security\\SvgSanitizer` (cleans uploaded SVGs) and `Security\\SignedToken` (HMAC-SHA256 signatures with a key per purpose, derived from the install\'s crypt key; nothing is signed or verified without one).'),
+                        (string)__('The coupon guard: a storefront coupon code that gives nothing is refused and never shown next to shipping (see below).'),
                     ]],
                     ['type' => 'note', 'text' => (string)__('Every other SMCstylus module declares a `<sequence>` dependency on `SMCstylus_MainCore` in its `module.xml`, so MainCore is always installed and enabled before any module that needs it.')],
                 ],
@@ -162,6 +163,19 @@ class Index extends AbstractHelp
                         (string)__('`SMCstylus_MainCore/js/autocomplete` attaches a remote-search dropdown to an admin text input (`autocomplete(input, {url, minChars, delay, params, render, onPick})`, keyboard and ARIA included; the layout adds `SMCstylus_MainCore::css/autocomplete.css`). On the server, `Db\\LikeEscape::contains($q)` turns the typed text into a LIKE pattern with %, _ and the backslash matched literally.'),
                     ]],
                     ['type' => 'warn', 'text' => (string)__('Use `Runner`, `ManagedBinary` and `BoundedRun` from cron or the CLI, never inside a storefront request.')],
+                ],
+            ],
+            [
+                'id' => 'coupons',
+                'title' => (string)__('Coupon guard'),
+                'blocks' => [
+                    ['type' => 'p', 'text' => (string)__('Magento keeps a coupon code on the cart as soon as its cart price rule validates, even when the rule gives nothing (a 0% discount and no free shipping). The code is then saved on the order and, with no discount line, printed next to shipping: "Shipping & Handling (CODE)". The two settings in `Stores > Configuration > SMCstylus > Main Core > Coupons`, both on by default and set per store view, stop this.')],
+                    ['type' => 'ul', 'items' => [
+                        (string)__('**Refuse Codes That Give Nothing**: after Magento applied a code (cart page, checkout, REST or GraphQL), a code whose rule gives the cart no discount and no free shipping is taken off again and the customer reads "The coupon code "CODE" does not apply to the products in your cart." Free shipping granted by the rule counts while no shipping method is chosen yet.'),
+                        (string)__('When an order is placed with a code that gave nothing (no discount, and no free shipping that really brought shipping to 0: a table rate may still charge, or the cart changed after the code was accepted), the code is not stored on the order and not counted as used. An order with any discount is left as it is.'),
+                        (string)__('**No Coupon Code Next to Shipping**: the order, invoice and credit memo totals in the customer account, the emails and the admin show the shipping line without the code in brackets, also next to "Excl. Tax" and "Incl. Tax". The discount line keeps its description.'),
+                    ]],
+                    ['type' => 'note', 'text' => (string)__('A module that explains its own codes, such as Newsletter Coupon, keeps its messages: for its codes its reason replaces the guard\'s message. Switching a setting off brings back Magento\'s behaviour.')],
                 ],
             ],
             [
