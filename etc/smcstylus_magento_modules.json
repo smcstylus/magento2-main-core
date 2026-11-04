@@ -1201,5 +1201,42 @@
       "pgp_signature": null
     },
     "description": "A popup reminds visitors of the products left in their cart, with a button to finish the order and, with SMCstylus Newsletter Coupon, its first-order discount offer for visitors who can still get it."
+  },
+  {
+    "vendor": "SMCstylus",
+    "module": "SMCstylus_Reviews",
+    "slug": "reviews",
+    "title": "Reviews",
+    "version": "1.0.0",
+    "license": "MIT",
+    "release_date": "2026-11-04",
+    "magento": {
+      "min": "2.4.6",
+      "maxTested": "2.4.6-p15",
+      "edition": [
+        "CE",
+        "EE"
+      ]
+    },
+    "php": {
+      "min": "8.1",
+      "maxTested": "8.1"
+    },
+    "requires": [
+      "SMCstylus_MainCore>=1.14.0"
+    ],
+    "urls": {
+      "repository": "https://github.com/smcstylus/magento2-reviews",
+      "docs": "https://github.com/smcstylus/magento2-reviews#readme",
+      "changelog": "https://github.com/smcstylus/magento2-reviews/blob/main/CHANGELOG.md"
+    },
+    "assets": {
+      "icon_class": "ri-star-smile-line"
+    },
+    "security": {
+      "checksum_sha256": null,
+      "pgp_signature": null
+    },
+    "description": "Product reviews in ten themes chosen per store view, with shop replies, verified buyers, customer photos, helpful votes and sorting, a reviews widget for any page, a review request email after delivery and Google rich results; every feature behind its own switch."
   }
 ]
