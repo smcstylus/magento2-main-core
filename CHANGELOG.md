@@ -4,6 +4,7 @@
 
 - Registry: SMCstylus Newsletter Coupon 1.4.0.
 - Registry: SMCstylus Dashboard 1.9.0.
+- Registry: SMCstylus Product Addons 1.0.2.
 
 ## [1.22.0] - 2026-11-04
 
