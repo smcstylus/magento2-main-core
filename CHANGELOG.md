@@ -5,6 +5,18 @@
 - Registry: SMCstylus Dashboard 1.10.0.
 - Registry: SMCstylus Slider 1.0.2 (new), SMCstylus Blog 3.52.0.
 
+## [1.24.0] - 2026-11-05
+
+### Added
+
+- View as a Role (`SMCstylus Tools > SMCstylus Modules`): shows the admin with the permissions of a chosen limited role, in this session only, with a bar on every page and a way back. Only users with full access see and use it; it is no permission, so no role can be given it. Read only: requests that change something are refused (`Model\ViewAs`, `Observer\ViewAsReadOnly`, `Plugin\Backend\ViewAsRole`).
+- Help page section "Roles and what they see"; texts in en/ro/fr/de/it.
+
+### Changed
+
+- A limited role gets exactly what is ticked for it on every SMCstylus page (`Plugin\Acl\ExactSmcRules`). Before, an allowed parent also opened its children: a new module appeared by itself in every role that may see SMCstylus Modules, and an older deny row could lose. Roles with full access are not touched.
+- A menu section or tab without a link of its own and without a page this user may open is hidden (`Plugin\Backend\NativeMenus`).
+
 ## [1.23.0] - 2026-11-04
 
 ### Added

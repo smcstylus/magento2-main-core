@@ -180,6 +180,14 @@ class Index extends AbstractHelp
                 ],
             ],
             [
+                'id' => 'roles',
+                'title' => (string)__('Roles and what they see'),
+                'blocks' => [
+                    ['type' => 'p', 'text' => (string)__('Every module and page has its own switch in `System > Permissions > User Roles > (role) > Role Resources`. A limited role sees exactly what is ticked there: a page without a tick stays hidden, also for a module installed later, and a section or tab with no page left disappears from the menu.')],
+                    ['type' => 'p', 'text' => (string)__('`SMCstylus Tools > SMCstylus Modules > View as a Role` shows the admin as a chosen role, with a red bar and a way back. Saving, deleting and sending are refused meanwhile, and the Administrators keep their access: only your session changes, and it ends when you log out.')],
+                ],
+            ],
+            [
                 'id' => 'native-menus',
                 'title' => (string)__('Pages in Magento\'s own menus'),
                 'blocks' => [

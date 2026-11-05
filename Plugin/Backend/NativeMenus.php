@@ -59,8 +59,42 @@ class NativeMenus
                 ]);
             }
         }
+        $this->hideEmpty($menu);
 
         return $menu;
+    }
+
+    /**
+     * A section or tab without a link of its own and without a page this user may open is only a dead title: it goes.
+     * Runs per request, on the menu of this user; nothing allowed at all (no user yet, during the login) changes nothing.
+     */
+    private function hideEmpty(Menu $menu): void
+    {
+        $empty = [];
+        if ($this->collectEmpty($menu, $empty)) {
+            foreach ($empty as $id) {
+                $menu->remove($id);
+            }
+        }
+    }
+
+    /**
+     * @param string[] $empty ids to remove, filled here
+     * @return bool whether anything in this level is visible
+     */
+    private function collectEmpty(Menu $menu, array &$empty): bool
+    {
+        $any = false;
+        foreach ($menu as $item) {
+            $children = $item->hasChildren() && $this->collectEmpty($item->getChildren(), $empty);
+            if ($item->isAllowed() && !$item->isDisabled() && ($item->getAction() || $children)) {
+                $any = true;
+            } else {
+                $empty[] = (string)$item->getId();
+            }
+        }
+
+        return $any;
     }
 
     private function place(Menu $menu, string $module, array $placement): void

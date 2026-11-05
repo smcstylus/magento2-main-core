@@ -1,0 +1,11 @@
+<?php
+/** @var \SMCstylus\MainCore\Block\Adminhtml\ViewAs\Page $block */
+/** @var \Magento\Framework\Escaper $escaper */
+if ($block->viewAs()->roleId() === null) {
+    return;
+}
+?>
+<div role="status" style="position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2000;display:flex;gap:16px;align-items:center;padding:10px 18px;border-radius:8px;background:#b30000;color:#fff;box-shadow:0 4px 16px rgba(0,0,0,.35)">
+    <span><?= $escaper->escapeHtml(__('You are viewing the admin as %1. Read only.', $block->viewAs()->roleName())) ?></span>
+    <a style="color:#fff;font-weight:600;text-decoration:underline" href="<?= $escaper->escapeUrl($block->getUrl('smcmaincore/viewas/stop')) ?>"><?= $escaper->escapeHtml(__('Back to my account')) ?></a>
+</div>

@@ -1,0 +1,22 @@
+<?php
+/** @var \SMCstylus\MainCore\Block\Adminhtml\ViewAs\Page $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$roles = $block->viewAs()->roles();
+?>
+<div class="admin__fieldset-wrapper-content" style="max-width:720px">
+    <p><?= $escaper->escapeHtml(__('See the admin exactly as a role sees it: the same menus, pages and buttons. Nothing can be saved while viewing, and only your session is affected.')) ?></p>
+    <?php if (!$roles): ?>
+        <p><?= $escaper->escapeHtml(__('There is no role with limited access.')) ?></p>
+    <?php else: ?>
+        <form method="post" action="<?= $escaper->escapeUrl($block->getUrl('smcmaincore/viewas/start')) ?>">
+            <?= $block->getBlockHtml('formkey') ?>
+            <label for="smc-view-as-role"><strong><?= $escaper->escapeHtml(__('Role')) ?></strong></label>
+            <select id="smc-view-as-role" name="role_id" class="admin__control-select" style="margin:0 12px">
+                <?php foreach ($roles as $id => $name): ?>
+                    <option value="<?= (int)$id ?>"><?= $escaper->escapeHtml($name) ?></option>
+                <?php endforeach; ?>
+            </select>
+            <button type="submit" class="action-primary"><?= $escaper->escapeHtml(__('View as this role')) ?></button>
+        </form>
+    <?php endif; ?>
+</div>

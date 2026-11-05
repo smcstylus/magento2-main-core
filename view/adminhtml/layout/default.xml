@@ -29,6 +29,10 @@
     <body>
         <!-- Non-RequireJS fallback for non-clickable section headers -->
         <referenceContainer name="before.body.end">
+            <!-- The bar shown on every page while "View as a Role" runs -->
+            <block class="SMCstylus\MainCore\Block\Adminhtml\ViewAs\Page"
+                   name="smcstylus.maincore.viewas.bar"
+                   template="SMCstylus_MainCore::viewas/bar.phtml"/>
             <block class="Magento\Framework\View\Element\Template"
                    name="smcstylus.maincore.dummymenutitle.fix"
                    template="SMCstylus_MainCore::js/smc-dummymenutitle-fix.phtml"/>

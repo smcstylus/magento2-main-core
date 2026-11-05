@@ -59,6 +59,13 @@
         <!-- ==================================================== -->
         <!-- 📘 PAGE: MainCore Help                               -->
         <!-- ==================================================== -->
+        <add id="SMCstylus_MainCore::view_as"
+             title="View as a Role"
+             module="SMCstylus_MainCore"
+             sortOrder="6"
+             parent="SMCstylus_MainCore::section_about"
+             action="smcmaincore/viewas/index"
+             resource="Magento_Backend::all" />
         <add id="SMCstylus_MainCore::help"
              title="Help"
              module="SMCstylus_MainCore"

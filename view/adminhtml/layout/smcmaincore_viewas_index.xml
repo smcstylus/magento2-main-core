@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="content">
+            <block class="SMCstylus\MainCore\Block\Adminhtml\ViewAs\Page" name="smcstylus.maincore.viewas.page"
+                   template="SMCstylus_MainCore::viewas/page.phtml"/>
+        </referenceContainer>
+    </body>
+</page>

@@ -46,6 +46,10 @@ sits right below System in the sidebar.
 </td>
 <td width="33%" valign="top">
 
+### 👁️ Roles and View as a Role
+
+Every module page has its own switch in Magento's role screen, and a limited role sees exactly what is ticked: a module installed later stays hidden until you tick it, and a menu section with no page left disappears. **View as a Role** shows the admin as a chosen role, read only and in your session only, with a bar on every page and a way back.
+
 ### 📦 Modules page
 Installed modules — enabled or not — with version, requirements, license, repository and
 quick links to Help, About and Settings.
