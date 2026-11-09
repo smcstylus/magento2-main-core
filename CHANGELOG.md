@@ -5,6 +5,8 @@
 - Registry: SMCstylus Dashboard 1.10.0.
 - Registry: SMCstylus Slider 1.0.2 (new), SMCstylus Blog 3.52.0.
 
+- Registry: SMCstylus Newsletter Coupon 1.5.0.
+
 ## [1.24.0] - 2026-11-05
 
 ### Added
