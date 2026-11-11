@@ -266,9 +266,9 @@
     "module": "SMCstylus_Blog",
     "slug": "blog-on-steroids",
     "title": "Blog on Steroids",
-    "version": "3.52.0",
+    "version": "3.53.0",
     "license": "MIT",
-    "release_date": "2026-11-04",
+    "release_date": "2026-11-11",
     "magento": {
       "min": "2.4.5",
       "maxTested": "2.4.6-p15",
@@ -282,7 +282,7 @@
       "maxTested": "8.2"
     },
     "requires": [
-      "SMCstylus_MainCore>=1.8.9"
+      "SMCstylus_MainCore>=1.27.0"
     ],
     "urls": {
       "repository": "https://github.com/smcstylus/magento2-blog-on-steroids",
