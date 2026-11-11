@@ -373,3 +373,10 @@ Modules Allowed To Use AI,Modules Allowed To Use AI
 "Only SMCstylus modules that use AI are listed. No: the module cannot send AI requests.","Only SMCstylus modules that use AI are listed. No: the module cannot send AI requests."
 SMCstylus Main Core - About,SMCstylus Main Core - About
 About Page,About Page
+"No free URL key found for ""%1"".","No free URL key found for ""%1""."
+"A redirect from ""%1"" to itself is not allowed.","A redirect from ""%1"" to itself is not allowed."
+"The path ""%1"" is still used by a %2 URL; no redirect was added.","The path ""%1"" is still used by a %2 URL; no redirect was added."
+product,product
+category,category
+CMS page,CMS page
+URL rewrite,URL rewrite

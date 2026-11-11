@@ -51,6 +51,7 @@
     <type name="SMCstylus\MainCore\Helper\UrlKeyGenerator">
         <arguments>
             <argument name="context" xsi:type="object">Magento\Framework\App\Helper\Context</argument>
+            <argument name="magentoTable" xsi:type="object">SMCstylus\MainCore\Model\UrlKey\MagentoTranslitTable</argument>
         </arguments>
     </type>
 

@@ -2,6 +2,23 @@
 
 ## [Unreleased]
 
+- Registry: SMCstylus Native CSV Update Fix 2.2.0, SMCstylus URL Key Fix 1.0.0 (new, icon `ri-link-m`).
+
+- Registry: SMCstylus Product Feed 1.4.0.
+
+## [1.27.0] - 2026-11-11
+
+### Added
+
+- URL key tools for every SMCstylus module, with no effect of their own: `Model\UrlKey\Occupancy` (who uses a URL key in a store view — product, category, CMS page or custom rewrite — with name and admin link; `firstFree()` returns key, key-1, key-2…), `Model\UrlKey\RedirectWriter` (301 as a custom URL rewrite, refuses loops and paths still owned by an entity rewrite), `Model\UrlKey\MagentoTranslitTable` (read access to Magento's transliteration table).
+- `RedirectWriter::release()` removes our own redirect from a path that is used again; `add()` drops our redirect that would loop and shortens chains (A → B → C becomes A → C). `Occupancy` ignores our own redirects, names any other rewrite by its own id and path, and returns a translated `label` for the occupant type.
+
+### Changed
+
+- `Helper\UrlKeyGenerator` rewritten: Magento's transliteration table first, then PHP intl `Any-Latin; Latin-ASCII` (ș/ț with comma below, Vietnamese, Cyrillic…), a built-in Latin list when intl is missing; new `format()` (exact `TranslitUrl` rules after correct transliteration) and `brokenFormat()` (stock Magento result). `generate()` now delegates to `format()`.
+- The HTTP client's User-Agent carries 1.27.0.
+- Registry: SMCstylus Main Core 1.27.0.
+
 ## [1.26.1] - 2026-11-11
 
 ### Fixed

@@ -4,7 +4,7 @@
     "module": "SMCstylus_MainCore",
     "slug": "main-core",
     "title": "Main Core",
-    "version": "1.26.1",
+    "version": "1.27.0",
     "license": "MIT",
     "release_date": "2026-11-11",
     "magento": {
@@ -78,9 +78,9 @@
     "module": "SMCstylus_NativeCsvUpdateFix",
     "slug": "native-csv-update-fix",
     "title": "Native CSV Update Fix",
-    "version": "2.1.5",
+    "version": "2.2.0",
     "license": "MIT",
-    "release_date": "2026-10-19",
+    "release_date": "2026-11-11",
     "magento": {
       "min": "2.4.5",
       "maxTested": "2.4.6-p15",
@@ -93,7 +93,7 @@
       "maxTested": "8.2"
     },
     "requires": [
-      "SMCstylus_MainCore>=1.8.4"
+      "SMCstylus_MainCore>=1.27.0"
     ],
     "urls": {
       "repository": "https://github.com/smcstylus/magento2-native-csv-update-fix",
@@ -868,9 +868,9 @@
     "module": "SMCstylus_ProductFeed",
     "slug": "product-feed",
     "title": "Product Feed",
-    "version": "1.3.3",
+    "version": "1.4.0",
     "license": "MIT",
-    "release_date": "2026-10-31",
+    "release_date": "2026-11-11",
     "magento": {
       "min": "2.4.6",
       "maxTested": "2.4.6-p15",
@@ -1312,5 +1312,42 @@
       "pgp_signature": null
     },
     "description": "One SEO panel for products, categories, CMS pages and Blog entries, with robots, canonical, hreflang, Open Graph and schema on the storefront, AI suggestions and an SEO audit."
+  },
+  {
+    "vendor": "SMCstylus",
+    "module": "SMCstylus_UrlKeyFix",
+    "slug": "url-key-fix",
+    "title": "URL Key Fix",
+    "version": "1.0.0",
+    "license": "MIT",
+    "release_date": "2026-11-11",
+    "magento": {
+      "min": "2.4.6",
+      "maxTested": "2.4.6-p15",
+      "edition": [
+        "CE",
+        "EE"
+      ]
+    },
+    "php": {
+      "min": "8.1",
+      "maxTested": "8.2"
+    },
+    "requires": [
+      "SMCstylus_MainCore>=1.27.0"
+    ],
+    "urls": {
+      "repository": "https://github.com/smcstylus/magento2-url-key-fix",
+      "docs": "https://github.com/smcstylus/magento2-url-key-fix#readme",
+      "changelog": "https://github.com/smcstylus/magento2-url-key-fix/blob/main/CHANGELOG.md"
+    },
+    "assets": {
+      "icon_class": "ri-link-m"
+    },
+    "security": {
+      "checksum_sha256": null,
+      "pgp_signature": null
+    },
+    "description": "Correct URL keys for products, categories and CMS pages: every special letter transliterated instead of a dash, -1/-2 for generated keys in use, and a page that repairs existing broken keys with an optional 301 per item."
   }
 ]
