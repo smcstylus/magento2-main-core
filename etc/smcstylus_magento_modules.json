@@ -794,9 +794,9 @@
     "module": "SMCstylus_NewsletterCoupon",
     "slug": "newsletter-coupon",
     "title": "Newsletter Coupon",
-    "version": "1.5.0",
+    "version": "1.6.0",
     "license": "MIT",
-    "release_date": "2026-11-09",
+    "release_date": "2026-11-10",
     "magento": {
       "min": "2.4.6",
       "maxTested": "2.4.6-p15",

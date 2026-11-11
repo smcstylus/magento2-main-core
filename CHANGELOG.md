@@ -7,6 +7,8 @@
 
 - Registry: SMCstylus Newsletter Coupon 1.5.0.
 
+- Registry: SMCstylus Newsletter Coupon 1.6.0.
+
 ## [1.24.0] - 2026-11-05
 
 ### Added
