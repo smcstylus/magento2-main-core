@@ -1,0 +1,29 @@
+<?php
+/**
+ * SMCstylus_MainCore – The one typed error of the AI layer.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-main-core
+ */
+
+declare(strict_types=1);
+
+namespace SMCstylus\MainCore\Model\Ai;
+
+use Magento\Framework\Exception\LocalizedException;
+use Magento\Framework\Phrase;
+
+class AiException extends LocalizedException
+{
+    /**
+     * @param string $errorCode disabled|provider_disabled|not_configured|not_connected|unknown_model|not_allowed
+     *                          |timeout|http_<status>|bad_response|reconnect_required
+     *                          |sign_in (ChatGPT sign-in) and OpenAI's own OAuth error codes (invalid_grant …)
+     */
+    public function __construct(public readonly string $errorCode, Phrase $message, ?\Exception $cause = null)
+    {
+        parent::__construct($message, $cause);
+    }
+}

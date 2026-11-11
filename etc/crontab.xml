@@ -18,5 +18,8 @@
         <job name="smcstylus_maincore_registry_refresh" instance="SMCstylus\MainCore\Cron\RegistryRefresh" method="execute">
             <config_path>crontab/default/jobs/smcstylus_maincore_registry_refresh/schedule/cron_expr</config_path>
         </job>
+        <job name="smcstylus_maincore_ai_log_cleanup" instance="SMCstylus\MainCore\Cron\AiLogCleanup" method="execute">
+            <schedule>30 3 * * *</schedule>
+        </job>
     </group>
 </config>

@@ -24,4 +24,10 @@
         <plugin name="smcstylus_maincore_menu_groups" type="SMCstylus\MainCore\Plugin\Backend\MenuGroups"/>
         <plugin name="smcstylus_maincore_native_menus" type="SMCstylus\MainCore\Plugin\Backend\NativeMenus"/>
     </type>
+    <type name="SMCstylus\MainCore\Ui\DataProvider\AiCallSearchResult">
+        <arguments>
+            <argument name="mainTable" xsi:type="string">smcstylus_maincore_ai_call</argument>
+            <argument name="resourceModel" xsi:type="string">SMCstylus\MainCore\Model\ResourceModel\Ai\Call</argument>
+        </arguments>
+    </type>
 </config>

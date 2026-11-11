@@ -203,6 +203,37 @@ class Index extends AbstractHelp
                 ],
             ],
             [
+                'id' => 'ai-connectors',
+                'title' => (string)__('AI connectors'),
+                'blocks' => [
+                    ['type' => 'p', 'text' => (string)__('Main Core can connect AI providers once, so that SMCstylus modules can ask for a text answer without knowing anything about providers. Nothing uses it yet and it is off until you switch it on in `Stores > Configuration > SMCstylus > Main Core > AI Connectors` (default scope only). Only administrators with full access see these settings and the AI Calls page.')],
+                    ['type' => 'ol', 'items' => [
+                        (string)__('Set **AI Enabled** to Yes, open the section of a provider, switch it on, enter its key (or URL, or Account ID) and save. The keys are stored encrypted.'),
+                        (string)__('The section shows **Connected** or **Not connected** with the reason, and the models found. Use **Reload models** to refresh the list; it is also refreshed on save.'),
+                        (string)__('Choose the **Default Provider** and, in each provider, its **Default Model**.'),
+                        (string)__('Under **Modules Allowed To Use AI** switch on every module that may use AI. Only SMCstylus modules that declare AI use are listed there; the section stays hidden until one does. A module that is not switched on is refused.'),
+                    ]],
+                    ['type' => 'p', 'text' => (string)__('Providers: OpenAI, Anthropic Claude (API key only), Google Gemini, DeepSeek, Mistral, xAI Grok, OpenRouter, Kilo Code, OpenCode, MiniMax, NVIDIA NIM, Cloudflare Workers AI (token and Account ID), Vercel AI Gateway, Xiaomi MiMo, Ollama and llama.cpp (server URL; the Magento server must be able to reach it). Every base URL can be changed.')],
+                    ['type' => 'h3', 'text' => (string)__('OpenAI with a ChatGPT subscription')],
+                    ['type' => 'p', 'text' => (string)__('In the OpenAI section choose the method **ChatGPT subscription** (Plus, Pro or Go) instead of an API key, then:')],
+                    ['type' => 'ol', 'items' => [
+                        (string)__('Press **Connect with ChatGPT**; the OpenAI page opens in a new tab.'),
+                        (string)__('Log in and allow access.'),
+                        (string)__('The browser then lands on a page at `127.0.0.1:1455` that does not load. This is normal.'),
+                        (string)__('Copy the whole address of that page from the address bar, paste it into **Return address** and press **Finish**.'),
+                    ]],
+                    ['type' => 'p', 'text' => (string)__('The connected account is shown with a **Disconnect** button. If OpenAI refuses the renewal, the state becomes "Reconnect needed": connect again.')],
+                    ['type' => 'h3', 'text' => (string)__('Free models only')],
+                    ['type' => 'p', 'text' => (string)__('OpenRouter and Kilo Code have **Free Models Only**. It is only a display filter: the model lists show just the free models. It does not block a call: a module that asks for a model that is not free gets it.')],
+                    ['type' => 'h3', 'text' => (string)__('AI Calls and the log')],
+                    ['type' => 'p', 'text' => (string)__('Every call, successful or not, is a row in `SMCstylus Tools > About > AI Calls` (module, provider, model, tokens, duration, status), with filters and totals. Prompts, answers and keys are never stored. Errors are written to `var/log/smcstylus_main_core_ai.log`, and with **Log Every AI Call** also the successful calls; the file rotates at 5 MB. Rows and log files older than 90 days are deleted every day.')],
+                    ['type' => 'h3', 'text' => (string)__('For module developers')],
+                    ['type' => 'p', 'text' => (string)__('Inject `SMCstylus\\MainCore\\Model\\Ai\\AiService`. It returns the text or throws one `AiException` with a readable message; `isAvailable()`, `listProviders()` and `listModels()` let a module hide its AI button when nothing is connected.')],
+                    ['type' => 'code', 'text' => "\$text = \$aiService->generateText(\n    caller: 'SMCstylus_X',\n    prompt: 'Write a short description of ...',\n    options: ['system' => '...', 'temperature' => 0.7, 'max_tokens' => 800]\n);"],
+                    ['type' => 'warn', 'text' => (string)__('The caller must be an installed SMCstylus module whose composer.json declares `"extra": {"smcstylus": {"ai": true}}` (missing or false means no) and that is switched on under Modules Allowed To Use AI, or the call is refused. This is a safeguard against use by mistake, not a security barrier.')],
+                ],
+            ],
+            [
                 'id' => 'xml-check',
                 'title' => (string)__('XML check on staging'),
                 'blocks' => [

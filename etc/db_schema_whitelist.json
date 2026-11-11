@@ -1,0 +1,24 @@
+{
+    "smcstylus_maincore_ai_call": {
+        "column": {
+            "call_id": true,
+            "created_at": true,
+            "caller": true,
+            "provider": true,
+            "model": true,
+            "tokens_in": true,
+            "tokens_out": true,
+            "duration_ms": true,
+            "status": true,
+            "error": true
+        },
+        "index": {
+            "SMCSTYLUS_MAINCORE_AI_CALL_CREATED_AT": true,
+            "SMCSTYLUS_MAINCORE_AI_CALL_CALLER": true,
+            "SMCSTYLUS_MAINCORE_AI_CALL_PROVIDER": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    }
+}

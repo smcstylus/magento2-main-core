@@ -62,6 +62,25 @@
                     <comment>Order, invoice and credit memo totals (account, emails, admin) show "Shipping &amp; Handling" without the coupon code Magento adds in brackets when the order has no discount line. The discount line keeps its description.</comment>
                 </field>
             </group>
+            <group id="ai" translate="label comment" sortOrder="30" showInDefault="1">
+                <label>AI Connectors</label>
+                <comment>Connect AI providers for SMCstylus modules. Off until you switch it on. Provider and module sections below are added by Plugin\Config\AiFields.</comment>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1">
+                    <label>AI Enabled</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>No: no module can call an AI provider.</comment>
+                </field>
+                <field id="default_provider" translate="label comment" type="select" sortOrder="20" showInDefault="1">
+                    <label>Default Provider</label>
+                    <source_model>SMCstylus\MainCore\Model\Config\Source\AiProvider</source_model>
+                    <comment>Used by modules that ask for "the default AI". Only providers switched on below are listed (save first).</comment>
+                </field>
+                <field id="log_all" translate="label comment" type="select" sortOrder="30" showInDefault="1">
+                    <label>Log Every AI Call</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>No: only failed calls are logged. Keys and prompts are never logged.</comment>
+                </field>
+            </group>
         </section>
     </system>
 </config>

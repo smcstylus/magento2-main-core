@@ -264,3 +264,112 @@ View as only shows the pages: nothing can be changed. Go back to your account to
 Roles and what they see,Roluri și ce văd
 "Every module and page has its own switch in `System > Permissions > User Roles > (role) > Role Resources`. A limited role sees exactly what is ticked there: a page without a tick stays hidden, also for a module installed later, and a section or tab with no page left disappears from the menu.","Fiecare modul și pagină are bifa sa în `System > Permissions > User Roles > (rol) > Role Resources`. Un rol limitat vede exact ce e bifat acolo: o pagină nebifată rămâne ascunsă, și la un modul instalat mai târziu, iar o secțiune sau un tab fără pagini dispare din meniu."
 "`SMCstylus Tools > SMCstylus Modules > View as a Role` shows the admin as a chosen role, with a red bar and a way back. Saving, deleting and sending are refused meanwhile, and the Administrators keep their access: only your session changes, and it ends when you log out.","`SMCstylus Tools > SMCstylus Modules > Vezi ca un rol` arată adminul ca rolul ales, cu o bară roșie și un link de revenire. Între timp salvarea, ștergerea și trimiterea sunt refuzate, iar administratorii își păstrează accesul: se schimbă doar sesiunea ta, care se încheie la delogare."
+AI Calls,Apeluri AI
+The account could not be disconnected (%1).,Contul nu a putut fi deconectat (%1).
+Unknown provider.,Provider necunoscut.
+The sign-in could not be completed (%1). Start again.,Autentificarea nu a putut fi finalizată (%1). Începe din nou.
+Time,Ora
+Provider,Provider
+Model,Model
+Tokens In,Tokeni intrare
+Tokens Out,Tokeni ieșire
+Duration (ms),Durată (ms)
+Status,Stare
+Error,Eroare
+Connected as %1,Conectat ca %1
+ChatGPT account,Cont ChatGPT
+Disconnect,Deconectează
+Reconnection required: the ChatGPT session ended.,Reconectare necesară: sesiunea ChatGPT s-a încheiat.
+Connect with ChatGPT,Conectează cu ChatGPT
+Return address,Adresa de întoarcere
+Finish,Finalizează
+"Needs a ChatGPT Plus, Pro or Go plan. After you sign in, OpenAI sends the tab to an address starting with http://127.0.0.1:1455 that does not load. That is expected: copy that address from the address bar, paste it above and click Finish.","Cere un abonament ChatGPT Plus, Pro sau Go. După autentificare, OpenAI duce fila la o adresă care începe cu http://127.0.0.1:1455 și care nu se încarcă. Este normal: copiază adresa din bara browserului, lipește-o mai sus și apasă Finalizează."
+The request could not be sent.,Cererea nu a putut fi trimisă.
+Disconnect the ChatGPT account?,Deconectezi contul ChatGPT?
+Reload models,Reîncarcă modelele
+Uses the saved settings. Save first after changing the key or URL.,Folosește setările salvate. Salvează mai întâi după ce schimbi cheia sau URL-ul.
+Checking…,Se verifică…
+Connected,Conectat
+models,modele
+Not connected,Neconectat
+The check could not be run.,Verificarea nu a putut fi făcută.
+AI Connectors,Conectori AI
+Connect AI providers for SMCstylus modules. Off until you switch it on. Provider and module sections below are added by Plugin\Config\AiFields.,Conectează provideri AI pentru modulele SMCstylus. Oprit până îl pornești. Secțiunile de provideri și de module de mai jos sunt adăugate de Plugin\Config\AiFields.
+AI Enabled,AI activ
+No: no module can call an AI provider.,Nu: niciun modul nu poate apela un provider AI.
+Default Provider,Provider implicit
+"Used by modules that ask for ""the default AI"". Only providers switched on below are listed (save first).",Folosit de modulele care cer „AI-ul implicit”. Apar doar providerii porniți mai jos (salvează mai întâi).
+Log Every AI Call,Jurnal pentru toate apelurile AI
+No: only failed calls are logged. Keys and prompts are never logged.,Nu: se înregistrează doar apelurile eșuate. Cheile și prompturile nu se înregistrează niciodată.
+-- None --,-- Niciunul --
+API key,Cheie API
+ChatGPT subscription,Abonament ChatGPT
+The AI provider could not be reached: %1,Providerul AI nu a putut fi contactat: %1
+The AI provider answered HTTP %1: %2,Providerul AI a răspuns HTTP %1: %2
+The AI provider answered with something that is not JSON.,Providerul AI a răspuns cu ceva care nu este JSON.
+The AI provider answered without a text.,Providerul AI a răspuns fără text.
+Cloudflare needs the Account ID.,Cloudflare cere Account ID.
+ChatGPT sign-in answered: %1,Autentificarea ChatGPT a răspuns: %1
+The ChatGPT session ended. Connect with ChatGPT again in the AI settings.,Sesiunea ChatGPT s-a încheiat. Conectează-te din nou cu ChatGPT în setările AI.
+ChatGPT is not connected. Connect with ChatGPT in the AI settings.,ChatGPT nu este conectat. Conectează-te cu ChatGPT în setările AI.
+The ChatGPT token is being refreshed. Try again in a moment.,Tokenul ChatGPT se reînnoiește. Încearcă din nou în câteva clipe.
+ChatGPT sign-in answered without a token.,Autentificarea ChatGPT a răspuns fără token.
+The ChatGPT signing keys could not be read. Try again.,Cheile de semnare ChatGPT nu au putut fi citite. Încearcă din nou.
+The ChatGPT sign-in could not be verified (%1). Start again.,Autentificarea ChatGPT nu a putut fi verificată (%1). Începe din nou.
+No sign-in in progress. Click Connect with ChatGPT and start again.,Nicio autentificare în curs. Apasă Conectează cu ChatGPT și începe din nou.
+Paste the whole address of the page OpenAI sent you to. It starts with %1,Lipește adresa întreagă a paginii la care te-a trimis OpenAI. Începe cu %1
+This address belongs to another sign-in attempt. Start again.,Această adresă aparține altei încercări de autentificare. Începe din nou.
+The sign-in was not completed: %1,Autentificarea nu a fost finalizată: %1
+The address has no authorization code. Start again.,Adresa nu conține cod de autorizare. Începe din nou.
+ChatGPT sign-in answered without a token. Start again.,Autentificarea ChatGPT a răspuns fără token. Începe din nou.
+"This account has no ChatGPT Plus, Pro or Go plan.","Acest cont nu are abonament ChatGPT Plus, Pro sau Go."
+"Unknown AI provider ""%1"".",Provider AI necunoscut „%1”.
+API key missing,Lipsește cheia API
+"Last check failed: %1","Ultima verificare a eșuat: %1"
+No AI provider is configured.,Niciun provider AI nu este configurat.
+"The AI provider ""%1"" is switched off.",Providerul AI „%1” este oprit.
+"The AI provider ""%1"" is not connected.",Providerul AI „%1” nu este conectat.
+"No AI model is selected for ""%1"".",Niciun model AI nu este ales pentru „%1”.
+"The model ""%1"" is not offered by ""%2"".",Modelul „%1” nu este oferit de „%2”.
+"The API key of ""%1"" is missing.",Cheia API pentru „%1” lipsește.
+AI connectors are switched off.,Conectorii AI sunt opriți.
+"The module ""%1"" may not use the AI connectors.",Modulul „%1” nu are voie să folosească conectorii AI.
+"Unknown AI driver ""%1"".",Driver AI necunoscut „%1”.
+AI connectors,Conectori AI
+"Main Core can connect AI providers once, so that SMCstylus modules can ask for a text answer without knowing anything about providers. Nothing uses it yet and it is off until you switch it on in `Stores > Configuration > SMCstylus > Main Core > AI Connectors` (default scope only). Only administrators with full access see these settings and the AI Calls page.","Main Core poate conecta o singură dată provideri AI, ca modulele SMCstylus să ceară un răspuns text fără să știe nimic despre provideri. Încă nu îl folosește nimic și este oprit până îl pornești în `Stores > Configuration > SMCstylus > Main Core > AI Connectors` (doar la nivel Default). Doar administratorii cu acces complet văd aceste setări și pagina Apeluri AI."
+"Set **AI Enabled** to Yes, open the section of a provider, switch it on, enter its key (or URL, or Account ID) and save. The keys are stored encrypted.","Setează **AI activ** pe Da, deschide secțiunea unui provider, pornește-l, introdu cheia (sau URL-ul, sau Account ID) și salvează. Cheile se stochează criptat."
+"The section shows **Connected** or **Not connected** with the reason, and the models found. Use **Reload models** to refresh the list; it is also refreshed on save.","Secțiunea arată **Conectat** sau **Neconectat** cu motivul, și modelele găsite. **Reîncarcă modelele** împrospătează lista; ea se împrospătează și la salvare."
+"Choose the **Default Provider** and, in each provider, its **Default Model**.","Alege **Providerul implicit** și, în fiecare provider, **Modelul implicit**."
+Under **Modules Allowed To Use AI** switch on every module that may use AI. Only SMCstylus modules that declare AI use are listed there; the section stays hidden until one does. A module that is not switched on is refused.,Sub **Module care pot folosi AI** pornește fiecare modul care are voie să folosească AI. Acolo apar doar modulele SMCstylus care declară că folosesc AI; secțiunea rămâne ascunsă până când unul o face. Un modul care nu e pornit este refuzat.
+"Providers: OpenAI, Anthropic Claude (API key only), Google Gemini, DeepSeek, Mistral, xAI Grok, OpenRouter, Kilo Code, OpenCode, MiniMax, NVIDIA NIM, Cloudflare Workers AI (token and Account ID), Vercel AI Gateway, Xiaomi MiMo, Ollama and llama.cpp (server URL; the Magento server must be able to reach it). Every base URL can be changed.","Provideri: OpenAI, Anthropic Claude (doar cheie API), Google Gemini, DeepSeek, Mistral, xAI Grok, OpenRouter, Kilo Code, OpenCode, MiniMax, NVIDIA NIM, Cloudflare Workers AI (token și Account ID), Vercel AI Gateway, Xiaomi MiMo, Ollama și llama.cpp (URL-ul serverului; serverul Magento trebuie să-l poată ajunge). Orice Base URL poate fi schimbat."
+OpenAI with a ChatGPT subscription,OpenAI cu abonament ChatGPT
+"In the OpenAI section choose the method **ChatGPT subscription** (Plus, Pro or Go) instead of an API key, then:","În secțiunea OpenAI alege metoda **Abonament ChatGPT** (Plus, Pro sau Go) în loc de cheie API, apoi:"
+Press **Connect with ChatGPT**; the OpenAI page opens in a new tab.,Apasă **Conectează cu ChatGPT**; pagina OpenAI se deschide într-un tab nou.
+Log in and allow access.,Autentifică-te și permite accesul.
+The browser then lands on a page at `127.0.0.1:1455` that does not load. This is normal.,Browserul ajunge apoi pe o pagină de la `127.0.0.1:1455` care nu se încarcă. Este normal.
+"Copy the whole address of that page from the address bar, paste it into **Return address** and press **Finish**.","Copiază adresa întreagă a acelei pagini din bara browserului, lipește-o în **Adresa de întoarcere** și apasă **Finalizează**."
+"The connected account is shown with a **Disconnect** button. If OpenAI refuses the renewal, the state becomes ""Reconnect needed"": connect again.","Contul conectat apare cu butonul **Deconectează**. Dacă OpenAI refuză reînnoirea, starea devine „Reconectare necesară”: conectează-te din nou."
+Free models only,Doar modele gratuite
+OpenRouter and Kilo Code have **Free Models Only**. It is only a display filter: the model lists show just the free models. It does not block a call: a module that asks for a model that is not free gets it.,OpenRouter și Kilo Code au **Doar modele gratuite**. Este doar un filtru de afișare: listele arată numai modelele gratuite. Nu blochează un apel: un modul care cere un model negratuit îl primește.
+AI Calls and the log,Apelurile AI și jurnalul
+"Every call, successful or not, is a row in `SMCstylus Tools > About > AI Calls` (module, provider, model, tokens, duration, status), with filters and totals. Prompts, answers and keys are never stored. Errors are written to `var/log/smcstylus_main_core_ai.log`, and with **Log Every AI Call** also the successful calls; the file rotates at 5 MB. Rows and log files older than 90 days are deleted every day.","Fiecare apel, reușit sau nu, este un rând în `SMCstylus Tools > About > AI Calls` (modul, provider, model, tokeni, durată, stare), cu filtre și totaluri. Prompturile, răspunsurile și cheile nu se stochează niciodată. Erorile se scriu în `var/log/smcstylus_main_core_ai.log`, iar cu **Jurnal pentru toate apelurile AI** și apelurile reușite; fișierul se rotește la 5 MB. Rândurile și fișierele de log mai vechi de 90 de zile se șterg zilnic."
+For module developers,Pentru dezvoltatorii de module
+"Inject `SMCstylus\MainCore\Model\Ai\AiService`. It returns the text or throws one `AiException` with a readable message; `isAvailable()`, `listProviders()` and `listModels()` let a module hide its AI button when nothing is connected.","Injectează `SMCstylus\MainCore\Model\Ai\AiService`. Întoarce textul sau aruncă o `AiException` cu un mesaj lizibil; `isAvailable()`, `listProviders()` și `listModels()` lasă un modul să-și ascundă butonul AI când nu e nimic conectat."
+"The caller must be an installed SMCstylus module whose composer.json declares `""extra"": {""smcstylus"": {""ai"": true}}` (missing or false means no) and that is switched on under Modules Allowed To Use AI, or the call is refused. This is a safeguard against use by mistake, not a security barrier.","Apelantul trebuie să fie un modul SMCstylus instalat, al cărui composer.json declară `""extra"": {""smcstylus"": {""ai"": true}}` (lipsă sau false înseamnă nu), și pornit la Module care pot folosi AI, altfel apelul este refuzat. Este o protecție contra folosirii din greșeală, nu o barieră de securitate."
+Not checked yet. Save the settings or reload the models.,Încă nu a fost verificat. Salvează setările sau reîncarcă modelele.
+Connected · %1 models · checked %2,Conectat · %1 modele · verificat %2
+Not connected: %1 (checked %2),Neconectat: %1 (verificat %2)
+-- Not set --,-- Nesetat --
+Enabled,Activat
+Sign In With,Autentificare cu
+API Key,Cheie API
+Base URL,Base URL
+Default: %1,Implicit: %1
+Account ID,Account ID
+ChatGPT Account,Cont ChatGPT
+Free Models Only,Doar modele gratuite
+Default Model,Model implicit
+Modules Allowed To Use AI,Module care pot folosi AI
+"Only SMCstylus modules that use AI are listed. No: the module cannot send AI requests.","Sunt listate doar modulele SMCstylus care folosesc AI. Nu: modulul nu poate trimite cereri AI."
+SMCstylus Main Core - About,SMCstylus Main Core - Despre
+About Page,Pagina Despre

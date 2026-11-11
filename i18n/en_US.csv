@@ -264,3 +264,112 @@ View as only shows the pages: nothing can be changed. Go back to your account to
 Roles and what they see,Roles and what they see
 "Every module and page has its own switch in `System > Permissions > User Roles > (role) > Role Resources`. A limited role sees exactly what is ticked there: a page without a tick stays hidden, also for a module installed later, and a section or tab with no page left disappears from the menu.","Every module and page has its own switch in `System > Permissions > User Roles > (role) > Role Resources`. A limited role sees exactly what is ticked there: a page without a tick stays hidden, also for a module installed later, and a section or tab with no page left disappears from the menu."
 "`SMCstylus Tools > SMCstylus Modules > View as a Role` shows the admin as a chosen role, with a red bar and a way back. Saving, deleting and sending are refused meanwhile, and the Administrators keep their access: only your session changes, and it ends when you log out.","`SMCstylus Tools > SMCstylus Modules > View as a Role` shows the admin as a chosen role, with a red bar and a way back. Saving, deleting and sending are refused meanwhile, and the Administrators keep their access: only your session changes, and it ends when you log out."
+AI Calls,AI Calls
+The account could not be disconnected (%1).,The account could not be disconnected (%1).
+Unknown provider.,Unknown provider.
+The sign-in could not be completed (%1). Start again.,The sign-in could not be completed (%1). Start again.
+Time,Time
+Provider,Provider
+Model,Model
+Tokens In,Tokens In
+Tokens Out,Tokens Out
+Duration (ms),Duration (ms)
+Status,Status
+Error,Error
+Connected as %1,Connected as %1
+ChatGPT account,ChatGPT account
+Disconnect,Disconnect
+Reconnection required: the ChatGPT session ended.,Reconnection required: the ChatGPT session ended.
+Connect with ChatGPT,Connect with ChatGPT
+Return address,Return address
+Finish,Finish
+"Needs a ChatGPT Plus, Pro or Go plan. After you sign in, OpenAI sends the tab to an address starting with http://127.0.0.1:1455 that does not load. That is expected: copy that address from the address bar, paste it above and click Finish.","Needs a ChatGPT Plus, Pro or Go plan. After you sign in, OpenAI sends the tab to an address starting with http://127.0.0.1:1455 that does not load. That is expected: copy that address from the address bar, paste it above and click Finish."
+The request could not be sent.,The request could not be sent.
+Disconnect the ChatGPT account?,Disconnect the ChatGPT account?
+Reload models,Reload models
+Uses the saved settings. Save first after changing the key or URL.,Uses the saved settings. Save first after changing the key or URL.
+Checking…,Checking…
+Connected,Connected
+models,models
+Not connected,Not connected
+The check could not be run.,The check could not be run.
+AI Connectors,AI Connectors
+Connect AI providers for SMCstylus modules. Off until you switch it on. Provider and module sections below are added by Plugin\Config\AiFields.,Connect AI providers for SMCstylus modules. Off until you switch it on. Provider and module sections below are added by Plugin\Config\AiFields.
+AI Enabled,AI Enabled
+No: no module can call an AI provider.,No: no module can call an AI provider.
+Default Provider,Default Provider
+"Used by modules that ask for ""the default AI"". Only providers switched on below are listed (save first).","Used by modules that ask for ""the default AI"". Only providers switched on below are listed (save first)."
+Log Every AI Call,Log Every AI Call
+No: only failed calls are logged. Keys and prompts are never logged.,No: only failed calls are logged. Keys and prompts are never logged.
+-- None --,-- None --
+API key,API key
+ChatGPT subscription,ChatGPT subscription
+The AI provider could not be reached: %1,The AI provider could not be reached: %1
+The AI provider answered HTTP %1: %2,The AI provider answered HTTP %1: %2
+The AI provider answered with something that is not JSON.,The AI provider answered with something that is not JSON.
+The AI provider answered without a text.,The AI provider answered without a text.
+Cloudflare needs the Account ID.,Cloudflare needs the Account ID.
+ChatGPT sign-in answered: %1,ChatGPT sign-in answered: %1
+The ChatGPT session ended. Connect with ChatGPT again in the AI settings.,The ChatGPT session ended. Connect with ChatGPT again in the AI settings.
+ChatGPT is not connected. Connect with ChatGPT in the AI settings.,ChatGPT is not connected. Connect with ChatGPT in the AI settings.
+The ChatGPT token is being refreshed. Try again in a moment.,The ChatGPT token is being refreshed. Try again in a moment.
+ChatGPT sign-in answered without a token.,ChatGPT sign-in answered without a token.
+The ChatGPT signing keys could not be read. Try again.,The ChatGPT signing keys could not be read. Try again.
+The ChatGPT sign-in could not be verified (%1). Start again.,The ChatGPT sign-in could not be verified (%1). Start again.
+No sign-in in progress. Click Connect with ChatGPT and start again.,No sign-in in progress. Click Connect with ChatGPT and start again.
+Paste the whole address of the page OpenAI sent you to. It starts with %1,Paste the whole address of the page OpenAI sent you to. It starts with %1
+This address belongs to another sign-in attempt. Start again.,This address belongs to another sign-in attempt. Start again.
+The sign-in was not completed: %1,The sign-in was not completed: %1
+The address has no authorization code. Start again.,The address has no authorization code. Start again.
+ChatGPT sign-in answered without a token. Start again.,ChatGPT sign-in answered without a token. Start again.
+"This account has no ChatGPT Plus, Pro or Go plan.","This account has no ChatGPT Plus, Pro or Go plan."
+"Unknown AI provider ""%1"".","Unknown AI provider ""%1""."
+API key missing,API key missing
+"Last check failed: %1","Last check failed: %1"
+No AI provider is configured.,No AI provider is configured.
+"The AI provider ""%1"" is switched off.","The AI provider ""%1"" is switched off."
+"The AI provider ""%1"" is not connected.","The AI provider ""%1"" is not connected."
+"No AI model is selected for ""%1"".","No AI model is selected for ""%1""."
+"The model ""%1"" is not offered by ""%2"".","The model ""%1"" is not offered by ""%2""."
+"The API key of ""%1"" is missing.","The API key of ""%1"" is missing."
+AI connectors are switched off.,AI connectors are switched off.
+"The module ""%1"" may not use the AI connectors.","The module ""%1"" may not use the AI connectors."
+"Unknown AI driver ""%1"".","Unknown AI driver ""%1""."
+AI connectors,AI connectors
+"Main Core can connect AI providers once, so that SMCstylus modules can ask for a text answer without knowing anything about providers. Nothing uses it yet and it is off until you switch it on in `Stores > Configuration > SMCstylus > Main Core > AI Connectors` (default scope only). Only administrators with full access see these settings and the AI Calls page.","Main Core can connect AI providers once, so that SMCstylus modules can ask for a text answer without knowing anything about providers. Nothing uses it yet and it is off until you switch it on in `Stores > Configuration > SMCstylus > Main Core > AI Connectors` (default scope only). Only administrators with full access see these settings and the AI Calls page."
+"Set **AI Enabled** to Yes, open the section of a provider, switch it on, enter its key (or URL, or Account ID) and save. The keys are stored encrypted.","Set **AI Enabled** to Yes, open the section of a provider, switch it on, enter its key (or URL, or Account ID) and save. The keys are stored encrypted."
+"The section shows **Connected** or **Not connected** with the reason, and the models found. Use **Reload models** to refresh the list; it is also refreshed on save.","The section shows **Connected** or **Not connected** with the reason, and the models found. Use **Reload models** to refresh the list; it is also refreshed on save."
+"Choose the **Default Provider** and, in each provider, its **Default Model**.","Choose the **Default Provider** and, in each provider, its **Default Model**."
+Under **Modules Allowed To Use AI** switch on every module that may use AI. Only SMCstylus modules that declare AI use are listed there; the section stays hidden until one does. A module that is not switched on is refused.,Under **Modules Allowed To Use AI** switch on every module that may use AI. Only SMCstylus modules that declare AI use are listed there; the section stays hidden until one does. A module that is not switched on is refused.
+"Providers: OpenAI, Anthropic Claude (API key only), Google Gemini, DeepSeek, Mistral, xAI Grok, OpenRouter, Kilo Code, OpenCode, MiniMax, NVIDIA NIM, Cloudflare Workers AI (token and Account ID), Vercel AI Gateway, Xiaomi MiMo, Ollama and llama.cpp (server URL; the Magento server must be able to reach it). Every base URL can be changed.","Providers: OpenAI, Anthropic Claude (API key only), Google Gemini, DeepSeek, Mistral, xAI Grok, OpenRouter, Kilo Code, OpenCode, MiniMax, NVIDIA NIM, Cloudflare Workers AI (token and Account ID), Vercel AI Gateway, Xiaomi MiMo, Ollama and llama.cpp (server URL; the Magento server must be able to reach it). Every base URL can be changed."
+OpenAI with a ChatGPT subscription,OpenAI with a ChatGPT subscription
+"In the OpenAI section choose the method **ChatGPT subscription** (Plus, Pro or Go) instead of an API key, then:","In the OpenAI section choose the method **ChatGPT subscription** (Plus, Pro or Go) instead of an API key, then:"
+Press **Connect with ChatGPT**; the OpenAI page opens in a new tab.,Press **Connect with ChatGPT**; the OpenAI page opens in a new tab.
+Log in and allow access.,Log in and allow access.
+The browser then lands on a page at `127.0.0.1:1455` that does not load. This is normal.,The browser then lands on a page at `127.0.0.1:1455` that does not load. This is normal.
+"Copy the whole address of that page from the address bar, paste it into **Return address** and press **Finish**.","Copy the whole address of that page from the address bar, paste it into **Return address** and press **Finish**."
+"The connected account is shown with a **Disconnect** button. If OpenAI refuses the renewal, the state becomes ""Reconnect needed"": connect again.","The connected account is shown with a **Disconnect** button. If OpenAI refuses the renewal, the state becomes ""Reconnect needed"": connect again."
+Free models only,Free models only
+OpenRouter and Kilo Code have **Free Models Only**. It is only a display filter: the model lists show just the free models. It does not block a call: a module that asks for a model that is not free gets it.,OpenRouter and Kilo Code have **Free Models Only**. It is only a display filter: the model lists show just the free models. It does not block a call: a module that asks for a model that is not free gets it.
+AI Calls and the log,AI Calls and the log
+"Every call, successful or not, is a row in `SMCstylus Tools > About > AI Calls` (module, provider, model, tokens, duration, status), with filters and totals. Prompts, answers and keys are never stored. Errors are written to `var/log/smcstylus_main_core_ai.log`, and with **Log Every AI Call** also the successful calls; the file rotates at 5 MB. Rows and log files older than 90 days are deleted every day.","Every call, successful or not, is a row in `SMCstylus Tools > About > AI Calls` (module, provider, model, tokens, duration, status), with filters and totals. Prompts, answers and keys are never stored. Errors are written to `var/log/smcstylus_main_core_ai.log`, and with **Log Every AI Call** also the successful calls; the file rotates at 5 MB. Rows and log files older than 90 days are deleted every day."
+For module developers,For module developers
+"Inject `SMCstylus\MainCore\Model\Ai\AiService`. It returns the text or throws one `AiException` with a readable message; `isAvailable()`, `listProviders()` and `listModels()` let a module hide its AI button when nothing is connected.","Inject `SMCstylus\MainCore\Model\Ai\AiService`. It returns the text or throws one `AiException` with a readable message; `isAvailable()`, `listProviders()` and `listModels()` let a module hide its AI button when nothing is connected."
+"The caller must be an installed SMCstylus module whose composer.json declares `""extra"": {""smcstylus"": {""ai"": true}}` (missing or false means no) and that is switched on under Modules Allowed To Use AI, or the call is refused. This is a safeguard against use by mistake, not a security barrier.","The caller must be an installed SMCstylus module whose composer.json declares `""extra"": {""smcstylus"": {""ai"": true}}` (missing or false means no) and that is switched on under Modules Allowed To Use AI, or the call is refused. This is a safeguard against use by mistake, not a security barrier."
+Not checked yet. Save the settings or reload the models.,Not checked yet. Save the settings or reload the models.
+Connected · %1 models · checked %2,Connected · %1 models · checked %2
+Not connected: %1 (checked %2),Not connected: %1 (checked %2)
+-- Not set --,-- Not set --
+Enabled,Enabled
+Sign In With,Sign In With
+API Key,API Key
+Base URL,Base URL
+Default: %1,Default: %1
+Account ID,Account ID
+ChatGPT Account,ChatGPT Account
+Free Models Only,Free Models Only
+Default Model,Default Model
+Modules Allowed To Use AI,Modules Allowed To Use AI
+"Only SMCstylus modules that use AI are listed. No: the module cannot send AI requests.","Only SMCstylus modules that use AI are listed. No: the module cannot send AI requests."
+SMCstylus Main Core - About,SMCstylus Main Core - About
+About Page,About Page

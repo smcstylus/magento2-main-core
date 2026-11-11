@@ -1,0 +1,49 @@
+<?php
+/**
+ * SMCstylus_MainCore – Remembers each AI provider's last connection check and model list (never expires; refreshed on save, on demand and when stale).
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-main-core
+ */
+
+declare(strict_types=1);
+
+namespace SMCstylus\MainCore\Model\Ai;
+
+use Magento\Framework\FlagManager;
+
+class ModelStore
+{
+    public function __construct(private readonly FlagManager $flags)
+    {
+    }
+
+    /** @return array{connected:bool,reason:string,checked_at:int,models:list<array{id:string,label:string,free:bool}>} */
+    public function get(string $provider): array
+    {
+        $s = $this->flags->getFlagData('smc_ai_state_' . $provider);
+        $s = is_array($s) ? $s : [];
+        return [
+            'connected' => (bool)($s['connected'] ?? false),
+            'reason' => (string)($s['reason'] ?? ''),
+            'checked_at' => (int)($s['checked_at'] ?? 0),
+            'models' => array_map(
+                static fn(array $m): array => ['id' => (string)$m['id'], 'label' => (string)$m['id'], 'free' => (bool)$m['free']],
+                array_values(array_filter((array)($s['models'] ?? []), 'is_array'))
+            ),
+        ];
+    }
+
+    /** @param array<string,mixed> $state */
+    public function save(string $provider, array $state): void
+    {
+        // Only id and free are kept per model (the label is the id); provider display names are not worth the bytes.
+        $state['models'] = array_map(
+            static fn(array $m): array => ['id' => $m['id'], 'free' => $m['free']],
+            array_values((array)($state['models'] ?? []))
+        );
+        $this->flags->saveFlag('smc_ai_state_' . $provider, $state);
+    }
+}

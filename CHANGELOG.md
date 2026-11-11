@@ -2,12 +2,55 @@
 
 ## [Unreleased]
 
-- Registry: SMCstylus Dashboard 1.10.0.
-- Registry: SMCstylus Slider 1.0.2 (new), SMCstylus Blog 3.52.0.
+## [1.26.1] - 2026-11-11
 
-- Registry: SMCstylus Newsletter Coupon 1.5.0.
+### Fixed
 
-- Registry: SMCstylus Newsletter Coupon 1.6.0.
+- The AI Calls grid data source (`smcmaincore_ai_call_listing_data_source`) moves from `etc/adminhtml/di.xml` to `etc/di.xml`. In production (compiled DI) the adminhtml `collections` array replaced the global one, so every other admin grid built on `CollectionFactory` (orders, Blog, RMA, Cron Manager…) failed with "Not registered handle …_data_source".
+
+### Changed
+
+- The HTTP client's User-Agent carries 1.26.1.
+- Registry: SMCstylus Main Core 1.26.1, SMCstylus Newsletter Coupon 1.6.0, SMCstylus SeoLite 1.0.1.
+
+## [1.26.0] - 2026-11-10
+
+### Added
+
+- AI: optional `reasoning` option (`off`, `low`, `default`) for `AiService::generateText()`, sent as OpenRouter's `reasoning` object only to OpenRouter and Kilo Code; other providers ignore it.
+- Menu: About SMCstylus order is SMCstylus Modules, View as a Role, AI Calls, Settings, Help, About (new About page for Main Core, `smcmaincore/about/index`, ACL `SMCstylus_MainCore::about`, icon `ri-information-line`); icons for View as a Role (`ri-user-shared-line`) and AI Calls (`ri-bar-chart-box-ai-line`); the SMCstylus Tools logo under the section.
+- Registry: SMCstylus SeoLite 1.0.0 (new, icon `ri-search-eye-line`), SMCstylus Dashboard 1.10.0, SMCstylus Slider 1.0.2 (new), SMCstylus Blog 3.52.0, SMCstylus Newsletter Coupon 1.5.0.
+
+### Changed
+
+- The HTTP client's User-Agent carries 1.26.0. Registry: MainCore 1.26.0.
+
+### Fixed
+
+- `OpenAiCompatible`: a non-string `reasoning` option is ignored instead of raising an error.
+
+## [1.25.0] - 2026-11-09
+
+### Added
+
+- AI connectors (`Stores > Configuration > SMCstylus > Main Core > AI Connectors`, default scope, full administrators only): 16 providers (OpenAI, Anthropic, Google Gemini, DeepSeek, Mistral, xAI, OpenRouter, Kilo Code, OpenCode, MiniMax, NVIDIA NIM, Cloudflare Workers AI, Vercel AI Gateway, Xiaomi MiMo, Ollama, llama.cpp), each switched on separately, with encrypted keys, editable base URLs, a Connected / Not connected state with the reason, a remembered model list, a Reload models button and a default provider and model. No new composer dependency (`Model\Ai\Driver\*` on the Magento HTTP client).
+- OpenAI with a ChatGPT subscription (Plus, Pro, Go): Connect with ChatGPT (OAuth with PKCE), paste the `127.0.0.1:1455` return address, Finish; the account is shown with Disconnect; tokens are kept encrypted and renewed on demand (`Model\Ai\ChatGpt\*`).
+- Free Models Only for OpenRouter and Kilo Code: a display filter for the model lists, never a block.
+- `Model\Ai\AiService` for SMCstylus modules: `generateText(caller:, prompt:, provider:, model:, options:)`, `isAvailable()`, `listProviders()`, `listModels()`; one typed `AiException` with a readable message.
+- Modules Allowed To Use AI: one Yes/No (off by default) per enabled SMCstylus module whose composer.json declares `"extra": {"smcstylus": {"ai": true}}` (`Model\Ai\AiModules`, `ModuleMeta` passes `ai` through); a missing or `false` value counts as no. Other modules, and declared modules not switched on, are refused.
+- AI Calls page (`SMCstylus Tools > About > AI Calls`, full administrators only): one row per call in `smcstylus_maincore_ai_call`, filters and totals, no prompts or answers.
+- AI log `var/log/smcstylus_main_core_ai.log` (errors always, every call with Log Every AI Call), rotated at 5 MB; daily cron `Cron\AiLogCleanup` deletes rows and log files older than 90 days.
+- Help page section "AI connectors"; texts in en/ro/fr/de/it.
+
+### Changed
+
+- `LoggerManager` knows the AI logger (size-rotating handler, `Logger\SizeRotatingHandler`).
+- The HTTP client's User-Agent carries 1.25.0. Registry: MainCore 1.25.0.
+- A connected AI provider stays connected when a check fails for a passing reason (timeout, unreachable, HTTP 429 or 5xx); only the reason ("Last check failed: …") and the check time change. A wrong key (401/403/404) or a missing key still switches it off. Saving the settings re-checks only the providers whose own settings changed.
+
+### Fixed
+
+- `Helper\Http`: a response with a repeated header (several `Set-Cookie`) came back as status 0, because the header array was cast to a string and Magento's error handler turned the warning into an exception; repeated headers are now joined with `, `. Gzip bodies came back compressed, because `Accept-Encoding` was sent by hand; curl now negotiates and decodes them (`CURLOPT_ENCODING`).
 
 ## [1.24.0] - 2026-11-05
 

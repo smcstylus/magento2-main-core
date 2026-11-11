@@ -73,6 +73,13 @@
                                   title="Configuration"
                                   sortOrder="14"/>
 
+                        <!-- ================================================ -->
+                        <!-- ℹ️ About Page                                    -->
+                        <!-- ================================================ -->
+                        <resource id="SMCstylus_MainCore::about"
+                                  title="About Page"
+                                  sortOrder="15"/>
+
                     </resource>
                 </resource>
             </resource>

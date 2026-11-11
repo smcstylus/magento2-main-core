@@ -51,7 +51,7 @@
         <add id="SMCstylus_MainCore::modules"
              title="SMCstylus Modules"
              module="SMCstylus_MainCore"
-             sortOrder="6"
+             sortOrder="1"
              parent="SMCstylus_MainCore::section_about"
              action="smcmaincore/modules/index"
              resource="SMCstylus_MainCore::modules" />
@@ -62,14 +62,14 @@
         <add id="SMCstylus_MainCore::view_as"
              title="View as a Role"
              module="SMCstylus_MainCore"
-             sortOrder="6"
+             sortOrder="2"
              parent="SMCstylus_MainCore::section_about"
              action="smcmaincore/viewas/index"
              resource="Magento_Backend::all" />
         <add id="SMCstylus_MainCore::help"
              title="Help"
              module="SMCstylus_MainCore"
-             sortOrder="7"
+             sortOrder="5"
              parent="SMCstylus_MainCore::section_about"
              action="smcmaincore/help/index"
              resource="SMCstylus_MainCore::help" />
@@ -80,9 +80,31 @@
         <add id="SMCstylus_MainCore::config"
              title="Settings"
              module="SMCstylus_MainCore"
-             sortOrder="8"
+             sortOrder="4"
              parent="SMCstylus_MainCore::section_about"
              action="adminhtml/system_config/edit/section/smc_main_core"
              resource="SMCstylus_MainCore::config" />
+
+        <!-- ==================================================== -->
+        <!-- 🤖 PAGE: AI Calls (full admins only)                  -->
+        <!-- ==================================================== -->
+        <add id="SMCstylus_MainCore::ai_log"
+             title="AI Calls"
+             module="SMCstylus_MainCore"
+             sortOrder="3"
+             parent="SMCstylus_MainCore::section_about"
+             action="smcmaincore/ai/log"
+             resource="Magento_Backend::all" />
+
+        <!-- ==================================================== -->
+        <!-- ℹ️ PAGE: About Main Core                              -->
+        <!-- ==================================================== -->
+        <add id="SMCstylus_MainCore::about"
+             title="About"
+             module="SMCstylus_MainCore"
+             sortOrder="6"
+             parent="SMCstylus_MainCore::section_about"
+             action="smcmaincore/about/index"
+             resource="SMCstylus_MainCore::about" />
     </menu>
 </config>

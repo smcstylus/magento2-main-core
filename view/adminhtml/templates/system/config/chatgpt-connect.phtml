@@ -1,0 +1,58 @@
+<?php
+/**
+ * SMCstylus_MainCore – ChatGPT subscription row: Connect / return address / Finish, or the account and Disconnect.
+ *
+ * @var \SMCstylus\MainCore\Block\Adminhtml\System\Config\ChatGptConnect $block
+ * @var \Magento\Framework\Escaper $escaper
+ * @var \Magento\Framework\View\Helper\SecureHtmlRenderer $secureRenderer
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-main-core
+ */
+$email = $block->email();
+?>
+<div id="smc-ai-chatgpt">
+<?php if ($email !== null): ?>
+    <span style="color:#2e7d32"><?= $escaper->escapeHtml(__('Connected as %1', $email !== '' ? $email : __('ChatGPT account'))) ?></span>
+    <button type="button" class="action-default" data-role="disconnect" style="margin-left:12px"><span><?= $escaper->escapeHtml(__('Disconnect')) ?></span></button>
+<?php else: ?>
+    <?php if ($block->needsReconnect()): ?>
+        <p style="color:#e22626"><?= $escaper->escapeHtml(__('Reconnection required: the ChatGPT session ended.')) ?></p>
+    <?php endif ?>
+    <button type="button" class="action-default" data-role="connect"><span><?= $escaper->escapeHtml(__('Connect with ChatGPT')) ?></span></button>
+    <div data-role="finish" style="margin-top:10px">
+        <label for="smc-ai-chatgpt-url"><?= $escaper->escapeHtml(__('Return address')) ?></label>
+        <input type="text" id="smc-ai-chatgpt-url" class="input-text" autocomplete="off" placeholder="http://127.0.0.1:1455/auth/callback?code=…"/>
+        <button type="button" class="action-default" data-role="complete" style="margin-top:6px"><span><?= $escaper->escapeHtml(__('Finish')) ?></span></button>
+    </div>
+    <p class="note"><span><?= $escaper->escapeHtml(__('Needs a ChatGPT Plus, Pro or Go plan. After you sign in, OpenAI sends the tab to an address starting with http://127.0.0.1:1455 that does not load. That is expected: copy that address from the address bar, paste it above and click Finish.')) ?></span></p>
+<?php endif ?>
+    <p data-role="msg" class="message" style="display:none"></p>
+</div>
+<?php
+$js = 'document.addEventListener("DOMContentLoaded", function () {'
+    . 'var box = document.getElementById("smc-ai-chatgpt"), msg = box.querySelector("[data-role=msg]");'
+    . 'function post(url, fields) { var body = new FormData(); body.append("form_key", window.FORM_KEY);'
+    . ' Object.keys(fields).forEach(function (k) { body.append(k, fields[k]); });'
+    . ' return fetch(url, {method: "POST", body: body, credentials: "same-origin"}).then(function (r) { return r.json(); }); }'
+    . 'function say(text) { msg.textContent = text; msg.style.display = ""; }'
+    . 'function on(role, fn) { var b = box.querySelector("[data-role=" + role + "]"); if (b) { b.addEventListener("click", fn); } }'
+    . 'var failed = ' . json_encode((string)__('The request could not be sent.')) . ';'
+    // The tab opens on the click itself (a tab opened after the request would be blocked as a pop-up).
+    . 'on("connect", function () { var tab = window.open("about:blank", "_blank");'
+    . ' post(' . json_encode($block->actionUrl('chatgptStart')) . ', {}).then(function (d) {'
+    . '  if (!d || !d.url) { if (tab) { tab.close(); } say(failed); return; }'
+    . '  if (tab) { tab.opener = null; tab.location.href = d.url; } else { window.location.href = d.url; } })'
+    . ' .catch(function () { if (tab) { tab.close(); } say(failed); }); });'
+    . 'on("complete", function () { var input = document.getElementById("smc-ai-chatgpt-url");'
+    . ' post(' . json_encode($block->actionUrl('chatgptComplete')) . ', {url: input.value}).then(function (d) {'
+    . '  input.value = ""; if (d.ok) { window.location.reload(); } else { say(d.message); } })'
+    . ' .catch(function () { say(failed); }); });'
+    . 'on("disconnect", function () { if (!window.confirm(' . json_encode((string)__('Disconnect the ChatGPT account?')) . ')) { return; }'
+    . ' post(' . json_encode($block->actionUrl('chatgptDisconnect')) . ', {}).then(function (d) { if (d.ok) { window.location.reload(); } else { say(d.message); } })'
+    . ' .catch(function () { say(failed); }); });'
+    . '});';
+?>
+<?= /* @noEscape */ $secureRenderer->renderTag('script', [], $js, false) ?>

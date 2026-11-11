@@ -264,3 +264,112 @@ View as only shows the pages: nothing can be changed. Go back to your account to
 Roles and what they see,Rollen und was sie sehen
 "Every module and page has its own switch in `System > Permissions > User Roles > (role) > Role Resources`. A limited role sees exactly what is ticked there: a page without a tick stays hidden, also for a module installed later, and a section or tab with no page left disappears from the menu.","Jedes Modul und jede Seite hat ein eigenes Häkchen unter `System > Permissions > User Roles > (Rolle) > Role Resources`. Eine eingeschränkte Rolle sieht genau das, was dort angehakt ist: Eine Seite ohne Häkchen bleibt verborgen, auch bei später installierten Modulen, und ein Abschnitt oder Tab ohne Seite verschwindet aus dem Menü."
 "`SMCstylus Tools > SMCstylus Modules > View as a Role` shows the admin as a chosen role, with a red bar and a way back. Saving, deleting and sending are refused meanwhile, and the Administrators keep their access: only your session changes, and it ends when you log out.","`SMCstylus Tools > SMCstylus Modules > Als Rolle ansehen` zeigt das Admin als gewählte Rolle, mit einer roten Leiste und einem Rückweg. Speichern, Löschen und Senden werden währenddessen abgelehnt, Administratoren behalten ihren Zugriff: Nur Ihre Sitzung ändert sich, und dies endet beim Abmelden."
+AI Calls,KI-Aufrufe
+The account could not be disconnected (%1).,Das Konto konnte nicht getrennt werden (%1).
+Unknown provider.,Unbekannter Anbieter.
+The sign-in could not be completed (%1). Start again.,Die Anmeldung konnte nicht abgeschlossen werden (%1). Bitte neu beginnen.
+Time,Zeit
+Provider,Anbieter
+Model,Modell
+Tokens In,Tokens ein
+Tokens Out,Tokens aus
+Duration (ms),Dauer (ms)
+Status,Status
+Error,Fehler
+Connected as %1,Verbunden als %1
+ChatGPT account,ChatGPT-Konto
+Disconnect,Trennen
+Reconnection required: the ChatGPT session ended.,Neuverbindung erforderlich: Die ChatGPT-Sitzung ist beendet.
+Connect with ChatGPT,Mit ChatGPT verbinden
+Return address,Rücksprungadresse
+Finish,Abschließen
+"Needs a ChatGPT Plus, Pro or Go plan. After you sign in, OpenAI sends the tab to an address starting with http://127.0.0.1:1455 that does not load. That is expected: copy that address from the address bar, paste it above and click Finish.","Erfordert ein ChatGPT-Plus-, -Pro- oder -Go-Abo. Nach der Anmeldung leitet OpenAI den Tab auf eine Adresse weiter, die mit http://127.0.0.1:1455 beginnt und nicht lädt. Das ist normal: Kopieren Sie diese Adresse aus der Adressleiste, fügen Sie sie oben ein und klicken Sie auf Abschließen."
+The request could not be sent.,Die Anfrage konnte nicht gesendet werden.
+Disconnect the ChatGPT account?,ChatGPT-Konto trennen?
+Reload models,Modelle neu laden
+Uses the saved settings. Save first after changing the key or URL.,Verwendet die gespeicherten Einstellungen. Nach einer Änderung von Schlüssel oder URL zuerst speichern.
+Checking…,Prüfung läuft…
+Connected,Verbunden
+models,Modelle
+Not connected,Nicht verbunden
+The check could not be run.,Die Prüfung konnte nicht ausgeführt werden.
+AI Connectors,KI-Konnektoren
+Connect AI providers for SMCstylus modules. Off until you switch it on. Provider and module sections below are added by Plugin\Config\AiFields.,"Verbinden Sie KI-Anbieter für SMCstylus-Module. Aus, bis Sie es einschalten. Die Anbieter- und Modulbereiche unten fügt Plugin\Config\AiFields hinzu."
+AI Enabled,KI aktiviert
+No: no module can call an AI provider.,Nein: Kein Modul kann einen KI-Anbieter aufrufen.
+Default Provider,Standardanbieter
+"Used by modules that ask for ""the default AI"". Only providers switched on below are listed (save first).","Wird von Modulen verwendet, die „die Standard-KI“ anfordern. Nur unten eingeschaltete Anbieter erscheinen (zuerst speichern)."
+Log Every AI Call,Jeden KI-Aufruf protokollieren
+No: only failed calls are logged. Keys and prompts are never logged.,Nein: Nur fehlgeschlagene Aufrufe werden protokolliert. Schlüssel und Prompts werden nie protokolliert.
+-- None --,-- Keiner --
+API key,API-Schlüssel
+ChatGPT subscription,ChatGPT-Abo
+The AI provider could not be reached: %1,Der KI-Anbieter ist nicht erreichbar: %1
+The AI provider answered HTTP %1: %2,Der KI-Anbieter antwortete mit HTTP %1: %2
+The AI provider answered with something that is not JSON.,"Der KI-Anbieter antwortete mit etwas, das kein JSON ist."
+The AI provider answered without a text.,Der KI-Anbieter antwortete ohne Text.
+Cloudflare needs the Account ID.,Cloudflare benötigt die Account-ID.
+ChatGPT sign-in answered: %1,Die ChatGPT-Anmeldung antwortete: %1
+The ChatGPT session ended. Connect with ChatGPT again in the AI settings.,Die ChatGPT-Sitzung ist beendet. Verbinden Sie sich in den KI-Einstellungen erneut mit ChatGPT.
+ChatGPT is not connected. Connect with ChatGPT in the AI settings.,ChatGPT ist nicht verbunden. Verbinden Sie sich in den KI-Einstellungen mit ChatGPT.
+The ChatGPT token is being refreshed. Try again in a moment.,Das ChatGPT-Token wird erneuert. Versuchen Sie es gleich noch einmal.
+ChatGPT sign-in answered without a token.,Die ChatGPT-Anmeldung antwortete ohne Token.
+The ChatGPT signing keys could not be read. Try again.,Die ChatGPT-Signaturschlüssel konnten nicht gelesen werden. Bitte erneut versuchen.
+The ChatGPT sign-in could not be verified (%1). Start again.,Die ChatGPT-Anmeldung konnte nicht verifiziert werden (%1). Bitte neu beginnen.
+No sign-in in progress. Click Connect with ChatGPT and start again.,Keine Anmeldung läuft. Klicken Sie auf Mit ChatGPT verbinden und beginnen Sie neu.
+Paste the whole address of the page OpenAI sent you to. It starts with %1,"Fügen Sie die vollständige Adresse der Seite ein, auf die OpenAI Sie weitergeleitet hat. Sie beginnt mit %1"
+This address belongs to another sign-in attempt. Start again.,Diese Adresse gehört zu einem anderen Anmeldeversuch. Bitte neu beginnen.
+The sign-in was not completed: %1,Die Anmeldung wurde nicht abgeschlossen: %1
+The address has no authorization code. Start again.,Die Adresse enthält keinen Autorisierungscode. Bitte neu beginnen.
+ChatGPT sign-in answered without a token. Start again.,Die ChatGPT-Anmeldung antwortete ohne Token. Bitte neu beginnen.
+"This account has no ChatGPT Plus, Pro or Go plan.","Dieses Konto hat kein ChatGPT-Plus-, -Pro- oder -Go-Abo."
+"Unknown AI provider ""%1"".",Unbekannter KI-Anbieter „%1“.
+API key missing,API-Schlüssel fehlt
+"Last check failed: %1","Letzte Prüfung fehlgeschlagen: %1"
+No AI provider is configured.,Es ist kein KI-Anbieter konfiguriert.
+"The AI provider ""%1"" is switched off.",Der KI-Anbieter „%1“ ist ausgeschaltet.
+"The AI provider ""%1"" is not connected.",Der KI-Anbieter „%1“ ist nicht verbunden.
+"No AI model is selected for ""%1"".",Für „%1“ ist kein KI-Modell ausgewählt.
+"The model ""%1"" is not offered by ""%2"".",Das Modell „%1“ wird von „%2“ nicht angeboten.
+"The API key of ""%1"" is missing.",Der API-Schlüssel von „%1“ fehlt.
+AI connectors are switched off.,Die KI-Konnektoren sind ausgeschaltet.
+"The module ""%1"" may not use the AI connectors.",Das Modul „%1“ darf die KI-Konnektoren nicht verwenden.
+"Unknown AI driver ""%1"".",Unbekannter KI-Treiber „%1“.
+AI connectors,KI-Konnektoren
+"Main Core can connect AI providers once, so that SMCstylus modules can ask for a text answer without knowing anything about providers. Nothing uses it yet and it is off until you switch it on in `Stores > Configuration > SMCstylus > Main Core > AI Connectors` (default scope only). Only administrators with full access see these settings and the AI Calls page.","Main Core kann KI-Anbieter einmal verbinden, damit SMCstylus-Module eine Textantwort anfordern können, ohne etwas über Anbieter zu wissen. Noch nutzt es nichts, und es ist aus, bis Sie es unter `Stores > Configuration > SMCstylus > Main Core > AI Connectors` einschalten (nur Standardbereich). Nur Administratoren mit Vollzugriff sehen diese Einstellungen und die Seite KI-Aufrufe."
+"Set **AI Enabled** to Yes, open the section of a provider, switch it on, enter its key (or URL, or Account ID) and save. The keys are stored encrypted.","Stellen Sie **KI aktiviert** auf Ja, öffnen Sie den Bereich eines Anbieters, schalten Sie ihn ein, geben Sie Schlüssel (oder URL bzw. Account-ID) ein und speichern Sie. Die Schlüssel werden verschlüsselt gespeichert."
+"The section shows **Connected** or **Not connected** with the reason, and the models found. Use **Reload models** to refresh the list; it is also refreshed on save.",Der Bereich zeigt **Verbunden** oder **Nicht verbunden** mit dem Grund sowie die gefundenen Modelle. **Modelle neu laden** aktualisiert die Liste; sie wird auch beim Speichern aktualisiert.
+"Choose the **Default Provider** and, in each provider, its **Default Model**.",Wählen Sie den **Standardanbieter** und bei jedem Anbieter das **Standardmodell**.
+Under **Modules Allowed To Use AI** switch on every module that may use AI. Only SMCstylus modules that declare AI use are listed there; the section stays hidden until one does. A module that is not switched on is refused.,"Schalten Sie unter **Module, die KI verwenden dürfen** jedes Modul ein, das KI verwenden darf. Dort erscheinen nur SMCstylus-Module, die die Nutzung von KI deklarieren; der Abschnitt bleibt verborgen, bis eines das tut. Ein nicht eingeschaltetes Modul wird abgewiesen."
+"Providers: OpenAI, Anthropic Claude (API key only), Google Gemini, DeepSeek, Mistral, xAI Grok, OpenRouter, Kilo Code, OpenCode, MiniMax, NVIDIA NIM, Cloudflare Workers AI (token and Account ID), Vercel AI Gateway, Xiaomi MiMo, Ollama and llama.cpp (server URL; the Magento server must be able to reach it). Every base URL can be changed.","Anbieter: OpenAI, Anthropic Claude (nur API-Schlüssel), Google Gemini, DeepSeek, Mistral, xAI Grok, OpenRouter, Kilo Code, OpenCode, MiniMax, NVIDIA NIM, Cloudflare Workers AI (Token und Account-ID), Vercel AI Gateway, Xiaomi MiMo, Ollama und llama.cpp (Server-URL; der Magento-Server muss ihn erreichen können). Jede Basis-URL kann geändert werden."
+OpenAI with a ChatGPT subscription,OpenAI mit ChatGPT-Abo
+"In the OpenAI section choose the method **ChatGPT subscription** (Plus, Pro or Go) instead of an API key, then:","Wählen Sie im OpenAI-Bereich die Methode **ChatGPT-Abo** (Plus, Pro oder Go) statt eines API-Schlüssels und dann:"
+Press **Connect with ChatGPT**; the OpenAI page opens in a new tab.,Klicken Sie auf **Mit ChatGPT verbinden**; die OpenAI-Seite öffnet sich in einem neuen Tab.
+Log in and allow access.,Melden Sie sich an und erlauben Sie den Zugriff.
+The browser then lands on a page at `127.0.0.1:1455` that does not load. This is normal.,"Der Browser landet dann auf einer Seite unter `127.0.0.1:1455`, die nicht lädt. Das ist normal."
+"Copy the whole address of that page from the address bar, paste it into **Return address** and press **Finish**.","Kopieren Sie die vollständige Adresse dieser Seite aus der Adressleiste, fügen Sie sie in **Rücksprungadresse** ein und klicken Sie auf **Abschließen**."
+"The connected account is shown with a **Disconnect** button. If OpenAI refuses the renewal, the state becomes ""Reconnect needed"": connect again.","Das verbundene Konto erscheint mit einer Schaltfläche **Trennen**. Verweigert OpenAI die Erneuerung, wechselt der Status auf „Neuverbindung erforderlich“: Verbinden Sie sich erneut."
+Free models only,Nur kostenlose Modelle
+OpenRouter and Kilo Code have **Free Models Only**. It is only a display filter: the model lists show just the free models. It does not block a call: a module that asks for a model that is not free gets it.,"OpenRouter und Kilo Code haben **Nur kostenlose Modelle**. Das ist nur ein Anzeigefilter: Die Modelllisten zeigen nur kostenlose Modelle. Ein Aufruf wird nicht blockiert: Ein Modul, das ein nicht kostenloses Modell anfordert, erhält es."
+AI Calls and the log,KI-Aufrufe und Protokoll
+"Every call, successful or not, is a row in `SMCstylus Tools > About > AI Calls` (module, provider, model, tokens, duration, status), with filters and totals. Prompts, answers and keys are never stored. Errors are written to `var/log/smcstylus_main_core_ai.log`, and with **Log Every AI Call** also the successful calls; the file rotates at 5 MB. Rows and log files older than 90 days are deleted every day.","Jeder Aufruf, ob erfolgreich oder nicht, ist eine Zeile unter `SMCstylus Tools > About > AI Calls` (Modul, Anbieter, Modell, Tokens, Dauer, Status) mit Filtern und Summen. Prompts, Antworten und Schlüssel werden nie gespeichert. Fehler werden in `var/log/smcstylus_main_core_ai.log` geschrieben, mit **Jeden KI-Aufruf protokollieren** auch erfolgreiche Aufrufe; die Datei rotiert bei 5 MB. Zeilen und Logdateien, die älter als 90 Tage sind, werden täglich gelöscht."
+For module developers,Für Modulentwickler
+"Inject `SMCstylus\MainCore\Model\Ai\AiService`. It returns the text or throws one `AiException` with a readable message; `isAvailable()`, `listProviders()` and `listModels()` let a module hide its AI button when nothing is connected.","Injizieren Sie `SMCstylus\MainCore\Model\Ai\AiService`. Es liefert den Text oder wirft eine `AiException` mit lesbarer Meldung; mit `isAvailable()`, `listProviders()` und `listModels()` kann ein Modul seine KI-Schaltfläche ausblenden, wenn nichts verbunden ist."
+"The caller must be an installed SMCstylus module whose composer.json declares `""extra"": {""smcstylus"": {""ai"": true}}` (missing or false means no) and that is switched on under Modules Allowed To Use AI, or the call is refused. This is a safeguard against use by mistake, not a security barrier.","Der Aufrufer muss ein installiertes SMCstylus-Modul sein, dessen composer.json `""extra"": {""smcstylus"": {""ai"": true}}` deklariert (fehlend oder false bedeutet nein) und das unter „Module, die KI verwenden dürfen“ eingeschaltet ist, sonst wird der Aufruf abgewiesen. Das schützt vor versehentlicher Nutzung, ist aber keine Sicherheitsbarriere."
+Not checked yet. Save the settings or reload the models.,Noch nicht geprüft. Speichern Sie die Einstellungen oder laden Sie die Modelle neu.
+Connected · %1 models · checked %2,Verbunden · %1 Modelle · geprüft %2
+Not connected: %1 (checked %2),Nicht verbunden: %1 (geprüft %2)
+-- Not set --,-- Nicht gesetzt --
+Enabled,Aktiviert
+Sign In With,Anmelden mit
+API Key,API-Schlüssel
+Base URL,Basis-URL
+Default: %1,Standard: %1
+Account ID,Account-ID
+ChatGPT Account,ChatGPT-Konto
+Free Models Only,Nur kostenlose Modelle
+Default Model,Standardmodell
+Modules Allowed To Use AI,"Module, die KI verwenden dürfen"
+"Only SMCstylus modules that use AI are listed. No: the module cannot send AI requests.","Nur SMCstylus-Module, die KI verwenden, werden aufgeführt. Nein: Das Modul kann keine KI-Anfragen senden."
+SMCstylus Main Core - About,SMCstylus Main Core - Über
+About Page,Über-Seite

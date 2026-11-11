@@ -4,9 +4,9 @@
     "module": "SMCstylus_MainCore",
     "slug": "main-core",
     "title": "Main Core",
-    "version": "1.24.0",
+    "version": "1.26.1",
     "license": "MIT",
-    "release_date": "2026-11-05",
+    "release_date": "2026-11-11",
     "magento": {
       "min": "2.4.5",
       "maxTested": "2.4.6-p15",
@@ -1275,5 +1275,42 @@
       "pgp_signature": null
     },
     "description": "A carousel and product gallery for the storefront: product gallery, album pages, related and up-sell products, home page and blog carousels, every use behind its own switch."
+  },
+  {
+    "vendor": "SMCstylus",
+    "module": "SMCstylus_SeoLite",
+    "slug": "seo-lite",
+    "title": "SEO Lite",
+    "version": "1.0.1",
+    "license": "MIT",
+    "release_date": "2026-11-11",
+    "magento": {
+      "min": "2.4.6",
+      "maxTested": "2.4.6-p15",
+      "edition": [
+        "CE",
+        "EE"
+      ]
+    },
+    "php": {
+      "min": "8.1",
+      "maxTested": "8.2"
+    },
+    "requires": [
+      "SMCstylus_MainCore>=1.26.0"
+    ],
+    "urls": {
+      "repository": "https://github.com/smcstylus/magento2-seo-lite",
+      "docs": "https://github.com/smcstylus/magento2-seo-lite#readme",
+      "changelog": "https://github.com/smcstylus/magento2-seo-lite/blob/main/CHANGELOG.md"
+    },
+    "assets": {
+      "icon_class": "ri-search-eye-line"
+    },
+    "security": {
+      "checksum_sha256": null,
+      "pgp_signature": null
+    },
+    "description": "One SEO panel for products, categories, CMS pages and Blog entries, with robots, canonical, hreflang, Open Graph and schema on the storefront, AI suggestions and an SEO audit."
   }
 ]

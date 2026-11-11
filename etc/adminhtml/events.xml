@@ -3,4 +3,7 @@
     <event name="controller_action_predispatch">
         <observer name="smcstylus_maincore_view_as_read_only" instance="SMCstylus\MainCore\Observer\ViewAsReadOnly"/>
     </event>
+    <event name="admin_system_config_changed_section_smc_main_core">
+        <observer name="smcstylus_maincore_ai_config_saved" instance="SMCstylus\MainCore\Observer\AiConfigSaved"/>
+    </event>
 </config>

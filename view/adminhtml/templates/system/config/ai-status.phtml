@@ -1,0 +1,37 @@
+<?php
+/**
+ * SMCstylus_MainCore – AI provider status row with the Reload models button.
+ *
+ * @var \SMCstylus\MainCore\Block\Adminhtml\System\Config\AiStatus $block
+ * @var \Magento\Framework\Escaper $escaper
+ * @var \Magento\Framework\View\Helper\SecureHtmlRenderer $secureRenderer
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-main-core
+ */
+$id = 'smc-ai-status-' . $block->getData('provider');
+$state = $block->state();
+?>
+<div id="<?= $escaper->escapeHtmlAttr($id) ?>">
+    <span data-role="text" style="<?= $state['connected'] ? 'color:#2e7d32' : '' ?>"><?= $escaper->escapeHtml($block->text()) ?></span>
+    <button type="button" class="action-default" data-role="reload" style="margin-left:12px"><span><?= $escaper->escapeHtml(__('Reload models')) ?></span></button>
+    <p class="note"><span><?= $escaper->escapeHtml(__('Uses the saved settings. Save first after changing the key or URL.')) ?></span></p>
+</div>
+<?php
+$js = 'document.addEventListener("DOMContentLoaded", function () {'
+    . 'var box = document.getElementById(' . json_encode($id) . '), btn = box.querySelector("[data-role=reload]"),'
+    . ' txt = box.querySelector("[data-role=text]");'
+    . 'btn.addEventListener("click", function () {'
+    . ' var body = new FormData(); body.append("form_key", window.FORM_KEY); body.append("provider", ' . json_encode($block->getData('provider')) . ');'
+    . ' btn.disabled = true; txt.textContent = ' . json_encode((string)__('Checking…')) . ';'
+    . ' fetch(' . json_encode($block->refreshUrl()) . ', {method: "POST", body: body, credentials: "same-origin"})'
+    . '.then(function (r) { return r.json(); })'
+    . '.then(function (d) { txt.textContent = d.connected ? ' . json_encode((string)__('Connected')) . ' + " · " + d.models_count + " " + ' . json_encode((string)__('models')) . ' : ' . json_encode((string)__('Not connected')) . ' + ": " + d.reason; txt.style.color = d.connected ? "#2e7d32" : ""; })'
+    . '.catch(function () { txt.textContent = ' . json_encode((string)__('The check could not be run.')) . '; })'
+    . '.then(function () { btn.disabled = false; });'
+    . '});'
+    . '});';
+?>
+<?= /* @noEscape */ $secureRenderer->renderTag('script', [], $js, false) ?>

@@ -19,6 +19,13 @@
         <plugin name="smcstylus_maincore_exact_rules" type="SMCstylus\MainCore\Plugin\Acl\ExactSmcRules"/>
     </type>
 
+    <!-- Optional constructor arguments are not auto-injected; the AI log level reads the setting through a proxy -->
+    <type name="SMCstylus\MainCore\Logger\LoggerManager">
+        <arguments>
+            <argument name="aiSettings" xsi:type="object">SMCstylus\MainCore\Model\Ai\Settings\Proxy</argument>
+        </arguments>
+    </type>
+
     <!-- Console Commands -->
     <type name="Magento\Framework\Console\CommandList">
         <arguments>
@@ -50,6 +57,13 @@
     <!-- One "Show in Magento's menus" switch per module placement; global, so config:set knows the fields too -->
     <type name="Magento\Config\Model\Config\Structure\Data">
         <plugin name="smcstylus_maincore_native_menu_fields" type="SMCstylus\MainCore\Plugin\Config\NativeMenuFields"/>
+        <plugin name="smcstylus_maincore_ai_fields" type="SMCstylus\MainCore\Plugin\Config\AiFields"/>
+    </type>
+    <type name="Magento\Config\Model\Config\Structure\Element\Group">
+        <plugin name="smcstylus_maincore_ai_group_visibility" type="SMCstylus\MainCore\Plugin\Config\AiGroupVisibility"/>
+    </type>
+    <type name="Magento\Config\Model\Config">
+        <plugin name="smcstylus_maincore_ai_save_guard" type="SMCstylus\MainCore\Plugin\Config\AiSaveGuard"/>
     </type>
 
     <!-- Coupon guard: a code that gives nothing is refused; inside other modules' around plugins (sortOrder) -->
@@ -67,5 +81,13 @@
     <!-- Order, invoice and credit memo totals (storefront, emails, admin): no coupon code next to shipping -->
     <type name="Magento\Sales\Block\Order\Totals">
         <plugin name="smcstylus_maincore_plain_shipping_label" type="SMCstylus\MainCore\Plugin\Sales\PlainShippingLabel"/>
+    </type>
+    <!-- Grid data source: global, never in adminhtml/di.xml (compiled, an area array replaces the global one) -->
+    <type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+        <arguments>
+            <argument name="collections" xsi:type="array">
+                <item name="smcmaincore_ai_call_listing_data_source" xsi:type="string">SMCstylus\MainCore\Ui\DataProvider\AiCallSearchResult</item>
+            </argument>
+        </arguments>
     </type>
 </config>

@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_MainCore – Database Schema.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-main-core
+ */
+-->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="smcstylus_maincore_ai_call" resource="default" engine="innodb" comment="SMCstylus Main Core - AI calls">
+        <column xsi:type="int" name="call_id" unsigned="true" nullable="false" identity="true" comment="Call ID"/>
+        <column xsi:type="timestamp" name="created_at" nullable="false" default="CURRENT_TIMESTAMP" comment="Created (UTC)"/>
+        <column xsi:type="varchar" name="caller" length="64" nullable="false" comment="Calling module"/>
+        <column xsi:type="varchar" name="provider" length="32" nullable="false" comment="Provider code"/>
+        <column xsi:type="varchar" name="model" length="191" nullable="false" comment="Model id"/>
+        <column xsi:type="int" name="tokens_in" unsigned="true" nullable="true" comment="Prompt tokens"/>
+        <column xsi:type="int" name="tokens_out" unsigned="true" nullable="true" comment="Answer tokens"/>
+        <column xsi:type="int" name="duration_ms" unsigned="true" nullable="false" comment="Duration"/>
+        <column xsi:type="varchar" name="status" length="32" nullable="false" comment="ok or the error code"/>
+        <column xsi:type="varchar" name="error" length="500" nullable="true" comment="Short error message"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="call_id"/>
+        </constraint>
+        <index referenceId="SMCSTYLUS_MAINCORE_AI_CALL_CREATED_AT" indexType="btree">
+            <column name="created_at"/>
+        </index>
+        <index referenceId="SMCSTYLUS_MAINCORE_AI_CALL_CALLER" indexType="btree">
+            <column name="caller"/>
+        </index>
+        <index referenceId="SMCSTYLUS_MAINCORE_AI_CALL_PROVIDER" indexType="btree">
+            <column name="provider"/>
+        </index>
+    </table>
+</schema>

@@ -1,0 +1,115 @@
+<?php
+/**
+ * SMCstylus_MainCore – OpenAI-compatible chat driver (also the base of the gateways).
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-main-core
+ */
+
+declare(strict_types=1);
+
+namespace SMCstylus\MainCore\Model\Ai\Driver;
+
+use Magento\Store\Model\StoreManagerInterface;
+use SMCstylus\MainCore\Helper\Http;
+use SMCstylus\MainCore\Model\Ai\AiException;
+
+class OpenAiCompatible extends AbstractDriver
+{
+    /** Gateways that take OpenRouter's `reasoning` request object; every other provider never gets it. */
+    private const REASONING_PROVIDERS = ['openrouter', 'kilocode'];
+
+    public function __construct(Http $http, protected readonly StoreManagerInterface $storeManager)
+    {
+        parent::__construct($http);
+    }
+
+    public function listModels(string $provider, string $baseUrl, array $auth): array
+    {
+        $resp = $this->call('GET', $baseUrl . '/models', null, $this->headers($provider, $auth), self::LIST_TIMEOUT);
+        return $this->parseModels($this->decode($resp['body']));
+    }
+
+    public function generate(
+        string $provider,
+        string $baseUrl,
+        array $auth,
+        string $model,
+        string $prompt,
+        array $options
+    ): array {
+        $messages = [];
+        if (($options['system'] ?? '') !== '') {
+            $messages[] = ['role' => 'system', 'content' => $options['system']];
+        }
+        $messages[] = ['role' => 'user', 'content' => $prompt];
+        $payload = ['model' => $model, 'messages' => $messages];
+        if (isset($options['temperature'])) {
+            $payload['temperature'] = $options['temperature'];
+        }
+        if (isset($options['max_tokens'])) {
+            $payload['max_tokens'] = $options['max_tokens'];
+        }
+        // options['reasoning']: off | low | default (nothing sent).
+        if (in_array($provider, self::REASONING_PROVIDERS, true)) {
+            $reasoning = ['off' => ['enabled' => false], 'low' => ['effort' => 'low']][is_string($options['reasoning'] ?? null) ? $options['reasoning'] : ''] ?? null;
+            if ($reasoning !== null) {
+                $payload['reasoning'] = $reasoning;
+            }
+        }
+        $resp = $this->call(
+            'POST',
+            $baseUrl . '/chat/completions',
+            $this->encode($payload),
+            $this->headers($provider, $auth),
+            self::GENERATE_TIMEOUT
+        );
+        $data = $this->decode($resp['body']);
+        $text = $data['choices'][0]['message']['content'] ?? null;
+        if (!is_string($text)) {
+            throw new AiException('bad_response', __('The AI provider answered without a text.'));
+        }
+        return [
+            'text' => $text,
+            'tokens_in' => $this->intOrNull($data['usage']['prompt_tokens'] ?? null),
+            'tokens_out' => $this->intOrNull($data['usage']['completion_tokens'] ?? null),
+        ];
+    }
+
+    /** @return array<string,string> */
+    protected function headers(string $provider, array $auth): array
+    {
+        $h = $this->bearer($auth);
+        if ($provider === 'openrouter') {
+            $h['HTTP-Referer'] = (string)$this->storeManager->getStore()->getBaseUrl();
+            $h['X-Title'] = 'SMCstylus';
+        }
+        return $h;
+    }
+
+    /** @return list<array{id:string,label:string,free:bool}> */
+    protected function parseModels(array $data): array
+    {
+        $out = [];
+        foreach ((array)($data['data'] ?? []) as $m) {
+            if (!is_array($m) || !is_string($m['id'] ?? null) || $m['id'] === '') {
+                continue;
+            }
+            $out[] = ['id' => $m['id'], 'label' => (string)($m['name'] ?? $m['id']), 'free' => $this->isFree($m)];
+        }
+        return $out;
+    }
+
+    private function isFree(array $m): bool
+    {
+        if (str_ends_with((string)$m['id'], ':free')) {
+            return true;
+        }
+        $p = $m['pricing'] ?? null;
+        return is_array($p) && isset($p['prompt'], $p['completion'])
+            && is_numeric($p['prompt']) && is_numeric($p['completion'])
+            && (float)$p['prompt'] === 0.0 && (float)$p['completion'] === 0.0;
+    }
+}

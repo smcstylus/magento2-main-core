@@ -43,7 +43,7 @@ class Http
     private const DEFAULT_BACKOFF_MS = 200;
 
     /** Module UA token. */
-    private const UA_TOKEN = 'SMCstylus-MainCore/1.24.0';
+    private const UA_TOKEN = 'SMCstylus-MainCore/1.26.1';
 
     private Curl $curl;
     private JsonHelper $json;
@@ -235,10 +235,11 @@ class Http
         $this->curl->setTimeout(max(1, $timeout));
         // Replaces every option left by the previous request (a PATCH/PUT verb, a body);
         // the client has no setConnectTimeout(), so the connect timeout goes in as an option.
-        $this->curl->setOptions([CURLOPT_CONNECTTIMEOUT => self::DEFAULT_CONNECT_TIMEOUT]);
-
-        // Accept gzip/deflate if server supports
-        $this->curl->addHeader('Accept-Encoding', 'gzip, deflate');
+        // CURLOPT_ENCODING '' lets curl offer every encoding it supports and decode the body.
+        $this->curl->setOptions([
+            CURLOPT_CONNECTTIMEOUT => self::DEFAULT_CONNECT_TIMEOUT,
+            CURLOPT_ENCODING       => '',
+        ]);
 
         // UA
         $this->curl->addHeader('User-Agent', $this->baseUserAgent);
@@ -260,7 +261,9 @@ class Http
     /**
      * Normalize response headers to "Name" => "value" map.
      *
-     * @param array<int|string,string> $headers
+     * Repeated headers (e.g. Set-Cookie) arrive from Magento's Curl as arrays and are joined.
+     *
+     * @param array<int|string,string|string[]> $headers
      * @return array<string,string>
      */
     private function normalizeHeaders(array $headers): array
@@ -277,7 +280,7 @@ class Http
                 }
                 continue;
             }
-            $out[$this->normalizeHeaderName((string)$k)] = (string)$v;
+            $out[$this->normalizeHeaderName((string)$k)] = is_array($v) ? implode(', ', $v) : (string)$v;
         }
         return $out;
     }

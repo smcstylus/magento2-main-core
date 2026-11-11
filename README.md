@@ -130,6 +130,28 @@ them unattended. Use `Runner`, `ManagedBinary` and `BoundedRun` from cron or the
 | `Db\LikeEscape` | `contains($q)`: escapes `%`, `_` and `\` in a search text for a safe SQL `LIKE`. Pairs with the admin autocomplete widget (`SMCstylus_MainCore/js/autocomplete`). |
 | `Logger\LoggerManager::once()` | `once($channel, $level, $key, $message)` logs once per key and per process (at most 50 keys per channel), so a loop over many bad records cannot flood a log. |
 
+## AI connectors
+
+Since 1.25.0 MainCore holds one AI connection for every SMCstylus module. It is off until `Stores > Configuration > SMCstylus > Main Core > AI Connectors` has **AI Enabled** = Yes, and only administrators with full access see it. SMCstylus SeoLite is the first module using it.
+
+- **16 providers**, each switched on separately: OpenAI, Anthropic Claude (API key only), Google Gemini, DeepSeek, Mistral, xAI Grok, OpenRouter, Kilo Code, OpenCode, MiniMax, NVIDIA NIM, Cloudflare Workers AI, Vercel AI Gateway, Xiaomi MiMo, Ollama and llama.cpp. Keys are stored encrypted; every base URL can be changed; the state is shown as Connected or Not connected with the reason, with the model list and a Reload models button. Plain Magento HTTP client, no new composer dependency.
+- **ChatGPT sign-in**: OpenAI can use a ChatGPT Plus, Pro or Go subscription instead of an API key. Press Connect, log in, copy the address of the page at `127.0.0.1:1455` (it does not load, which is normal), paste it and press Finish.
+- **Free Models Only** (OpenRouter, Kilo Code) is a display filter for the model lists; it never blocks a call.
+- **Modules Allowed To Use AI**: lists only SMCstylus modules whose `composer.json` declares `"extra": {"smcstylus": {"ai": true}}` (missing or `false` = no AI). A listed module can use AI only when it is switched on there (off by default).
+- **AI Calls** page (`SMCstylus Tools > About`): one row per call (module, provider, model, tokens, duration, status), filters and totals; no prompts or answers. Errors go to the rotated `var/log/smcstylus_main_core_ai.log`; rows and log files older than 90 days are deleted daily.
+
+For module developers:
+
+```php
+$text = $aiService->generateText(
+    caller: 'SMCstylus_X',          // must be switched on under Modules Allowed To Use AI
+    prompt: 'Write a short description of ...',
+    options: ['system' => '...', 'temperature' => 0.7, 'max_tokens' => 800]
+);
+```
+
+It returns the text or throws one `AiException`; `isAvailable()`, `listProviders()` and `listModels()` are there to hide an AI button when nothing is connected. Show users a message of your own module when the call fails: an `AiException` message may contain the provider's error text.
+
 ## XML check
 
 In **developer** mode only, MainCore checks the XML files of every SMCstylus module after a

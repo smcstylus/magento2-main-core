@@ -42,6 +42,7 @@ use Monolog\Handler\StreamHandler;
 use Monolog\Logger;
 use Monolog\Processor\IntrospectionProcessor;
 use Monolog\Processor\PsrLogMessageProcessor;
+use SMCstylus\MainCore\Model\Ai\Settings as AiSettings;
 
 class LoggerManager
 {
@@ -54,6 +55,9 @@ class LoggerManager
     /** Production: warnings and errors only, so faults on a live store are never lost. */
     private const PRODUCTION_LEVEL = Logger::WARNING;
 
+    /** Size at which the AI log is rotated. */
+    private const AI_LOG_MAX_BYTES = 5 * 1024 * 1024;
+
     /** File name prefix used for all SMCstylus logs. */
     private const FILE_PREFIX = 'smcstylus_';
 
@@ -63,6 +67,9 @@ class LoggerManager
     /** @var array<string,Logger> Channel cache */
     private array $channels = [];
 
+    /** Handler of the AI logger, kept so its level can follow the setting on every getAiLogger() call. */
+    private ?SizeRotatingHandler $aiHandler = null;
+
     /** @var array<string,array<string,true>> Keys already logged by once(), per channel */
     private array $onceKeys = [];
 
@@ -70,7 +77,8 @@ class LoggerManager
         private readonly DirectoryList $dirList,
         private readonly FileDriver $file,
         private readonly AppState $appState,
-        private readonly ?AdminSession $adminSession = null
+        private readonly ?AdminSession $adminSession = null,
+        private readonly ?AiSettings $aiSettings = null
     ) {
     }
 
@@ -92,6 +100,20 @@ class LoggerManager
             return $this->channels[$safe];
         }
 
+        $logger = $this->newLogger($safe);
+
+        // The file is opened only when a record reaches the handler's level.
+        $path = $this->getLogPath($safe);
+        $this->ensureLogDir(\dirname($path));
+        $logger->pushHandler(new StreamHandler($path, $level ?? $this->getLevelForMode(), true));
+
+        // Cache and return
+        return $this->channels[$safe] = $logger;
+    }
+
+    /** Logger with the shared processors and no handler. */
+    private function newLogger(string $safe): Logger
+    {
         $logger = new Logger('smc_' . $safe);
 
         // Processors: placeholder interpolation + caller info for warnings+
@@ -130,13 +152,29 @@ class LoggerManager
             return $record;
         });
 
-        // The file is opened only when a record reaches the handler's level.
-        $path = $this->getLogPath($safe);
-        $this->ensureLogDir(\dirname($path));
-        $logger->pushHandler(new StreamHandler($path, $level ?? $this->getLevelForMode(), true));
+        return $logger;
+    }
 
-        // Cache and return
-        return $this->channels[$safe] = $logger;
+    /**
+     * Logger of the AI connectors: var/log/smcstylus_main_core_ai.log, rotated at 5 MB.
+     *
+     * Errors (warning) are always written; successful calls (info) only while the setting
+     * "Log all AI calls" is on, also in production mode. The level is re-read on every call,
+     * so the cached logger never keeps a stale level within one process.
+     */
+    public function getAiLogger(): Logger
+    {
+        $level = $this->aiSettings && $this->aiSettings->logAllCalls() ? Logger::INFO : Logger::WARNING;
+        if (!isset($this->channels['main_core_ai'])) {
+            $logger = $this->newLogger('main_core_ai');
+            $path = $this->getLogPath('main_core_ai');
+            $this->ensureLogDir(\dirname($path));
+            $this->aiHandler = new SizeRotatingHandler($path, self::AI_LOG_MAX_BYTES, $level);
+            $logger->pushHandler($this->aiHandler);
+            $this->channels['main_core_ai'] = $logger;
+        }
+        $this->aiHandler?->setLevel($level);
+        return $this->channels['main_core_ai'];
     }
 
     /**

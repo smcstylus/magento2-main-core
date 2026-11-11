@@ -48,6 +48,9 @@ class ModuleIcon
         'SMCstylus_MainCore::modules' => 'ri-apps-2-line',
         'SMCstylus_MainCore::help' => 'ri-question-line',
         'SMCstylus_MainCore::config' => 'ri-settings-3-line',
+        'SMCstylus_MainCore::view_as' => 'ri-user-shared-line',
+        'SMCstylus_MainCore::ai_log' => 'ri-bar-chart-box-ai-line',
+        'SMCstylus_MainCore::about' => 'ri-information-line',
     ];
 
     public function __construct(private readonly ModuleMeta $moduleMeta)
