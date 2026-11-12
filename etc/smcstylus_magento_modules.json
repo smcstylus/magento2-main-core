@@ -1423,5 +1423,42 @@
       "pgp_signature": null
     },
     "description": "Shows the payment instructions of bank transfer, cash on delivery and other offline methods on the order success page, where Magento leaves them out although the order email and the customer account show them."
+  },
+  {
+    "vendor": "SMCstylus",
+    "module": "SMCstylus_MailManager",
+    "slug": "mail-manager",
+    "title": "Mail Manager",
+    "version": "1.0.1",
+    "license": "MIT",
+    "release_date": "2026-11-12",
+    "magento": {
+      "min": "2.4.6",
+      "maxTested": "2.4.6-p15",
+      "edition": [
+        "CE",
+        "EE"
+      ]
+    },
+    "php": {
+      "min": "8.1",
+      "maxTested": "8.2"
+    },
+    "requires": [
+      "SMCstylus_MainCore>=1.27.0"
+    ],
+    "urls": {
+      "repository": "https://github.com/smcstylus/magento2-mail-manager",
+      "docs": "https://github.com/smcstylus/magento2-mail-manager#readme",
+      "changelog": "https://github.com/smcstylus/magento2-mail-manager/blob/main/CHANGELOG.md"
+    },
+    "assets": {
+      "icon_class": "ri-mail-settings-line"
+    },
+    "security": {
+      "checksum_sha256": null,
+      "pgp_signature": null
+    },
+    "description": "Sends every store email through your SMTP server (password or Microsoft 365 OAuth2), logs each one with its type, recipient, status and exact error, previews and resends it safely, and sends in the background with retries and alerts. Replaces Mageplaza SMTP."
   }
 ]
