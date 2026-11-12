@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Registry: SMCstylus SeoLite 1.1.1.
+
 - Registry: SMCstylus JS Guard 1.0.1.
 
 - Registry: SMCstylus SeoLite 1.1.0.
