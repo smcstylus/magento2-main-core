@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Registry: SMCstylus Address Region Fix 1.0.0 (new, icon `ri-map-pin-line`).
+
 - Registry: SMCstylus SeoLite 1.1.1.
 
 - Registry: SMCstylus JS Guard 1.0.1.

@@ -1349,5 +1349,42 @@
       "pgp_signature": null
     },
     "description": "Correct URL keys for products, categories and CMS pages: every special letter transliterated instead of a dash, -1/-2 for generated keys in use, and a page that repairs existing broken keys with an optional 301 per item."
+  },
+  {
+    "vendor": "SMCstylus",
+    "module": "SMCstylus_AddressRegionFix",
+    "slug": "address-region-fix",
+    "title": "Address Region Fix",
+    "version": "1.0.0",
+    "license": "MIT",
+    "release_date": "2026-11-12",
+    "magento": {
+      "min": "2.4.6",
+      "maxTested": "2.4.6-p15",
+      "edition": [
+        "CE",
+        "EE"
+      ]
+    },
+    "php": {
+      "min": "8.1",
+      "maxTested": "8.2"
+    },
+    "requires": [
+      "SMCstylus_MainCore>=1.27.0"
+    ],
+    "urls": {
+      "repository": "https://github.com/smcstylus/magento2-address-region-fix",
+      "docs": "https://github.com/smcstylus/magento2-address-region-fix#readme",
+      "changelog": "https://github.com/smcstylus/magento2-address-region-fix/blob/main/CHANGELOG.md"
+    },
+    "assets": {
+      "icon_class": "ri-map-pin-line"
+    },
+    "security": {
+      "checksum_sha256": null,
+      "pgp_signature": null
+    },
+    "description": "Keeps the customer address form working on Magento 2.4.6 – 2.4.7 when a save fails for a country without a list of regions, instead of an error page. Steps aside where Magento already has the fix (2.4.8+)."
   }
 ]
