@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Registry: SMCstylus Checkout Success Notice 1.0.2.
+
 - Registry: SMCstylus Checkout Success Notice 1.0.1.
 
 - Registry: SMCstylus Checkout Success Notice 1.0.0 (new, icon `ri-bank-card-line`).
