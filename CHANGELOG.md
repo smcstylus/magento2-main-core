@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Registry: SMCstylus Shop Filters 1.0.0 (new, icon `ri-equalizer-line`).
+
 - Registry: SMCstylus Mail Manager 1.0.2 (new, icon `ri-mail-settings-line`).
 
 - Registry: SMCstylus Checkout Success Notice 1.0.2.
