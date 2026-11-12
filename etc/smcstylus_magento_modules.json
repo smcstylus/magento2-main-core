@@ -1386,5 +1386,42 @@
       "pgp_signature": null
     },
     "description": "Keeps the customer address form working on Magento 2.4.6 – 2.4.7 when a save fails for a country without a list of regions, instead of an error page. Steps aside where Magento already has the fix (2.4.8+)."
+  },
+  {
+    "vendor": "SMCstylus",
+    "module": "SMCstylus_CheckoutSuccessNotice",
+    "slug": "checkout-success-notice",
+    "title": "Checkout Success Notice",
+    "version": "1.0.0",
+    "license": "MIT",
+    "release_date": "2026-11-12",
+    "magento": {
+      "min": "2.4.6",
+      "maxTested": "2.4.6-p15",
+      "edition": [
+        "CE",
+        "EE"
+      ]
+    },
+    "php": {
+      "min": "8.1",
+      "maxTested": "8.2"
+    },
+    "requires": [
+      "SMCstylus_MainCore>=1.27.0"
+    ],
+    "urls": {
+      "repository": "https://github.com/smcstylus/magento2-checkout-success-notice",
+      "docs": "https://github.com/smcstylus/magento2-checkout-success-notice#readme",
+      "changelog": "https://github.com/smcstylus/magento2-checkout-success-notice/blob/main/CHANGELOG.md"
+    },
+    "assets": {
+      "icon_class": "ri-bank-card-line"
+    },
+    "security": {
+      "checksum_sha256": null,
+      "pgp_signature": null
+    },
+    "description": "Shows the payment instructions of bank transfer, cash on delivery and other offline methods on the order success page, where Magento leaves them out although the order email and the customer account show them."
   }
 ]
