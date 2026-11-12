@@ -1429,7 +1429,7 @@
     "module": "SMCstylus_MailManager",
     "slug": "mail-manager",
     "title": "Mail Manager",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "license": "MIT",
     "release_date": "2026-11-12",
     "magento": {

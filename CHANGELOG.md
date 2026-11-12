@@ -2,7 +2,7 @@
 
 ## [Unreleased]
 
-- Registry: SMCstylus Mail Manager 1.0.1 (new, icon `ri-mail-settings-line`).
+- Registry: SMCstylus Mail Manager 1.0.2 (new, icon `ri-mail-settings-line`).
 
 - Registry: SMCstylus Checkout Success Notice 1.0.2.
 
