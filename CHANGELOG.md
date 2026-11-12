@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Registry: SMCstylus SeoLite 1.1.0.
+
 - Registry: SMCstylus Blog 3.53.0.
 
 - Registry: SMCstylus Native CSV Update Fix 2.2.0, SMCstylus URL Key Fix 1.0.0 (new, icon `ri-link-m`).
