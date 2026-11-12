@@ -1318,9 +1318,9 @@
     "module": "SMCstylus_UrlKeyFix",
     "slug": "url-key-fix",
     "title": "URL Key Fix",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "license": "MIT",
-    "release_date": "2026-11-11",
+    "release_date": "2026-11-12",
     "magento": {
       "min": "2.4.6",
       "maxTested": "2.4.6-p15",
