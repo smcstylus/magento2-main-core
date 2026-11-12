@@ -979,9 +979,9 @@
     "module": "SMCstylus_JsGuard",
     "slug": "js-guard",
     "title": "JS Guard",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "license": "MIT",
-    "release_date": "2026-11-01",
+    "release_date": "2026-11-12",
     "magento": {
       "min": "2.4.6-p6",
       "maxTested": "2.4.6-p15",
