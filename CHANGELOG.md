@@ -30,6 +30,19 @@
 
 - Registry: SMCstylus SeoLite 1.2.0 (requires Main Core 1.28.0).
 
+## [1.29.3] - 2026-11-13
+
+### Fixed
+
+- `OptionText`: country names (country of manufacture and other sources that build names from the locale) now follow the target store view. `withStoreLocale()` also switches the locale resolver (`emulate()`/`revert()`, nested-safe, skipped when it already has the locale), and runs the block with the target store as the current store, so source models that cache options per current store read and save under the target store's key, never the caller's.
+- `OptionText`: a bare CLI script (no translate area loaded, placeholder phrase renderer) no longer reloads the translator for nothing; the resolver and store switch still apply.
+- `OptionText` docs: DB translations are read for `store_id IN (0, current store)` (the target store while switched), not only store 0; the edge case inside a store emulation of another store with the same locale is documented.
+
+### Changed
+
+- The HTTP client's User-Agent carries 1.29.3; the version assertions in `check-alert-mailer.php` and `check-static-asset.php` follow. `check-option-text.php` covers country of manufacture (fr store, bare CLI and switched, nested, emulated) and the options cache keys.
+- Registry: SMCstylus Main Core 1.29.3.
+
 ## [1.29.2] - 2026-11-13
 
 ### Added
