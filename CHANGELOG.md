@@ -2,29 +2,56 @@
 
 ## [Unreleased]
 
-- Registry: SMCstylus Shop Filters 1.0.0 (new, icon `ri-equalizer-line`).
-
-- Registry: SMCstylus Mail Manager 1.0.2 (new, icon `ri-mail-settings-line`).
-
-- Registry: SMCstylus Checkout Success Notice 1.0.2.
-
-- Registry: SMCstylus Checkout Success Notice 1.0.1.
-
-- Registry: SMCstylus Checkout Success Notice 1.0.0 (new, icon `ri-bank-card-line`).
-
-- Registry: SMCstylus Address Region Fix 1.0.0 (new, icon `ri-map-pin-line`).
-
-- Registry: SMCstylus SeoLite 1.1.1.
-
-- Registry: SMCstylus JS Guard 1.0.1.
-
-- Registry: SMCstylus SeoLite 1.1.0.
+- Registry: SMCstylus Mail Manager 1.0.0 (new, icon `ri-mail-settings-line`), then 1.0.1 and 1.0.2.
 
 - Registry: SMCstylus Blog 3.53.0.
 
 - Registry: SMCstylus Native CSV Update Fix 2.2.0, SMCstylus URL Key Fix 1.0.0 (new, icon `ri-link-m`).
 
 - Registry: SMCstylus Product Feed 1.4.0.
+
+- Registry: SMCstylus SeoLite 1.1.0.
+
+- Registry: SMCstylus SeoLite 1.1.1.
+
+- Registry: SMCstylus JS Guard 1.0.1.
+
+- Registry: SMCstylus Address Region Fix 1.0.0 (new, icon `ri-map-pin-line`).
+
+- Registry: SMCstylus Checkout Success Notice 1.0.0 (new, icon `ri-bank-card-line`).
+
+- Registry: SMCstylus Checkout Success Notice 1.0.1.
+
+- Registry: SMCstylus Checkout Success Notice 1.0.2.
+
+- Registry: SMCstylus Shop Filters 1.0.0 (new, icon `ri-equalizer-line`).
+
+- Registry: SMCstylus Dashboard 1.11.0 (requires Main Core 1.28.0).
+
+- Registry: SMCstylus SeoLite 1.2.0 (requires Main Core 1.28.0).
+
+## [1.28.0] - 2026-11-13
+
+### Added
+
+- `Model\Google\ServiceAccountToken::get($credentials, $scope)`: Google OAuth access token from a service-account key (RS256 JWT signed with openssl, jwt-bearer grant), cached per key and scope until 5 minutes before Google's `expires_in` (cache tag `SMC_GOOGLE_TOKEN`); `fresh()` asks Google whatever is cached (the Test button uses it, so a revoked key fails at once); a fresh Curl per request (8 s connect, 30 s total), fixed error texts with no key, URL or Google description in them.
+- AI image input: `AiService::generate()` takes `options['images']` (http(s) URLs and/or `data:image/...;base64` URIs) and returns `['text', 'vision']`. Images go to OpenAI (API key), Anthropic, Google Gemini (data URIs only) and OpenRouter in each provider's documented format; a model the OpenRouter list marks as text-only gets the text alone, and a request whose images are refused (HTTP 400/413/415/422) is sent once more without them; a data URI over `AiService::DATA_URI_MAX` (5,000,000 bytes) is dropped before the call. `vision` says whether the answer saw the images. `Providers` rows carry a `vision` flag; the stored model list keeps a per-model `vision` flag when the provider's list gives one.
+- `Block\Adminhtml\ModuleNav` + `module-nav.phtml`: a tab bar with a module's pages, from the children of its menu section (menu order, ACL-filtered, the current page marked with `aria-current`, horizontal scroll on narrow screens; styles in `smcstylus-core.css`). One layout block with `menu_id`; `section` limits it to one Stores > Configuration section; `active` forces the marked tab.
+- One Google service-account key for every SMCstylus module: Stores > Configuration > SMCstylus > Main Core > Google, "Service Account Key (JSON)" (default scope only, stored encrypted, sensitive so `config:dump` leaves it out, never shown or logged) with a Test button that only asks Google for an access token and answers fixed texts. The same service account serves GA4 (Dashboard 1.11.0, which moves its own key here) and Search Console (SeoLite 1.2.0); give its e-mail access in each Google product. Saving the key drops the cached tokens (tag `SMC_GOOGLE_TOKEN`).
+- `Model\Google\ServiceAccountKey::credentials()`: the decrypted, decoded key (`client_email` + `private_key`) or null, for `ServiceAccountToken::get()`.
+- `AiException::$retryAfter` (optional, last constructor argument): on an HTTP 429 from a provider, the seconds until its limit resets, from `Retry-After` (seconds or HTTP date) or else `X-RateLimit-Reset` (Unix time in milliseconds as OpenRouter sends it, or in seconds); capped at 24 h, null when missing, unreadable or in the past (`AbstractDriver::retryAfter()`).
+
+### Changed
+
+- `RedirectWriter::add()` and `release()` take an optional `$description` (default: the URL key change one), so another module can own its redirects; chains and releases only touch rows with the same description.
+- `AiService::generateText()` delegates to `generate()`; its behaviour without images is unchanged.
+- The HTTP client's User-Agent carries 1.28.0.
+- Registry: SMCstylus Main Core 1.28.0.
+- Texts of the Google group, the Google token errors and the Test button in en, ro, fr, de and it.
+
+### Fixed
+
+- `ModuleNav` tab links carry a real admin secret key: the menu item URL keeps `$route/controller/action$` placeholders that only the admin menu block resolves, so the tab bar now builds each URL with the backend URL builder.
 
 ## [1.27.0] - 2026-11-11
 

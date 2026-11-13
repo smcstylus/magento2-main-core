@@ -18,20 +18,22 @@ class Providers
      * driver: openai_compatible | openai | anthropic | google | ollama | cloudflare.
      * fields: the settings the admin form shows for the provider (api_key | base_url | account_id | auth_method).
      * free_filter: the provider's model list marks free models, so "Free models only" makes sense.
+     * vision: the driver sends images in this provider's documented format (checked 2026-11-13); a model the list marks
+     * as text-only, or one that rejects the images, still gets the prompt without them.
      *
-     * @return array<string,array{label:string,driver:string,base_url:string,fields:list<string>,free_filter:bool,credentials_url:string}>
+     * @return array<string,array{label:string,driver:string,base_url:string,fields:list<string>,free_filter:bool,credentials_url:string,vision:bool}>
      */
     public static function all(): array
     {
         $key = ['api_key', 'base_url'];
         return [
-            'openai' => self::row('OpenAI', 'openai', 'https://api.openai.com/v1', ['auth_method', 'api_key', 'base_url'], false, 'https://platform.openai.com/api-keys'),
-            'anthropic' => self::row('Anthropic Claude', 'anthropic', 'https://api.anthropic.com/v1', $key, false, 'https://console.anthropic.com/settings/keys'),
-            'google' => self::row('Google Gemini', 'google', 'https://generativelanguage.googleapis.com/v1beta', $key, false, 'https://aistudio.google.com/apikey'),
+            'openai' => self::row('OpenAI', 'openai', 'https://api.openai.com/v1', ['auth_method', 'api_key', 'base_url'], false, 'https://platform.openai.com/api-keys', true),
+            'anthropic' => self::row('Anthropic Claude', 'anthropic', 'https://api.anthropic.com/v1', $key, false, 'https://console.anthropic.com/settings/keys', true),
+            'google' => self::row('Google Gemini', 'google', 'https://generativelanguage.googleapis.com/v1beta', $key, false, 'https://aistudio.google.com/apikey', true),
             'deepseek' => self::row('DeepSeek', 'openai_compatible', 'https://api.deepseek.com/v1', $key, false, 'https://platform.deepseek.com/api_keys'),
             'mistral' => self::row('Mistral', 'openai_compatible', 'https://api.mistral.ai/v1', $key, false, 'https://console.mistral.ai/api-keys'),
             'xai' => self::row('xAI Grok', 'openai_compatible', 'https://api.x.ai/v1', $key, false, 'https://console.x.ai'),
-            'openrouter' => self::row('OpenRouter', 'openai_compatible', 'https://openrouter.ai/api/v1', $key, true, 'https://openrouter.ai/keys'),
+            'openrouter' => self::row('OpenRouter', 'openai_compatible', 'https://openrouter.ai/api/v1', $key, true, 'https://openrouter.ai/keys', true),
             'kilocode' => self::row('Kilo Code Gateway', 'openai_compatible', 'https://api.kilo.ai/api/gateway', $key, true, 'https://app.kilo.ai'),
             'opencode' => self::row('OpenCode Zen/Go', 'openai_compatible', 'https://opencode.ai/zen/go/v1', $key, false, 'https://opencode.ai/auth'),
             'minimax' => self::row('MiniMax', 'openai_compatible', 'https://api.minimax.io/v1', $key, false, 'https://platform.minimax.io'),
@@ -44,18 +46,18 @@ class Providers
         ];
     }
 
-    /** @return array{label:string,driver:string,base_url:string,fields:list<string>,free_filter:bool,credentials_url:string}|null */
+    /** @return array{label:string,driver:string,base_url:string,fields:list<string>,free_filter:bool,credentials_url:string,vision:bool}|null */
     public static function get(string $code): ?array
     {
         return self::all()[$code] ?? null;
     }
 
     /** @param list<string> $fields */
-    private static function row(string $label, string $driver, string $baseUrl, array $fields, bool $free, string $url): array
+    private static function row(string $label, string $driver, string $baseUrl, array $fields, bool $free, string $url, bool $vision = false): array
     {
         return [
             'label' => $label, 'driver' => $driver, 'base_url' => $baseUrl,
-            'fields' => $fields, 'free_filter' => $free, 'credentials_url' => $url,
+            'fields' => $fields, 'free_filter' => $free, 'credentials_url' => $url, 'vision' => $vision,
         ];
     }
 }

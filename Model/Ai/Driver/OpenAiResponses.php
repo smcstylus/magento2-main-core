@@ -24,7 +24,17 @@ class OpenAiResponses extends OpenAiCompatible
         string $prompt,
         array $options
     ): array {
-        $payload = ['model' => $model, 'input' => $prompt, 'store' => false];
+        // Images: Responses format, {"type":"input_image","image_url":...}, an https URL or a data URI.
+        $images = (array)($options['images'] ?? []);
+        $input = $prompt;
+        if ($images) {
+            $parts = [['type' => 'input_text', 'text' => $prompt]];
+            foreach ($images as $image) {
+                $parts[] = ['type' => 'input_image', 'image_url' => $image];
+            }
+            $input = [['role' => 'user', 'content' => $parts]];
+        }
+        $payload = ['model' => $model, 'input' => $input, 'store' => false];
         if (($options['system'] ?? '') !== '') {
             $payload['instructions'] = $options['system'];
         }
@@ -46,7 +56,7 @@ class OpenAiResponses extends OpenAiCompatible
         if ($text === null) {
             throw new AiException('bad_response', __('The AI provider answered without a text.'));
         }
-        return ['text' => $text, 'tokens_in' => $in, 'tokens_out' => $out];
+        return ['text' => $text, 'tokens_in' => $in, 'tokens_out' => $out, 'vision' => $images !== []];
     }
 
     /** @return array{?string,?int,?int} */

@@ -19,6 +19,8 @@ abstract class AbstractDriver implements DriverInterface
 {
     protected const LIST_TIMEOUT = 10;
     protected const GENERATE_TIMEOUT = 60;
+    /** Longest wait taken from a provider's rate-limit headers (24 h); a later reset is cut to this. */
+    public const RETRY_AFTER_MAX = 86400;
 
     public function __construct(protected readonly Http $http)
     {
@@ -43,9 +45,43 @@ abstract class AbstractDriver implements DriverInterface
             throw new AiException($isTimeout ? 'timeout' : 'http_0', __('The AI provider could not be reached: %1', $this->excerpt((string)$resp['body'])));
         }
         if ($status < 200 || $status >= 300) {
-            throw new AiException('http_' . $status, __('The AI provider answered HTTP %1: %2', $status, $this->errorText((string)$resp['body'])));
+            throw new AiException(
+                'http_' . $status,
+                __('The AI provider answered HTTP %1: %2', $status, $this->errorText((string)$resp['body'])),
+                null,
+                $status === 429 ? self::retryAfter((array)($resp['headers'] ?? [])) : null
+            );
         }
         return ['status' => $status, 'body' => (string)$resp['body'], 'headers' => (array)($resp['headers'] ?? [])];
+    }
+
+    /**
+     * Seconds until a rate limit resets, from `Retry-After` (seconds or IMF-fixdate HTTP date, RFC 9110 10.2.3 / 5.6.7) or else
+     * `X-RateLimit-Reset` as a Unix time in milliseconds (OpenRouter, https://openrouter.ai/docs/api-reference/limits)
+     * or seconds. Capped at RETRY_AFTER_MAX; a value that is missing, unreadable or in the past gives null.
+     *
+     * @param array<string,string> $headers
+     */
+    public static function retryAfter(array $headers, ?int $now = null): ?int
+    {
+        $now ??= time();
+        $headers = array_change_key_case($headers, CASE_LOWER);
+        $seconds = null;
+        $ra = trim((string)($headers['retry-after'] ?? ''));
+        if ($ra !== '') {
+            if (ctype_digit($ra)) {
+                $seconds = (int)min((float)$ra, self::RETRY_AFTER_MAX + 1);
+            } elseif (preg_match('/^[A-Z][a-z]{2}, \d{2} [A-Z][a-z]{2} \d{4} \d{2}:\d{2}:\d{2} GMT$/', $ra) && ($t = strtotime($ra)) !== false) {
+                $seconds = $t - $now;
+            }
+        }
+        $reset = trim((string)($headers['x-ratelimit-reset'] ?? ''));
+        if ($seconds === null && ctype_digit($reset)) {
+            $v = (float)$reset;
+            // 1e12 ms is 2001, 1e9 s is 2001: anything smaller is not a Unix time
+            $seconds = $v >= 1e12 ? (int)ceil($v / 1000) - $now : ($v >= 1e9 ? (int)$v - $now : null);
+        }
+        return $seconds === null || $seconds < 0 ? null : min($seconds, self::RETRY_AFTER_MAX);
     }
 
     /** Request body; invalid UTF-8 in a prompt becomes U+FFFD instead of making json_encode() fail. */

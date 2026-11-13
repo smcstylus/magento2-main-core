@@ -44,7 +44,16 @@ class OpenAiCompatible extends AbstractDriver
         if (($options['system'] ?? '') !== '') {
             $messages[] = ['role' => 'system', 'content' => $options['system']];
         }
-        $messages[] = ['role' => 'user', 'content' => $prompt];
+        // Images: OpenAI chat format, {"type":"image_url","image_url":{"url":...}}, an https URL or a data URI.
+        $images = (array)($options['images'] ?? []);
+        $content = $prompt;
+        if ($images) {
+            $content = [['type' => 'text', 'text' => $prompt]];
+            foreach ($images as $image) {
+                $content[] = ['type' => 'image_url', 'image_url' => ['url' => $image]];
+            }
+        }
+        $messages[] = ['role' => 'user', 'content' => $content];
         $payload = ['model' => $model, 'messages' => $messages];
         if (isset($options['temperature'])) {
             $payload['temperature'] = $options['temperature'];
@@ -75,6 +84,7 @@ class OpenAiCompatible extends AbstractDriver
             'text' => $text,
             'tokens_in' => $this->intOrNull($data['usage']['prompt_tokens'] ?? null),
             'tokens_out' => $this->intOrNull($data['usage']['completion_tokens'] ?? null),
+            'vision' => $images !== [],
         ];
     }
 
@@ -89,7 +99,7 @@ class OpenAiCompatible extends AbstractDriver
         return $h;
     }
 
-    /** @return list<array{id:string,label:string,free:bool}> */
+    /** @return list<array{id:string,label:string,free:bool,vision?:bool}> */
     protected function parseModels(array $data): array
     {
         $out = [];
@@ -97,7 +107,13 @@ class OpenAiCompatible extends AbstractDriver
             if (!is_array($m) || !is_string($m['id'] ?? null) || $m['id'] === '') {
                 continue;
             }
-            $out[] = ['id' => $m['id'], 'label' => (string)($m['name'] ?? $m['id']), 'free' => $this->isFree($m)];
+            $row = ['id' => $m['id'], 'label' => (string)($m['name'] ?? $m['id']), 'free' => $this->isFree($m)];
+            // OpenRouter-style lists name the input types; a list without them leaves vision unknown.
+            $inputs = $m['architecture']['input_modalities'] ?? null;
+            if (is_array($inputs)) {
+                $row['vision'] = in_array('image', $inputs, true);
+            }
+            $out[] = $row;
         }
         return $out;
     }

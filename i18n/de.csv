@@ -380,3 +380,18 @@ product,Produkt
 category,Kategorie
 CMS page,CMS-Seite
 URL rewrite,URL-Umschreibung
+The Google service account key is missing or not valid.,Der Google-Dienstkontoschlüssel fehlt oder ist ungültig.
+The connection test failed.,Der Verbindungstest ist fehlgeschlagen.
+The key works: Google issued an access token. Access to each product is checked by its own Test button.,Der Schlüssel funktioniert: Google hat ein Zugriffstoken ausgestellt. Der Zugriff auf jedes Produkt wird mit dessen eigener Test-Schaltfläche geprüft.
+Request failed.,Die Anfrage ist fehlgeschlagen.
+Google,Google
+"One Google service account for every SMCstylus module that reads Google data: Google Analytics 4 (Dashboard) and Search Console (SEO). Create the service account and its JSON key in Google Cloud, enable there the API of each product you use, then add the service account's e-mail as a user in each product (GA4 property: Viewer; Search Console property: read access). Each module keeps its own switch and property.","Ein Google-Dienstkonto für alle SMCstylus-Module, die Google-Daten lesen: Google Analytics 4 (Dashboard) und Search Console (SEO). Erstellen Sie das Dienstkonto und seinen JSON-Schlüssel in Google Cloud, aktivieren Sie dort die API jedes verwendeten Produkts und fügen Sie dann die E-Mail-Adresse des Dienstkontos in jedem Produkt als Nutzer hinzu (GA4-Property: Viewer; Search-Console-Property: Lesezugriff). Jedes Modul behält seinen eigenen Schalter und seine eigene Property."
+Service Account Key (JSON),Dienstkontoschlüssel (JSON)
+Paste the whole JSON key file. It is stored encrypted and never shown or logged. Leave the stars to keep the saved key.,"Fügen Sie die gesamte JSON-Schlüsseldatei ein. Sie wird verschlüsselt gespeichert und nie angezeigt oder protokolliert. Lassen Sie die Sternchen stehen, um den gespeicherten Schlüssel zu behalten."
+Connection,Verbindung
+Asks Google for an access token with the saved key: save first.,Fordert mit dem gespeicherten Schlüssel ein Zugriffstoken bei Google an: zuerst speichern.
+The Google service account private key is not valid.,Der private Schlüssel des Google-Dienstkontos ist ungültig.
+Google could not be reached.,Google ist nicht erreichbar.
+"Google refused the service account key (HTTP %1, %2).","Google hat den Dienstkontoschlüssel abgelehnt (HTTP %1, %2)."
+Google did not return an access token.,Google hat kein Zugriffstoken zurückgegeben.
+Test,Testen

@@ -22,8 +22,9 @@ interface DriverInterface
 
     /**
      * @param array{bearer?:string,api_key?:string} $auth
-     * @param array{system?:string,temperature?:float|int,max_tokens?:int} $options
-     * @return array{text:string,tokens_in:?int,tokens_out:?int}
+     * @param array{system?:string,temperature?:float|int,max_tokens?:int,images?:list<string>} $options images (https URLs
+     *        or data:image/...;base64 URIs) reach a driver only when its provider is marked vision in Providers
+     * @return array{text:string,tokens_in:?int,tokens_out:?int,vision?:bool} vision: at least one image was sent
      */
     public function generate(
         string $provider,

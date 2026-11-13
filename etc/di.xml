@@ -26,6 +26,15 @@
         </arguments>
     </type>
 
+    <!-- The shared Google service account key stays out of config:dump / app:config:dump -->
+    <type name="Magento\Config\Model\Config\TypePool">
+        <arguments>
+            <argument name="sensitive" xsi:type="array">
+                <item name="smc_main_core/google/service_account_key" xsi:type="string">1</item>
+            </argument>
+        </arguments>
+    </type>
+
     <!-- Console Commands -->
     <type name="Magento\Framework\Console\CommandList">
         <arguments>

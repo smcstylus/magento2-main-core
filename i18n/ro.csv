@@ -380,3 +380,18 @@ product,produsul
 category,categoria
 CMS page,pagina CMS
 URL rewrite,rescrierea URL
+The Google service account key is missing or not valid.,Cheia de service account Google lipsește sau nu este validă.
+The connection test failed.,Testul conexiunii a eșuat.
+The key works: Google issued an access token. Access to each product is checked by its own Test button.,Cheia funcționează: Google a emis un token de acces. Accesul la fiecare produs se verifică cu butonul Test al lui.
+Request failed.,Cererea a eșuat.
+Google,Google
+"One Google service account for every SMCstylus module that reads Google data: Google Analytics 4 (Dashboard) and Search Console (SEO). Create the service account and its JSON key in Google Cloud, enable there the API of each product you use, then add the service account's e-mail as a user in each product (GA4 property: Viewer; Search Console property: read access). Each module keeps its own switch and property.","Un singur service account Google pentru toate modulele SMCstylus care citesc date Google: Google Analytics 4 (Dashboard) și Search Console (SEO). Creați service account-ul și cheia lui JSON în Google Cloud, activați acolo API-ul fiecărui produs folosit, apoi adăugați e-mailul service account-ului ca utilizator în fiecare produs (proprietatea GA4: Viewer; proprietatea Search Console: acces de citire). Fiecare modul își păstrează propriul switch și propria proprietate."
+Service Account Key (JSON),Cheie service account (JSON)
+Paste the whole JSON key file. It is stored encrypted and never shown or logged. Leave the stars to keep the saved key.,Lipiți tot fișierul JSON al cheii. Este stocat criptat și nu este niciodată afișat sau scris în log. Lăsați steluțele ca să păstrați cheia salvată.
+Connection,Conexiune
+Asks Google for an access token with the saved key: save first.,Cere de la Google un token de acces cu cheia salvată: salvați întâi.
+The Google service account private key is not valid.,Cheia privată a service account-ului Google nu este validă.
+Google could not be reached.,Google nu a putut fi contactat.
+"Google refused the service account key (HTTP %1, %2).","Google a refuzat cheia service account-ului (HTTP %1, %2)."
+Google did not return an access token.,Google nu a returnat un token de acces.
+Test,Test

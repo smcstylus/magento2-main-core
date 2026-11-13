@@ -380,3 +380,18 @@ product,il prodotto
 category,la categoria
 CMS page,la pagina CMS
 URL rewrite,la riscrittura URL
+The Google service account key is missing or not valid.,La chiave dell'account di servizio Google manca o non è valida.
+The connection test failed.,Il test di connessione non è riuscito.
+The key works: Google issued an access token. Access to each product is checked by its own Test button.,La chiave funziona: Google ha emesso un token di accesso. L'accesso a ogni prodotto si verifica con il suo pulsante Test.
+Request failed.,Richiesta non riuscita.
+Google,Google
+"One Google service account for every SMCstylus module that reads Google data: Google Analytics 4 (Dashboard) and Search Console (SEO). Create the service account and its JSON key in Google Cloud, enable there the API of each product you use, then add the service account's e-mail as a user in each product (GA4 property: Viewer; Search Console property: read access). Each module keeps its own switch and property.","Un solo account di servizio Google per tutti i moduli SMCstylus che leggono dati Google: Google Analytics 4 (Dashboard) e Search Console (SEO). Crea l'account di servizio e la sua chiave JSON in Google Cloud, abilita lì l'API di ogni prodotto usato, poi aggiungi l'e-mail dell'account di servizio come utente in ogni prodotto (proprietà GA4: Viewer; proprietà Search Console: accesso in lettura). Ogni modulo mantiene la propria opzione e la propria proprietà."
+Service Account Key (JSON),Chiave dell'account di servizio (JSON)
+Paste the whole JSON key file. It is stored encrypted and never shown or logged. Leave the stars to keep the saved key.,Incolla l'intero file JSON della chiave. Viene salvato cifrato e non viene mai mostrato né registrato nei log. Lascia gli asterischi per mantenere la chiave salvata.
+Connection,Connessione
+Asks Google for an access token with the saved key: save first.,Chiede a Google un token di accesso con la chiave salvata: salva prima.
+The Google service account private key is not valid.,La chiave privata dell'account di servizio Google non è valida.
+Google could not be reached.,Impossibile raggiungere Google.
+"Google refused the service account key (HTTP %1, %2).","Google ha rifiutato la chiave dell'account di servizio (HTTP %1, %2)."
+Google did not return an access token.,Google non ha restituito un token di accesso.
+Test,Verifica

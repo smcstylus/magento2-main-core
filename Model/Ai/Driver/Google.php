@@ -39,7 +39,17 @@ class Google extends AbstractDriver
         string $prompt,
         array $options
     ): array {
-        $payload = ['contents' => [['role' => 'user', 'parts' => [['text' => $prompt]]]]];
+        // Images: generateContent takes inline bytes only ({"inline_data":{"mime_type":...,"data":...}}); a public
+        // URL is not accepted there, so URL images are left out.
+        $parts = [];
+        foreach ((array)($options['images'] ?? []) as $image) {
+            if (preg_match('#^data:(image/[a-z]+);base64,(.+)$#s', $image, $m)) {
+                $parts[] = ['inline_data' => ['mime_type' => $m[1], 'data' => $m[2]]];
+            }
+        }
+        $vision = $parts !== [];
+        $parts[] = ['text' => $prompt];
+        $payload = ['contents' => [['role' => 'user', 'parts' => $parts]]];
         if (($options['system'] ?? '') !== '') {
             $payload['systemInstruction'] = ['parts' => [['text' => $options['system']]]];
         }
@@ -74,6 +84,7 @@ class Google extends AbstractDriver
             'text' => $text,
             'tokens_in' => $this->intOrNull($data['usageMetadata']['promptTokenCount'] ?? null),
             'tokens_out' => $this->intOrNull($data['usageMetadata']['candidatesTokenCount'] ?? null),
+            'vision' => $vision,
         ];
     }
 

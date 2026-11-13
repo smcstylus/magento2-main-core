@@ -380,3 +380,18 @@ product,product
 category,category
 CMS page,CMS page
 URL rewrite,URL rewrite
+The Google service account key is missing or not valid.,The Google service account key is missing or not valid.
+The connection test failed.,The connection test failed.
+The key works: Google issued an access token. Access to each product is checked by its own Test button.,The key works: Google issued an access token. Access to each product is checked by its own Test button.
+Request failed.,Request failed.
+Google,Google
+"One Google service account for every SMCstylus module that reads Google data: Google Analytics 4 (Dashboard) and Search Console (SEO). Create the service account and its JSON key in Google Cloud, enable there the API of each product you use, then add the service account's e-mail as a user in each product (GA4 property: Viewer; Search Console property: read access). Each module keeps its own switch and property.","One Google service account for every SMCstylus module that reads Google data: Google Analytics 4 (Dashboard) and Search Console (SEO). Create the service account and its JSON key in Google Cloud, enable there the API of each product you use, then add the service account's e-mail as a user in each product (GA4 property: Viewer; Search Console property: read access). Each module keeps its own switch and property."
+Service Account Key (JSON),Service Account Key (JSON)
+Paste the whole JSON key file. It is stored encrypted and never shown or logged. Leave the stars to keep the saved key.,Paste the whole JSON key file. It is stored encrypted and never shown or logged. Leave the stars to keep the saved key.
+Connection,Connection
+Asks Google for an access token with the saved key: save first.,Asks Google for an access token with the saved key: save first.
+The Google service account private key is not valid.,The Google service account private key is not valid.
+Google could not be reached.,Google could not be reached.
+"Google refused the service account key (HTTP %1, %2).","Google refused the service account key (HTTP %1, %2)."
+Google did not return an access token.,Google did not return an access token.
+Test,Test

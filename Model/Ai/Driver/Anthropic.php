@@ -36,10 +36,20 @@ class Anthropic extends AbstractDriver
         string $prompt,
         array $options
     ): array {
+        // Images before the text, as Anthropic recommends: {"type":"image","source":{"type":"url","url":...}} or
+        // {"type":"image","source":{"type":"base64","media_type":...,"data":...}}.
+        $content = [];
+        foreach ((array)($options['images'] ?? []) as $image) {
+            $content[] = ['type' => 'image', 'source' => preg_match('#^data:(image/[a-z]+);base64,(.+)$#s', $image, $m)
+                ? ['type' => 'base64', 'media_type' => $m[1], 'data' => $m[2]]
+                : ['type' => 'url', 'url' => $image]];
+        }
+        $vision = $content !== [];
+        $content = $vision ? [...$content, ['type' => 'text', 'text' => $prompt]] : $prompt;
         $payload = [
             'model' => $model,
             'max_tokens' => (int)($options['max_tokens'] ?? 1024),
-            'messages' => [['role' => 'user', 'content' => $prompt]],
+            'messages' => [['role' => 'user', 'content' => $content]],
         ];
         if (($options['system'] ?? '') !== '') {
             $payload['system'] = $options['system'];
@@ -62,6 +72,7 @@ class Anthropic extends AbstractDriver
             'text' => $text,
             'tokens_in' => $this->intOrNull($data['usage']['input_tokens'] ?? null),
             'tokens_out' => $this->intOrNull($data['usage']['output_tokens'] ?? null),
+            'vision' => $vision,
         ];
     }
 

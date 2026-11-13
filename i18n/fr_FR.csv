@@ -380,3 +380,18 @@ product,le produit
 category,la catégorie
 CMS page,la page CMS
 URL rewrite,la réécriture d'URL
+The Google service account key is missing or not valid.,La clé du compte de service Google est manquante ou non valide.
+The connection test failed.,Le test de connexion a échoué.
+The key works: Google issued an access token. Access to each product is checked by its own Test button.,La clé fonctionne : Google a émis un jeton d'accès. L'accès à chaque produit se vérifie avec son propre bouton Test.
+Request failed.,La requête a échoué.
+Google,Google
+"One Google service account for every SMCstylus module that reads Google data: Google Analytics 4 (Dashboard) and Search Console (SEO). Create the service account and its JSON key in Google Cloud, enable there the API of each product you use, then add the service account's e-mail as a user in each product (GA4 property: Viewer; Search Console property: read access). Each module keeps its own switch and property.","Un seul compte de service Google pour tous les modules SMCstylus qui lisent des données Google : Google Analytics 4 (Dashboard) et Search Console (SEO). Créez le compte de service et sa clé JSON dans Google Cloud, activez-y l'API de chaque produit utilisé, puis ajoutez l'e-mail du compte de service comme utilisateur dans chaque produit (propriété GA4 : Viewer ; propriété Search Console : accès en lecture). Chaque module garde sa propre option et sa propre propriété."
+Service Account Key (JSON),Clé du compte de service (JSON)
+Paste the whole JSON key file. It is stored encrypted and never shown or logged. Leave the stars to keep the saved key.,Collez tout le fichier de clé JSON. Il est stocké chiffré et n'est jamais affiché ni journalisé. Laissez les étoiles pour conserver la clé enregistrée.
+Connection,Connexion
+Asks Google for an access token with the saved key: save first.,Demande à Google un jeton d'accès avec la clé enregistrée : enregistrez d'abord.
+The Google service account private key is not valid.,La clé privée du compte de service Google n'est pas valide.
+Google could not be reached.,Google est injoignable.
+"Google refused the service account key (HTTP %1, %2).","Google a refusé la clé du compte de service (HTTP %1, %2)."
+Google did not return an access token.,Google n'a pas renvoyé de jeton d'accès.
+Test,Tester

@@ -21,9 +21,14 @@ class AiException extends LocalizedException
      * @param string $errorCode disabled|provider_disabled|not_configured|not_connected|unknown_model|not_allowed
      *                          |timeout|http_<status>|bad_response|reconnect_required
      *                          |sign_in (ChatGPT sign-in) and OpenAI's own OAuth error codes (invalid_grant …)
+     * @param int|null $retryAfter on http_429: seconds until the provider's limit resets (0 to 86400), null = unknown
      */
-    public function __construct(public readonly string $errorCode, Phrase $message, ?\Exception $cause = null)
-    {
+    public function __construct(
+        public readonly string $errorCode,
+        Phrase $message,
+        ?\Exception $cause = null,
+        public readonly ?int $retryAfter = null
+    ) {
         parent::__construct($message, $cause);
     }
 }

@@ -7,7 +7,7 @@
  * MainCore owns the "SMCstylus Tools" admin menu root. Every SMCstylus module
  * points its own section at this tab with <tab>smcstylus</tab> instead of
  * dropping its settings under Magento's General tab. MainCore's own section
- * holds the menu layout, the native menu switches, the module registry refresh schedule and the coupon guard.
+ * holds the menu layout, the native menu switches, the module registry refresh schedule, the coupon guard and the shared Google service account key.
  *
  * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
  * @copyright Copyright (c) 2026 Mihai Calin Simion
@@ -79,6 +79,23 @@
                     <label>Log Every AI Call</label>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
                     <comment>No: only failed calls are logged. Keys and prompts are never logged.</comment>
+                </field>
+            </group>
+            <!-- One Google service account for every SMCstylus module: GA4 (Dashboard) and Search Console (SeoLite)
+                 read it through Model\Google\ServiceAccountKey. -->
+            <group id="google" translate="label comment" sortOrder="40" showInDefault="1">
+                <label>Google</label>
+                <comment><![CDATA[One Google service account for every SMCstylus module that reads Google data: Google Analytics 4 (Dashboard) and Search Console (SEO). Create the service account and its JSON key in Google Cloud, enable there the API of each product you use, then add the service account's e-mail as a user in each product (GA4 property: Viewer; Search Console property: read access). Each module keeps its own switch and property.]]></comment>
+                <field id="service_account_key" translate="label comment" type="obscure" sortOrder="10" showInDefault="1">
+                    <label>Service Account Key (JSON)</label>
+                    <frontend_model>SMCstylus\MainCore\Block\Adminhtml\System\Config\NoAutofill</frontend_model>
+                    <backend_model>SMCstylus\MainCore\Model\Config\Backend\GoogleKey</backend_model>
+                    <comment><![CDATA[Paste the whole JSON key file. It is stored encrypted and never shown or logged. Leave the stars to keep the saved key.]]></comment>
+                </field>
+                <field id="test" translate="label comment" type="button" sortOrder="20" showInDefault="1">
+                    <label>Connection</label>
+                    <frontend_model>SMCstylus\MainCore\Block\Adminhtml\System\Config\GoogleTest</frontend_model>
+                    <comment><![CDATA[Asks Google for an access token with the saved key: save first.]]></comment>
                 </field>
             </group>
         </section>

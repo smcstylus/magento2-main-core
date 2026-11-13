@@ -4,9 +4,9 @@
     "module": "SMCstylus_MainCore",
     "slug": "main-core",
     "title": "Main Core",
-    "version": "1.27.0",
+    "version": "1.28.0",
     "license": "MIT",
-    "release_date": "2026-11-11",
+    "release_date": "2026-11-13",
     "magento": {
       "min": "2.4.5",
       "maxTested": "2.4.6-p15",
@@ -608,9 +608,9 @@
     "module": "SMCstylus_MegaMenu",
     "slug": "mega-menu",
     "title": "Mega Menu",
-    "version": "1.0.1",
+    "version": "1.0.3",
     "license": "MIT",
-    "release_date": "2026-10-26",
+    "release_date": "2026-11-13",
     "magento": {
       "min": "2.4.6",
       "maxTested": "2.4.6-p15",
@@ -1093,12 +1093,12 @@
     "module": "SMCstylus_Dashboard",
     "slug": "dashboard",
     "title": "Dashboard",
-    "version": "1.10.0",
+    "version": "1.11.0",
     "license": "MIT",
-    "release_date": "2026-11-04",
+    "release_date": "2026-11-13",
     "magento": {"min": "2.4.6", "maxTested": "2.4.6-p15", "edition": ["CE", "EE"]},
     "php": {"min": "8.1", "maxTested": "8.1"},
-    "requires": ["SMCstylus_MainCore>=1.21.0"],
+    "requires": ["SMCstylus_MainCore>=1.28.0"],
     "urls": {
       "repository": "https://github.com/smcstylus/magento2-dashboard",
       "docs": "https://github.com/smcstylus/magento2-dashboard#readme",
@@ -1281,9 +1281,9 @@
     "module": "SMCstylus_SeoLite",
     "slug": "seo-lite",
     "title": "SEO Lite",
-    "version": "1.1.1",
+    "version": "1.2.0",
     "license": "MIT",
-    "release_date": "2026-11-12",
+    "release_date": "2026-11-13",
     "magento": {
       "min": "2.4.6",
       "maxTested": "2.4.6-p15",
@@ -1297,7 +1297,7 @@
       "maxTested": "8.2"
     },
     "requires": [
-      "SMCstylus_MainCore>=1.26.0"
+      "SMCstylus_MainCore>=1.28.0"
     ],
     "urls": {
       "repository": "https://github.com/smcstylus/magento2-seo-lite",
@@ -1311,7 +1311,7 @@
       "checksum_sha256": null,
       "pgp_signature": null
     },
-    "description": "One SEO panel for products, categories, CMS pages and Blog entries, with robots, canonical, hreflang, Open Graph and schema on the storefront, AI suggestions and an SEO audit."
+    "description": "One SMCstylus SEO panel for products, categories, CMS pages and Blog entries, per store view, with robots, canonical, hreflang, Open Graph, one JSON-LD graph per page (Organization, WebSite, Product with shipping and returns, BreadcrumbList, BlogPosting, FAQPage), FAQ, AI suggestions and background AI drafts, an SEO and content audit, a 404 log with 301s, Search Console data and IndexNow."
   },
   {
     "vendor": "SMCstylus",

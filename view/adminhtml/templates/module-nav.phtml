@@ -1,0 +1,22 @@
+<?php
+/**
+ * SMCstylus_MainCore – Tab bar with the pages of one module (styles in smcstylus-core.css).
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-main-core
+ */
+
+/** @var \SMCstylus\MainCore\Block\Adminhtml\ModuleNav $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$tabs = $block->getTabs();
+if (!$tabs) {
+    return;
+}
+?>
+<nav class="smc-module-nav" aria-label="<?= $escaper->escapeHtmlAttr($block->getLabel()) ?>">
+    <?php foreach ($tabs as $tab): ?>
+        <a href="<?= $escaper->escapeUrl($tab['url']) ?>"<?= $tab['active'] ? ' class="active" aria-current="page"' : '' ?>><?= $escaper->escapeHtml($tab['label']) ?></a>
+    <?php endforeach; ?>
+</nav>

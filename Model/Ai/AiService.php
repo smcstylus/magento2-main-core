@@ -16,6 +16,9 @@ use SMCstylus\MainCore\Model\Ai\ChatGpt\TokenStore;
 
 class AiService
 {
+    /** Largest data URI sent (base64 text, about 3.75 MB of image): bigger ones are dropped before the call. */
+    public const DATA_URI_MAX = 5_000_000;
+
     public function __construct(
         private readonly Settings $settings,
         private readonly Connector $connector,
@@ -28,8 +31,8 @@ class AiService
     }
 
     /**
-     * @param array{system?:string,temperature?:float|int,max_tokens?:int,reasoning?:'off'|'low'|'default'} $options reasoning is
-     *        sent only to OpenRouter and Kilo Code; other providers ignore it
+     * @param array{system?:string,temperature?:float|int,max_tokens?:int,reasoning?:'off'|'low'|'default',images?:list<string>} $options
+     *        reasoning is sent only to OpenRouter and Kilo Code; other providers ignore it. images: see generate()
      * @throws AiException every problem, with a code (see AiException)
      */
     public function generateText(
@@ -39,9 +42,35 @@ class AiService
         ?string $model = null,
         array $options = []
     ): string {
+        return $this->generate($caller, $prompt, $provider, $model, $options)['text'];
+    }
+
+    /**
+     * generateText() that also says whether the model saw the images.
+     *
+     * $options['images']: http(s) URLs and/or data:image/(png|jpeg|gif|webp);base64,... URIs; anything else is dropped.
+     * They are sent only when the provider is marked vision in Providers (not over the ChatGPT subscription), the model
+     * list does not mark the model as text-only and the driver can use them (Gemini takes data URIs only). When the
+     * provider rejects a request with images (HTTP 400/413/415/422), the prompt is sent once more without them. A data URI
+     * over DATA_URI_MAX bytes is dropped before the call (providers cap the request size; 5 MB per image at Anthropic).
+     * vision=false means the answer came from the text alone, so the caller can fall back to a text-only prompt.
+     *
+     * @param array{system?:string,temperature?:float|int,max_tokens?:int,reasoning?:'off'|'low'|'default',images?:list<string>} $options
+     * @return array{text:string,vision:bool}
+     * @throws AiException every problem, with a code (see AiException)
+     */
+    public function generate(
+        string $caller,
+        string $prompt,
+        ?string $provider = null,
+        ?string $model = null,
+        array $options = []
+    ): array {
         $start = hrtime(true);
         $p = $provider ?? $this->settings->defaultProvider() ?? '';
         $m = '';
+        $images = $this->images($options['images'] ?? []);
+        unset($options['images']);
         try {
             $this->guard($caller);
             $info = Providers::get($p) ?? throw new AiException('not_configured', __('No AI provider is configured.'));
@@ -61,26 +90,43 @@ class AiService
             if ($this->connector->needsKey($p) && $this->settings->apiKey($p) === '') {
                 throw new AiException('not_configured', __('The API key of "%1" is missing.', $info['label']));
             }
-            $send = fn(): array => $this->drivers->get($info['driver'])->generate(
+            $entry = array_values(array_filter($known, static fn(array $k): bool => $k['id'] === $m))[0] ?? [];
+            if (!$info['vision'] || ($entry['vision'] ?? true) === false
+                || ($p === 'openai' && $this->settings->authMethod('openai') === 'chatgpt')) {
+                $images = [];
+            }
+            $send = fn(array $imgs): array => $this->drivers->get($info['driver'])->generate(
                 $p,
                 $this->settings->baseUrl($p),
                 $this->connector->auth($p),
                 $m,
                 $prompt,
-                $options
+                $imgs ? ['images' => $imgs] + $options : $options
             );
+            $attempt = function (array $imgs) use ($send, $p): array {
+                try {
+                    return $send($imgs);
+                } catch (AiException $e) {
+                    // A ChatGPT token can be revoked before it expires: refresh once and send again.
+                    if ($e->errorCode !== 'http_401' || $p !== 'openai' || $this->settings->authMethod('openai') !== 'chatgpt') {
+                        throw $e;
+                    }
+                    $this->tokens->forceRefresh();
+                    return $send($imgs);
+                }
+            };
             try {
-                $r = $send();
+                $r = $attempt($images);
             } catch (AiException $e) {
-                // A ChatGPT token can be revoked before it expires: refresh once and send again.
-                if ($e->errorCode !== 'http_401' || $p !== 'openai' || $this->settings->authMethod('openai') !== 'chatgpt') {
+                // The model or the provider refused the images (text-only model, unreachable URL): text alone, once.
+                if ($images === [] || !in_array($e->errorCode, ['http_400', 'http_413', 'http_415', 'http_422'], true)) {
                     throw $e;
                 }
-                $this->tokens->forceRefresh();
-                $r = $send();
+                $images = [];
+                $r = $attempt([]);
             }
             $this->recorder->record($caller, $p, $m, $r['tokens_in'], $r['tokens_out'], $this->ms($start), 'ok', null);
-            return $r['text'];
+            return ['text' => $r['text'], 'vision' => $images !== [] && ($r['vision'] ?? false)];
         } catch (\Throwable $e) {
             if (!$e instanceof AiException) {
                 // The raw message can carry URLs with keys: store and show a fixed text only.
@@ -136,6 +182,20 @@ class AiService
         if (!$this->aiModules->uses($caller) || !$this->settings->isModuleAllowed($caller)) {
             throw new AiException('not_allowed', __('The module "%1" may not use the AI connectors.', $caller));
         }
+    }
+
+    /** @return list<string> the usable images; URLs up to 2048 characters, data URIs up to DATA_URI_MAX bytes */
+    private function images(mixed $images): array
+    {
+        $out = [];
+        foreach ((array)$images as $image) {
+            $image = is_string($image) ? trim($image) : '';
+            if ((strlen($image) <= 2048 && preg_match('#^https?://[^\s"<>]+$#i', $image))
+                || (strlen($image) <= self::DATA_URI_MAX && preg_match('#^data:image/(png|jpeg|gif|webp);base64,[A-Za-z0-9+/]+={0,2}$#', $image))) {
+                $out[] = $image;
+            }
+        }
+        return $out;
     }
 
     private function ms(int $start): int
