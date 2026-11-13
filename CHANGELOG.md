@@ -30,6 +30,22 @@
 
 - Registry: SMCstylus SeoLite 1.2.0 (requires Main Core 1.28.0).
 
+## [1.29.2] - 2026-11-13
+
+### Added
+
+- `OptionText::withStoreLocale(int $storeId, callable $fn): mixed`: runs a whole block with the translator on a store view's locale, so a loop over many entities loads the dictionary twice in all instead of twice per value. `text()` uses it; nested calls see the locale already set and switch nothing.
+
+### Fixed
+
+- `OptionText`: when the translator already has the target store view's locale (the caller's request, a store emulation, an outer `withStoreLocale()`), nothing is switched or reloaded. When a switch is needed, the translator goes back to the area it was using (the design area, which store emulation sets to frontend with the store's theme), not the application's area, so an emulated block (e-mails) keeps its translations; a failing dictionary load still restores the previous locale.
+- `OptionText` docs: translations apply once an area's translate part is loaded (web requests, cron, store emulation); only a bare CLI script renders source texts. Without store emulation only module and language-pack phrases and all-store-view DB translations apply, not the target store's theme translations.
+
+### Changed
+
+- The HTTP client's User-Agent carries 1.29.2.
+- Registry: SMCstylus Main Core 1.29.2.
+
 ## [1.29.1] - 2026-11-13
 
 ### Fixed

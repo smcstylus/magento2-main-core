@@ -17,9 +17,9 @@ use Magento\Eav\Model\Entity\Attribute\Source\Table;
 use Magento\Framework\App\Area;
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Framework\App\ObjectManager;
-use Magento\Framework\App\State;
 use Magento\Framework\DataObject;
 use Magento\Framework\TranslateInterface;
+use Magento\Framework\View\DesignInterface;
 use Magento\Store\Model\ScopeInterface;
 
 /**
@@ -34,11 +34,8 @@ final class OptionText
      * Empty or unknown -> ''.
      *
      * Labels stored per store view (option tables, source model Table) come from the attribute's store. Labels a
-     * source model builds with __() (boolean Yes/No, status, country, custom sources) are translated, so for those
-     * the translator is switched to the store view's locale (frontend area) for the read only and switched back
-     * afterwards; no full store emulation (design, theme, URL) is done. This takes effect where phrases render through
-     * the translator, i.e. once an area's translate part is loaded (web requests, store emulation); a CLI or cron run
-     * that never loaded it renders the source text.
+     * source model builds with __() (boolean Yes/No, status, country, custom sources) are translated, so those are
+     * read inside withStoreLocale().
      */
     public static function text(AbstractAttribute $attribute, DataObject $entity, int $storeId): string
     {
@@ -48,7 +45,7 @@ final class OptionText
             return is_scalar($value) || $value instanceof \Stringable ? (string)$value : '';
         };
         $translated = $attribute->usesSource() && !$attribute->getSource() instanceof Table;
-        return self::inStore($attribute, $storeId, $translated ? static fn(): string => self::inLocale($storeId, $read) : $read);
+        return self::inStore($attribute, $storeId, $translated ? static fn(): string => self::withStoreLocale($storeId, $read) : $read);
     }
 
     /**
@@ -71,29 +68,39 @@ final class OptionText
     }
 
     /**
-     * Runs $read with the translator on the store view's locale (frontend area), then puts the previous locale and area
-     * back. Nothing is switched when the locale is already the current one.
-     * ponytail: two translation loads per call when the locales differ (each served from the translation cache after
-     * the first); group reads per store if a caller loops over many entities.
+     * Runs $fn with the translator on store view $storeId's locale and returns what it returns. When the translator
+     * already has that locale (the caller's request, a store emulation, an outer withStoreLocale()) nothing is switched
+     * or reloaded. Otherwise the translator gets the locale with the frontend area's dictionary, and afterwards the
+     * previous locale and the area it was using (the design area, which store emulation sets) are put back, also when
+     * $fn or the load throws. Wrap a loop over many entities in one call: the dictionary is then loaded twice in all,
+     * not twice per value.
+     *
+     * Phrases render through the translator once an area's translate part is loaded (web requests, cron, store
+     * emulation); a bare CLI script that never loaded one renders the source text. Without store emulation only
+     * module and language-pack phrases and DB translations of all store views (store 0) apply, not the target store's
+     * theme translations: emulate the store around the call when those matter.
+     *
+     * @param callable():mixed $fn
+     * @return mixed what $fn returns
      */
-    private static function inLocale(int $storeId, callable $read): mixed
+    public static function withStoreLocale(int $storeId, callable $fn): mixed
     {
-        // Static helper: the shared translator and config come from the object manager.
+        // Static helper: the shared translator, config and design come from the object manager.
         $om = ObjectManager::getInstance();
         $translate = $om->get(TranslateInterface::class);
         $locale = (string)$om->get(ScopeConfigInterface::class)->getValue('general/locale/code', ScopeInterface::SCOPE_STORE, $storeId);
         $previous = (string)$translate->getLocale();
         if ($locale === '' || $locale === $previous) {
-            return $read();
+            return $fn();
         }
         try {
-            $area = $om->get(State::class)->getAreaCode();
+            $area = (string)$om->get(DesignInterface::class)->getArea() ?: Area::AREA_FRONTEND;
         } catch (\Throwable) {
-            $area = Area::AREA_FRONTEND;
+            $area = Area::AREA_FRONTEND; // no area set yet (bare script)
         }
-        $translate->setLocale($locale)->loadData(Area::AREA_FRONTEND);
         try {
-            return $read();
+            $translate->setLocale($locale)->loadData(Area::AREA_FRONTEND);
+            return $fn();
         } finally {
             $translate->setLocale($previous)->loadData($area);
         }
