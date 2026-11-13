@@ -71,11 +71,11 @@ class Connector
         return $state;
     }
 
-    /** @return array{bearer?:string,api_key?:string} */
+    /** @return array{bearer?:string,api_key?:string,chatgpt?:true} chatgpt: the driver uses the subscription request shape */
     public function auth(string $provider): array
     {
         if ($provider === 'openai' && $this->settings->authMethod('openai') === 'chatgpt') {
-            return ['bearer' => $this->tokens->accessToken()]; // refreshed first when about to expire
+            return ['bearer' => $this->tokens->accessToken(), 'chatgpt' => true]; // refreshed first when about to expire
         }
         $key = $this->settings->apiKey($provider);
         if ($key === '') {

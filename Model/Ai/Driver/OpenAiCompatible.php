@@ -87,10 +87,9 @@ class OpenAiCompatible extends AbstractDriver
         }
         // No answer text (only `reasoning`, or cut by max_tokens): name the finish reason in the call log, never the text.
         if (!is_string($text) || trim($text) === '') {
-            $finish = (string)($choice['finish_reason'] ?? '');
-            throw new AiException('bad_response', preg_match('/^[a-z_]{1,32}$/', $finish)
-                ? __('The AI provider answered without a text (finish reason: %1).', $finish)
-                : __('The AI provider answered without a text.'));
+            // A refusal is named by a fixed word; its text never reaches the log.
+            $refused = is_string($choice['message']['refusal'] ?? null) && trim($choice['message']['refusal']) !== '';
+            throw $this->noText($refused ? 'refusal' : (string)($choice['finish_reason'] ?? ''));
         }
         return [
             'text' => $text,
@@ -98,6 +97,14 @@ class OpenAiCompatible extends AbstractDriver
             'tokens_out' => $this->intOrNull($data['usage']['completion_tokens'] ?? null),
             'vision' => $images !== [],
         ];
+    }
+
+    /** bad_response naming a well-formed finish reason (any case, shown lowercased); anything else is not echoed. */
+    protected function noText(string $finish): AiException
+    {
+        return new AiException('bad_response', preg_match('/^[a-z_]{1,32}$/i', $finish)
+            ? __('The AI provider answered without a text (finish reason: %1).', strtolower($finish))
+            : __('The AI provider answered without a text.'));
     }
 
     /** @return array<string,string> */

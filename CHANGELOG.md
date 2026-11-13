@@ -30,6 +30,20 @@
 
 - Registry: SMCstylus SeoLite 1.2.0 (requires Main Core 1.28.0).
 
+## [1.28.2] - 2026-11-13
+
+### Fixed
+
+- OpenAI over the ChatGPT subscription: the model list is read from the Codex catalogue the subscription token gets on the same `/models` URL (`{"models":[{"slug","display_name","visibility","supported_in_api",…}]}`); only models with `visibility: list` (and not `supported_in_api: false`) are kept, labelled with `display_name`. Status no longer shows "0 models" and Default Model can be chosen. No model name is written in the code.
+- OpenAI over the ChatGPT subscription: requests use the Codex request shape (openai/codex `codex-rs/core/src/client.rs`, commit 69231e1): `input` is a list of message items (`input_text`), the system text a `developer` message, `store: false`, `stream: true`; Thinking off/low sends `reasoning.effort: low` (the lowest level the catalogue offers), "default" sends none. No `temperature` or `max_output_tokens` on this path (Codex sends neither). The answer is read as a stream (it comes without a Content-Type header). The API-key request is unchanged.
+- `bad_response` messages: `finish_reason` is matched in any case and shown lowercased (`MAX_TOKENS` -> `max_tokens`); a refusal is named by the fixed word `refusal` (OpenAI-compatible `message.refusal`, Responses `refusal` parts and stream events), never its text; a blank Responses text counts as no answer.
+
+### Changed
+
+- `Connector::auth()` marks the ChatGPT subscription with `chatgpt: true` for the driver.
+- The HTTP client's User-Agent carries 1.28.2.
+- Registry: SMCstylus Main Core 1.28.2, SMCstylus SeoLite 1.3.0.
+
 ## [1.28.1] - 2026-11-13
 
 ### Fixed
