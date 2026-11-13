@@ -14,6 +14,9 @@ namespace SMCstylus\MainCore\Model\Ai\Driver;
 
 class OpenAiResponses extends OpenAiCompatible
 {
+    /** Reasoning efforts from lightest to heaviest, to find the nearest one a model offers. */
+    private const EFFORTS = ['none', 'minimal', 'low', 'medium', 'high', 'xhigh', 'max', 'ultra'];
+
     /**
      * The ChatGPT subscription token lists the Codex catalogue on the same /models URL: {"models":[{slug,display_name,
      * visibility,supported_in_api,…}]} (openai/codex codex-rs/codex-api/src/endpoint/models.rs). Only listed models.
@@ -31,7 +34,11 @@ class OpenAiResponses extends OpenAiCompatible
                 continue;
             }
             $label = is_string($m['display_name'] ?? null) && $m['display_name'] !== '' ? $m['display_name'] : $m['slug'];
-            $out[] = ['id' => $m['slug'], 'label' => $label, 'free' => false];
+            $efforts = array_values(array_intersect(self::EFFORTS, array_map(
+                static fn($l): string => is_array($l) && is_string($l['effort'] ?? null) ? $l['effort'] : '',
+                (array)($m['supported_reasoning_levels'] ?? [])
+            )));
+            $out[] = ['id' => $m['slug'], 'label' => $label, 'free' => false] + ($efforts ? ['efforts' => $efforts] : []);
         }
         return $out;
     }
@@ -51,18 +58,18 @@ class OpenAiResponses extends OpenAiCompatible
         } else {
             $payload = $this->apiKeyPayload($model, $prompt, $images, $options);
         }
-        $resp = $this->call(
-            'POST',
-            $baseUrl . '/responses',
-            $this->encode($payload),
-            $this->headers($provider, $auth),
-            self::GENERATE_TIMEOUT
-        );
+        $headers = $this->headers($provider, $auth);
+        if (!empty($auth['chatgpt'])) {
+            $headers['Accept'] = 'text/event-stream';
+        }
+        $resp = $this->call('POST', $baseUrl . '/responses', $this->encode($payload), $headers, self::GENERATE_TIMEOUT);
         // The ChatGPT path asks for a stream, and its answer comes without a Content-Type header (measured 13.11).
         $isSse = !empty($auth['chatgpt']) || str_contains(strtolower($resp['headers']['Content-Type'] ?? ''), 'text/event-stream');
-        [$text, $in, $out, $refused] = $isSse ? $this->fromStream($resp['body']) : $this->fromJson($this->decode($resp['body']));
-        if ($text === null || trim($text) === '') {
-            throw $this->noText($refused ? 'refusal' : '');
+        // $cause: null for a finished answer, else why it has no (whole) text: refusal, the incomplete reason, the
+        // error code, or '' (a stream cut before response.completed). A cut answer is never passed on as a success.
+        [$text, $in, $out, $cause] = $isSse ? $this->fromStream($resp['body']) : $this->fromJson($this->decode($resp['body']));
+        if ($cause !== null || $text === null || trim($text) === '') {
+            throw $this->noText((string)$cause);
         }
         return ['text' => $text, 'tokens_in' => $in, 'tokens_out' => $out, 'vision' => $images !== []];
     }
@@ -94,8 +101,14 @@ class OpenAiResponses extends OpenAiCompatible
     /**
      * ChatGPT subscription: the Codex request shape (openai/codex codex-rs/core/src/client.rs build_responses_request,
      * commit 69231e1): input is a list of message items, the system text a developer message, store false, stream
-     * true, reasoning effort. Codex sends no temperature or max_output_tokens. Reasoning: off/low -> low (the lowest
-     * level the catalogue offers), default -> none sent (the model's default).
+     * true, reasoning effort. No temperature (Codex sends none). max_output_tokens is accepted (probed 13.11: the
+     * answer ends with response.incomplete, reason max_output_tokens), so the caller's max_tokens is sent.
+     * Reasoning, against the levels the model's catalogue entry lists (options['efforts']):
+     *  - off: this backend cannot switch reasoning off, so the model's LOWEST listed level is sent ("none" only when
+     *    the model lists it);
+     *  - low: "low", or the nearest listed level when the model has no "low";
+     *  - default: nothing sent (the model's own default).
+     * Without listed levels (old stored list), off/low send "low".
      */
     private function chatGptPayload(string $model, string $prompt, array $images, array $options): array
     {
@@ -109,13 +122,27 @@ class OpenAiResponses extends OpenAiCompatible
         }
         $input[] = ['type' => 'message', 'role' => 'user', 'content' => $parts];
         $payload = ['model' => $model, 'input' => $input, 'store' => false, 'stream' => true];
-        if (in_array($options['reasoning'] ?? null, ['off', 'low'], true)) {
-            $payload['reasoning'] = ['effort' => 'low'];
+        if (isset($options['max_tokens'])) {
+            $payload['max_output_tokens'] = $options['max_tokens'];
+        }
+        $mode = $options['reasoning'] ?? null;
+        if ($mode === 'off' || $mode === 'low') {
+            $levels = array_values(array_intersect(self::EFFORTS, (array)($options['efforts'] ?? [])));
+            $payload['reasoning'] = ['effort' => $levels ? ($mode === 'off' ? $levels[0] : $this->nearest('low', $levels)) : 'low'];
         }
         return $payload;
     }
 
-    /** @return array{?string,?int,?int,bool} */
+    /** The listed level closest to $want on the EFFORTS scale; on a tie the lighter one. */
+    private function nearest(string $want, array $levels): string
+    {
+        $rank = array_flip(self::EFFORTS);
+        usort($levels, static fn(string $a, string $b): int
+            => [abs($rank[$a] - $rank[$want]), $rank[$a]] <=> [abs($rank[$b] - $rank[$want]), $rank[$b]]);
+        return $levels[0];
+    }
+
+    /** @return array{?string,?int,?int,?string} */
     private function fromJson(array $data): array
     {
         $text = null;
@@ -128,31 +155,45 @@ class OpenAiResponses extends OpenAiCompatible
                 $refused = $refused || ($part['type'] ?? '') === 'refusal';
             }
         }
-        return [$text, $this->intOrNull($data['usage']['input_tokens'] ?? null), $this->intOrNull($data['usage']['output_tokens'] ?? null), $refused];
+        return [$text, $this->intOrNull($data['usage']['input_tokens'] ?? null), $this->intOrNull($data['usage']['output_tokens'] ?? null), $refused ? 'refusal' : null];
     }
 
-    /** @return array{?string,?int,?int,bool} */
+    /**
+     * Text deltas until response.completed. response.incomplete (incomplete_details.reason), response.failed
+     * (response.error.code), an error event (code) or no terminal event at all give a cause instead; a refusal wins.
+     *
+     * @return array{?string,?int,?int,?string}
+     */
     private function fromStream(string $body): array
     {
         $text = null;
         $refused = false;
+        $cause = '';
         $usage = [];
         foreach (preg_split('/\R/', $body) ?: [] as $line) {
             if (!str_starts_with($line, 'data:')) {
                 continue;
             }
-            $ev = json_decode(trim(substr($line, 5)), true);
+            $ev = json_decode(trim(substr($line, 5)), true, 512, JSON_INVALID_UTF8_SUBSTITUTE);
             if (!is_array($ev)) {
                 continue;
             }
-            if (($ev['type'] ?? '') === 'response.output_text.delta' && is_string($ev['delta'] ?? null)) {
+            $type = (string)($ev['type'] ?? '');
+            if ($type === 'response.output_text.delta' && is_string($ev['delta'] ?? null)) {
                 $text = ($text ?? '') . $ev['delta'];
-            } elseif (($ev['type'] ?? '') === 'response.completed') {
+            } elseif (in_array($type, ['response.completed', 'response.incomplete', 'response.failed'], true)) {
                 $usage = (array)($ev['response']['usage'] ?? []);
-            } elseif (str_starts_with((string)($ev['type'] ?? ''), 'response.refusal.')) {
+                $cause = match ($type) {
+                    'response.completed' => null,
+                    'response.incomplete' => (string)($ev['response']['incomplete_details']['reason'] ?? ''),
+                    default => (string)($ev['response']['error']['code'] ?? ''),
+                };
+            } elseif ($type === 'error') {
+                $cause = (string)($ev['code'] ?? $ev['error']['code'] ?? '');
+            } elseif (str_starts_with($type, 'response.refusal.')) {
                 $refused = true;
             }
         }
-        return [$text, $this->intOrNull($usage['input_tokens'] ?? null), $this->intOrNull($usage['output_tokens'] ?? null), $refused];
+        return [$text, $this->intOrNull($usage['input_tokens'] ?? null), $this->intOrNull($usage['output_tokens'] ?? null), $refused ? 'refusal' : $cause];
     }
 }

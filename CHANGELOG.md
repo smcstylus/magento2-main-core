@@ -30,6 +30,19 @@
 
 - Registry: SMCstylus SeoLite 1.2.0 (requires Main Core 1.28.0).
 
+## [1.28.3] - 2026-11-13
+
+### Fixed
+
+- OpenAI over the ChatGPT subscription: a streamed answer counts only when it ends with `response.completed`. `response.incomplete` (its `incomplete_details.reason`, e.g. `max_output_tokens`), `response.failed` (its `error.code`), an `error` event (its `code`) or a stream cut before any terminal event give `bad_response` naming that cause (well-formed codes only), never a success with a cut text. Stream events are decoded with invalid UTF-8 replaced by U+FFFD instead of being dropped.
+- OpenAI over the ChatGPT subscription: the reasoning effort follows the levels the model lists in the catalogue (`supported_reasoning_levels`, stored with the model list). Thinking "off" sends the model's lowest listed level (the backend cannot switch reasoning off; `none` only when the model lists it), "low" sends `low` or the nearest listed level, "default" sends none. A model list stored before 1.28.3 has no levels: off/low send `low` until the next refresh.
+- OpenAI over the ChatGPT subscription: the caller's `max_tokens` is sent as `max_output_tokens` (the backend accepts it: probed, the answer then ends with `response.incomplete`, reason `max_output_tokens`), and the request asks for `Accept: text/event-stream`.
+
+### Changed
+
+- The HTTP client's User-Agent carries 1.28.3.
+- Registry: SMCstylus Main Core 1.28.3.
+
 ## [1.28.2] - 2026-11-13
 
 ### Fixed
@@ -42,7 +55,7 @@
 
 - `Connector::auth()` marks the ChatGPT subscription with `chatgpt: true` for the driver.
 - The HTTP client's User-Agent carries 1.28.2.
-- Registry: SMCstylus Main Core 1.28.2, SMCstylus SeoLite 1.3.0.
+- Registry: SMCstylus Main Core 1.28.2.
 
 ## [1.28.1] - 2026-11-13
 

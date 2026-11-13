@@ -20,7 +20,7 @@ class ModelStore
     {
     }
 
-    /** @return array{connected:bool,reason:string,checked_at:int,models:list<array{id:string,label:string,free:bool,vision?:bool}>} */
+    /** @return array{connected:bool,reason:string,checked_at:int,models:list<array{id:string,label:string,free:bool,vision?:bool,efforts?:list<string>}>} */
     public function get(string $provider): array
     {
         $s = $this->flags->getFlagData('smc_ai_state_' . $provider);
@@ -31,7 +31,8 @@ class ModelStore
             'checked_at' => (int)($s['checked_at'] ?? 0),
             'models' => array_map(
                 static fn(array $m): array => ['id' => (string)$m['id'], 'label' => (string)$m['id'], 'free' => (bool)$m['free']]
-                    + (isset($m['vision']) ? ['vision' => (bool)$m['vision']] : []),
+                    + (isset($m['vision']) ? ['vision' => (bool)$m['vision']] : [])
+                    + (isset($m['efforts']) ? ['efforts' => array_values(array_filter((array)$m['efforts'], 'is_string'))] : []),
                 array_values(array_filter((array)($s['models'] ?? []), 'is_array'))
             ),
         ];
@@ -40,10 +41,11 @@ class ModelStore
     /** @param array<string,mixed> $state */
     public function save(string $provider, array $state): void
     {
-        // Only id, free and (when the list says) vision are kept per model (the label is the id); provider display names
-        // are not worth the bytes.
+        // Only id, free and (when the list says) vision and reasoning efforts are kept per model (the label is the id);
+        // provider display names are not worth the bytes.
         $state['models'] = array_map(
-            static fn(array $m): array => ['id' => $m['id'], 'free' => $m['free']] + (isset($m['vision']) ? ['vision' => $m['vision']] : []),
+            static fn(array $m): array => ['id' => $m['id'], 'free' => $m['free']] + (isset($m['vision']) ? ['vision' => $m['vision']] : [])
+                + (isset($m['efforts']) ? ['efforts' => $m['efforts']] : []),
             array_values((array)($state['models'] ?? []))
         );
         $this->flags->saveFlag('smc_ai_state_' . $provider, $state);

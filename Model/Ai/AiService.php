@@ -95,6 +95,9 @@ class AiService
                 || ($p === 'openai' && $this->settings->authMethod('openai') === 'chatgpt')) {
                 $images = [];
             }
+            if (isset($entry['efforts'])) {
+                $options['efforts'] = $entry['efforts']; // the reasoning levels the model lists (ChatGPT catalogue)
+            }
             $send = fn(array $imgs): array => $this->drivers->get($info['driver'])->generate(
                 $p,
                 $this->settings->baseUrl($p),
