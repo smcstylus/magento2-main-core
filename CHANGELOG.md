@@ -30,6 +30,22 @@
 
 - Registry: SMCstylus SeoLite 1.2.0 (requires Main Core 1.28.0).
 
+## [1.29.1] - 2026-11-13
+
+### Fixed
+
+- OpenAI (API key, JSON answers): a response with `status` `incomplete` or `failed`, or with `incomplete_details.reason`, is `bad_response` naming the reason or `error.code` (for example `max_output_tokens`), never a success with a cut text.
+- OpenAI over the ChatGPT subscription: an `error` event stays an error even when `response.completed` follows; non-string codes and reasons are not echoed (no Array-to-string warnings).
+- AI call log: a cut or failed answer keeps the token usage the provider reported (`AiException::$tokensIn` / `$tokensOut`).
+- `OptionText::text()`: labels a source model builds with `__()` (boolean Yes/No, status, country, custom sources) come in the target store view's locale: the translator is switched to that locale (frontend area) for the read only and switched back afterwards. Labels stored per store view (option tables) need no switch and get none. No full store emulation is done.
+- `OptionText::inStore()`: an attribute that had no store set has none again afterwards (was set to null).
+- AI model display names are stored on one line (control characters become spaces).
+
+### Changed
+
+- The HTTP client's User-Agent carries 1.29.1.
+- Registry: SMCstylus Main Core 1.29.1.
+
 ## [1.29.0] - 2026-11-13
 
 ### Added

@@ -69,7 +69,9 @@ class OpenAiResponses extends OpenAiCompatible
         // error code, or '' (a stream cut before response.completed). A cut answer is never passed on as a success.
         [$text, $in, $out, $cause] = $isSse ? $this->fromStream($resp['body']) : $this->fromJson($this->decode($resp['body']));
         if ($cause !== null || $text === null || trim($text) === '') {
-            throw $this->noText((string)$cause);
+            $e = $this->noText((string)$cause);
+            [$e->tokensIn, $e->tokensOut] = [$in, $out]; // the tokens were spent all the same
+            throw $e;
         }
         return ['text' => $text, 'tokens_in' => $in, 'tokens_out' => $out, 'vision' => $images !== []];
     }
@@ -142,6 +144,21 @@ class OpenAiResponses extends OpenAiCompatible
         return $levels[0];
     }
 
+    /**
+     * Why a Responses object has no whole answer: null when it is not cut (status completed or none given), else
+     * incomplete_details.reason, error.code or ''. Non-string values count as ''.
+     */
+    private function cause(array $response): ?string
+    {
+        $status = $response['status'] ?? null;
+        $reason = $response['incomplete_details']['reason'] ?? null;
+        $error = $response['error']['code'] ?? null;
+        if (!in_array($status, ['incomplete', 'failed'], true) && $reason === null) {
+            return null;
+        }
+        return is_string($reason) ? $reason : (is_string($error) ? $error : '');
+    }
+
     /** @return array{?string,?int,?int,?string} */
     private function fromJson(array $data): array
     {
@@ -155,12 +172,13 @@ class OpenAiResponses extends OpenAiCompatible
                 $refused = $refused || ($part['type'] ?? '') === 'refusal';
             }
         }
-        return [$text, $this->intOrNull($data['usage']['input_tokens'] ?? null), $this->intOrNull($data['usage']['output_tokens'] ?? null), $refused ? 'refusal' : null];
+        return [$text, $this->intOrNull($data['usage']['input_tokens'] ?? null), $this->intOrNull($data['usage']['output_tokens'] ?? null), $refused ? 'refusal' : $this->cause($data)];
     }
 
     /**
      * Text deltas until response.completed. response.incomplete (incomplete_details.reason), response.failed
-     * (response.error.code), an error event (code) or no terminal event at all give a cause instead; a refusal wins.
+     * (response.error.code), an error event (code, kept even if response.completed follows) or no terminal event at all
+     * give a cause instead; a refusal wins. Usage is kept from any terminal event.
      *
      * @return array{?string,?int,?int,?string}
      */
@@ -169,6 +187,7 @@ class OpenAiResponses extends OpenAiCompatible
         $text = null;
         $refused = false;
         $cause = '';
+        $error = null;
         $usage = [];
         foreach (preg_split('/\R/', $body) ?: [] as $line) {
             if (!str_starts_with($line, 'data:')) {
@@ -182,18 +201,16 @@ class OpenAiResponses extends OpenAiCompatible
             if ($type === 'response.output_text.delta' && is_string($ev['delta'] ?? null)) {
                 $text = ($text ?? '') . $ev['delta'];
             } elseif (in_array($type, ['response.completed', 'response.incomplete', 'response.failed'], true)) {
-                $usage = (array)($ev['response']['usage'] ?? []);
-                $cause = match ($type) {
-                    'response.completed' => null,
-                    'response.incomplete' => (string)($ev['response']['incomplete_details']['reason'] ?? ''),
-                    default => (string)($ev['response']['error']['code'] ?? ''),
-                };
+                $response = is_array($ev['response'] ?? null) ? $ev['response'] : [];
+                $usage = (array)($response['usage'] ?? []);
+                $cause = $type === 'response.completed' ? null : ($this->cause($response + ['status' => 'failed']) ?? '');
             } elseif ($type === 'error') {
-                $cause = (string)($ev['code'] ?? $ev['error']['code'] ?? '');
+                $code = $ev['code'] ?? $ev['error']['code'] ?? null;
+                $error = is_string($code) ? $code : '';
             } elseif (str_starts_with($type, 'response.refusal.')) {
                 $refused = true;
             }
         }
-        return [$text, $this->intOrNull($usage['input_tokens'] ?? null), $this->intOrNull($usage['output_tokens'] ?? null), $refused ? 'refusal' : $cause];
+        return [$text, $this->intOrNull($usage['input_tokens'] ?? null), $this->intOrNull($usage['output_tokens'] ?? null), $refused ? 'refusal' : ($error ?? $cause)];
     }
 }

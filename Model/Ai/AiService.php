@@ -137,7 +137,7 @@ class AiService
                 // LocalizedException only chains an \Exception, never an \Error.
                 $e = new AiException('bad_response', __($text), $e instanceof \Exception ? $e : null);
             }
-            $this->recorder->record($caller, $p, $m, null, null, $this->ms($start), $e->errorCode, $e->getMessage());
+            $this->recorder->record($caller, $p, $m, $e->tokensIn, $e->tokensOut, $this->ms($start), $e->errorCode, $e->getMessage());
             throw $e;
         }
     }

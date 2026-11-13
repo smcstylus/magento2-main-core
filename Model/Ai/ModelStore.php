@@ -42,14 +42,21 @@ class ModelStore
     public function save(string $provider, array $state): void
     {
         // Only id, free and (when the list says) vision and reasoning efforts are kept per model; the provider's display
-        // name only when it is not the id (up to 100 characters).
+        // name only when it is not the id (control characters as spaces, up to 100 characters).
         $state['models'] = array_map(
             static fn(array $m): array => ['id' => $m['id'], 'free' => $m['free']]
-                + (($m['label'] ?? $m['id']) !== $m['id'] ? ['label' => mb_substr((string)$m['label'], 0, 100)] : [])
+                + (($label = self::label($m)) !== '' && $label !== $m['id'] ? ['label' => $label] : [])
                 + (isset($m['vision']) ? ['vision' => $m['vision']] : [])
                 + (isset($m['efforts']) ? ['efforts' => $m['efforts']] : []),
             array_values((array)($state['models'] ?? []))
         );
         $this->flags->saveFlag('smc_ai_state_' . $provider, $state);
+    }
+
+    /** The display name on one line (control characters as spaces), at most 100 characters. */
+    private static function label(array $m): string
+    {
+        $label = preg_replace('/[\x00-\x1F\x7F]+/u', ' ', mb_scrub((string)($m['label'] ?? ''), 'UTF-8'));
+        return mb_substr(trim((string)$label), 0, 100);
     }
 }

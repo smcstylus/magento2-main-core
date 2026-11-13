@@ -17,6 +17,10 @@ use Magento\Framework\Phrase;
 
 class AiException extends LocalizedException
 {
+    /** Tokens the provider reports for an answer that still failed (cut or failed stream), for the call log. */
+    public ?int $tokensIn = null;
+    public ?int $tokensOut = null;
+
     /**
      * @param string $errorCode disabled|provider_disabled|not_configured|not_connected|unknown_model|not_allowed
      *                          |timeout|http_<status>|bad_response|reconnect_required

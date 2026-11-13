@@ -13,7 +13,14 @@ declare(strict_types=1);
 namespace SMCstylus\MainCore\Model\Catalog;
 
 use Magento\Eav\Model\Entity\Attribute\AbstractAttribute;
+use Magento\Eav\Model\Entity\Attribute\Source\Table;
+use Magento\Framework\App\Area;
+use Magento\Framework\App\Config\ScopeConfigInterface;
+use Magento\Framework\App\ObjectManager;
+use Magento\Framework\App\State;
 use Magento\Framework\DataObject;
+use Magento\Framework\TranslateInterface;
+use Magento\Store\Model\ScopeInterface;
 
 /**
  * Source models read option texts at the attribute's own store, which is unset on catalog attributes, so they fall
@@ -25,28 +32,70 @@ final class OptionText
      * The value text of $attribute on $entity as the frontend model shows it, in store view $storeId: select and
      * boolean -> the option label, multiselect -> the labels joined with ", ", anything else -> the value itself.
      * Empty or unknown -> ''.
+     *
+     * Labels stored per store view (option tables, source model Table) come from the attribute's store. Labels a
+     * source model builds with __() (boolean Yes/No, status, country, custom sources) are translated, so for those
+     * the translator is switched to the store view's locale (frontend area) for the read only and switched back
+     * afterwards; no full store emulation (design, theme, URL) is done. This takes effect where phrases render through
+     * the translator, i.e. once an area's translate part is loaded (web requests, store emulation); a CLI or cron run
+     * that never loaded it renders the source text.
      */
     public static function text(AbstractAttribute $attribute, DataObject $entity, int $storeId): string
     {
-        $value = self::inStore($attribute, $storeId, static fn() => $attribute->getFrontend()->getValue($entity));
-        return is_scalar($value) || $value instanceof \Stringable ? (string)$value : '';
+        $read = static function () use ($attribute, $entity): string {
+            $value = $attribute->getFrontend()->getValue($entity);
+            // Rendered here, while the store and the locale are set: a Phrase translates when it is cast.
+            return is_scalar($value) || $value instanceof \Stringable ? (string)$value : '';
+        };
+        $translated = $attribute->usesSource() && !$attribute->getSource() instanceof Table;
+        return self::inStore($attribute, $storeId, $translated ? static fn(): string => self::inLocale($storeId, $read) : $read);
     }
 
     /**
      * Runs $read with the attribute set to $storeId. The attribute instance is shared (EAV config), so its store is
-     * restored afterwards, also when $read throws.
+     * restored afterwards (unset again when it had none), also when $read throws.
      *
      * @param callable():mixed $read
      * @return mixed what $read returns
      */
     public static function inStore(AbstractAttribute $attribute, int $storeId, callable $read): mixed
     {
+        $had = $attribute->hasData('store_id');
         $previous = $attribute->getData('store_id');
         $attribute->setData('store_id', $storeId);
         try {
             return $read();
         } finally {
-            $attribute->setData('store_id', $previous);
+            $had ? $attribute->setData('store_id', $previous) : $attribute->unsetData('store_id');
+        }
+    }
+
+    /**
+     * Runs $read with the translator on the store view's locale (frontend area), then puts the previous locale and area
+     * back. Nothing is switched when the locale is already the current one.
+     * ponytail: two translation loads per call when the locales differ (each served from the translation cache after
+     * the first); group reads per store if a caller loops over many entities.
+     */
+    private static function inLocale(int $storeId, callable $read): mixed
+    {
+        // Static helper: the shared translator and config come from the object manager.
+        $om = ObjectManager::getInstance();
+        $translate = $om->get(TranslateInterface::class);
+        $locale = (string)$om->get(ScopeConfigInterface::class)->getValue('general/locale/code', ScopeInterface::SCOPE_STORE, $storeId);
+        $previous = (string)$translate->getLocale();
+        if ($locale === '' || $locale === $previous) {
+            return $read();
+        }
+        try {
+            $area = $om->get(State::class)->getAreaCode();
+        } catch (\Throwable) {
+            $area = Area::AREA_FRONTEND;
+        }
+        $translate->setLocale($locale)->loadData(Area::AREA_FRONTEND);
+        try {
+            return $read();
+        } finally {
+            $translate->setLocale($previous)->loadData($area);
         }
     }
 }
