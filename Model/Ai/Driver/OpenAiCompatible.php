@@ -76,9 +76,21 @@ class OpenAiCompatible extends AbstractDriver
             self::GENERATE_TIMEOUT
         );
         $data = $this->decode($resp['body']);
-        $text = $data['choices'][0]['message']['content'] ?? null;
-        if (!is_string($text)) {
-            throw new AiException('bad_response', __('The AI provider answered without a text.'));
+        $choice = (array)($data['choices'][0] ?? []);
+        $text = $choice['message']['content'] ?? null;
+        // Some gateways send the answer as content parts: [{"type":"text","text":...}, {"type":"thinking",...}].
+        if (is_array($text)) {
+            $text = implode('', array_map(
+                static fn($part): string => is_array($part) && ($part['type'] ?? '') === 'text' && is_string($part['text'] ?? null) ? $part['text'] : '',
+                $text
+            ));
+        }
+        // No answer text (only `reasoning`, or cut by max_tokens): name the finish reason in the call log, never the text.
+        if (!is_string($text) || trim($text) === '') {
+            $finish = (string)($choice['finish_reason'] ?? '');
+            throw new AiException('bad_response', preg_match('/^[a-z_]{1,32}$/', $finish)
+                ? __('The AI provider answered without a text (finish reason: %1).', $finish)
+                : __('The AI provider answered without a text.'));
         }
         return [
             'text' => $text,
@@ -120,6 +132,10 @@ class OpenAiCompatible extends AbstractDriver
 
     private function isFree(array $m): bool
     {
+        // The provider's own flag wins when it has one (Kilo Code: boolean `isFree` on every /models entry).
+        if (is_bool($m['isFree'] ?? null)) {
+            return $m['isFree'];
+        }
         if (str_ends_with((string)$m['id'], ':free')) {
             return true;
         }

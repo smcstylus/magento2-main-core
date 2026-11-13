@@ -308,6 +308,7 @@ The AI provider could not be reached: %1,Le fournisseur IA est injoignable : %1
 The AI provider answered HTTP %1: %2,Le fournisseur IA a répondu HTTP %1 : %2
 The AI provider answered with something that is not JSON.,Le fournisseur IA a répondu autre chose que du JSON.
 The AI provider answered without a text.,Le fournisseur IA a répondu sans texte.
+The AI provider answered without a text (finish reason: %1).,Le fournisseur IA a répondu sans texte (motif de fin : %1).
 Cloudflare needs the Account ID.,Cloudflare nécessite l'identifiant du compte.
 ChatGPT sign-in answered: %1,La connexion ChatGPT a répondu : %1
 The ChatGPT session ended. Connect with ChatGPT again in the AI settings.,La session ChatGPT est terminée. Reconnectez-vous avec ChatGPT dans les réglages IA.

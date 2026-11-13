@@ -30,6 +30,19 @@
 
 - Registry: SMCstylus SeoLite 1.2.0 (requires Main Core 1.28.0).
 
+## [1.28.1] - 2026-11-13
+
+### Fixed
+
+- AI model lists: a provider's own boolean `isFree` flag (Kilo Code sends one on every `/models` entry) now decides whether a model is free; the `:free` suffix and zero prices stay the test for providers without it (OpenRouter). Kilo models priced 0/0 but marked `isFree: false` no longer show as free.
+- OpenAI-compatible answers: content sent as parts (`[{"type":"text",...}]`) is read as text; blank content counts as no answer like missing content, and the `bad_response` error names the provider's `finish_reason` (for example `length` when the model spent `max_tokens` on reasoning), never the answer text.
+
+### Changed
+
+- The HTTP client's User-Agent carries 1.28.1.
+- Registry: SMCstylus Main Core 1.28.1.
+- Text of the finish-reason error in en, ro, fr, de and it.
+
 ## [1.28.0] - 2026-11-13
 
 ### Added

@@ -308,6 +308,7 @@ The AI provider could not be reached: %1,Der KI-Anbieter ist nicht erreichbar: %
 The AI provider answered HTTP %1: %2,Der KI-Anbieter antwortete mit HTTP %1: %2
 The AI provider answered with something that is not JSON.,"Der KI-Anbieter antwortete mit etwas, das kein JSON ist."
 The AI provider answered without a text.,Der KI-Anbieter antwortete ohne Text.
+The AI provider answered without a text (finish reason: %1).,Der KI-Anbieter antwortete ohne Text (Abbruchgrund: %1).
 Cloudflare needs the Account ID.,Cloudflare benötigt die Account-ID.
 ChatGPT sign-in answered: %1,Die ChatGPT-Anmeldung antwortete: %1
 The ChatGPT session ended. Connect with ChatGPT again in the AI settings.,Die ChatGPT-Sitzung ist beendet. Verbinden Sie sich in den KI-Einstellungen erneut mit ChatGPT.

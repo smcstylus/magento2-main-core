@@ -308,6 +308,7 @@ The AI provider could not be reached: %1,The AI provider could not be reached: %
 The AI provider answered HTTP %1: %2,The AI provider answered HTTP %1: %2
 The AI provider answered with something that is not JSON.,The AI provider answered with something that is not JSON.
 The AI provider answered without a text.,The AI provider answered without a text.
+The AI provider answered without a text (finish reason: %1).,The AI provider answered without a text (finish reason: %1).
 Cloudflare needs the Account ID.,Cloudflare needs the Account ID.
 ChatGPT sign-in answered: %1,ChatGPT sign-in answered: %1
 The ChatGPT session ended. Connect with ChatGPT again in the AI settings.,The ChatGPT session ended. Connect with ChatGPT again in the AI settings.

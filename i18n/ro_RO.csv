@@ -308,6 +308,7 @@ The AI provider could not be reached: %1,Providerul AI nu a putut fi contactat: 
 The AI provider answered HTTP %1: %2,Providerul AI a răspuns HTTP %1: %2
 The AI provider answered with something that is not JSON.,Providerul AI a răspuns cu ceva care nu este JSON.
 The AI provider answered without a text.,Providerul AI a răspuns fără text.
+The AI provider answered without a text (finish reason: %1).,Providerul AI a răspuns fără text (motiv de oprire: %1).
 Cloudflare needs the Account ID.,Cloudflare cere Account ID.
 ChatGPT sign-in answered: %1,Autentificarea ChatGPT a răspuns: %1
 The ChatGPT session ended. Connect with ChatGPT again in the AI settings.,Sesiunea ChatGPT s-a încheiat. Conectează-te din nou cu ChatGPT în setările AI.
