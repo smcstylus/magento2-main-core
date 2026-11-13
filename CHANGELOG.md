@@ -30,6 +30,18 @@
 
 - Registry: SMCstylus SeoLite 1.2.0 (requires Main Core 1.28.0).
 
+## [1.29.0] - 2026-11-13
+
+### Added
+
+- `Model\Catalog\OptionText`: attribute value texts of a given store view, whatever the current store is (catalog attributes have no store of their own, so their source models otherwise read the current store's labels: the default store view in cron/CLI, admin in the back office). `OptionText::text(AbstractAttribute $attribute, DataObject $entity, int $storeId): string` returns the value as the attribute's frontend model shows it in that store view (select and boolean: the option label, multiselect: the labels joined with ", ", other inputs: the value; empty or unknown: ''). `OptionText::inStore(AbstractAttribute $attribute, int $storeId, callable $read): mixed` runs any read with the attribute set to that store view. Both put the attribute's previous store back afterwards (also when the read throws), since the attribute instance is shared.
+
+### Changed
+
+- AI model lists keep the provider's display name when it differs from the id (up to 100 characters), and the Default Model select shows it with the id: "GPT-6-Luna (gpt-6-luna)". Lists stored before 1.29.0 show ids until their next refresh.
+- The HTTP client's User-Agent carries 1.29.0.
+- Registry: SMCstylus Main Core 1.29.0.
+
 ## [1.28.3] - 2026-11-13
 
 ### Fixed

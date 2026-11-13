@@ -40,7 +40,9 @@ class AiModelField extends Field
         $known = [];
         foreach ($models as $m) {
             $known[$m['id']] = true;
-            $options[] = ['value' => $m['id'], 'label' => $m['id'] . ($m['free'] ? ' (free)' : '')];
+            // The provider's display name when it has one, the id beside it: "GPT-6-Luna (gpt-6-luna)".
+            $label = $m['label'] !== $m['id'] ? $m['label'] . ' (' . $m['id'] . ')' : $m['id'];
+            $options[] = ['value' => $m['id'], 'label' => $label . ($m['free'] ? ' (free)' : '')];
         }
         $saved = (string)$element->getValue();
         if ($saved !== '' && !isset($known[$saved])) {
