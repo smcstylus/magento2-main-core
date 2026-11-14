@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Registry: SMCstylus Product Add-ons 1.1.0, Product Attachments 1.5.0, Product Icons 1.1.0, Product Feed 1.5.0, Reviews 1.1.0, Newsletter Coupon 1.7.0, CSP Manager 1.3.0, Cron Manager 1.2.0 (admin tab bar; require Main Core 1.30.5).
+
 - Registry: SMCstylus Cron Manager 1.1.2.
 
 - Registry: SMCstylus Gallery 1.1.0; SMCstylus SeoLite up to 1.7.1 (requires Main Core 1.30.2).

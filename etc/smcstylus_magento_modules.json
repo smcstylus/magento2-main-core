@@ -570,9 +570,9 @@
     "module": "SMCstylus_CspManager",
     "slug": "csp-manager",
     "title": "CSP Manager",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "license": "MIT",
-    "release_date": "2026-10-28",
+    "release_date": "2026-11-14",
     "magento": {
       "min": "2.4.6",
       "maxTested": "2.4.6-p15",
@@ -586,7 +586,7 @@
       "maxTested": "8.5"
     },
     "requires": [
-      "SMCstylus_MainCore>=1.8.4"
+      "SMCstylus_MainCore>=1.30.5"
     ],
     "urls": {
       "repository": "https://github.com/smcstylus/magento2-csp-manager",
@@ -794,9 +794,9 @@
     "module": "SMCstylus_NewsletterCoupon",
     "slug": "newsletter-coupon",
     "title": "Newsletter Coupon",
-    "version": "1.6.0",
+    "version": "1.7.0",
     "license": "MIT",
-    "release_date": "2026-11-10",
+    "release_date": "2026-11-14",
     "magento": {
       "min": "2.4.6",
       "maxTested": "2.4.6-p15",
@@ -810,7 +810,7 @@
       "maxTested": "8.1"
     },
     "requires": [
-      "SMCstylus_MainCore>=1.13.0"
+      "SMCstylus_MainCore>=1.30.5"
     ],
     "urls": {
       "repository": "https://github.com/smcstylus/magento2-newsletter-coupon",
@@ -831,7 +831,7 @@
     "module": "SMCstylus_CronManager",
     "slug": "cron-manager",
     "title": "Cron Manager",
-    "version": "1.1.2",
+    "version": "1.2.0",
     "license": "MIT",
     "release_date": "2026-11-14",
     "magento": {
@@ -847,7 +847,7 @@
       "maxTested": "8.1"
     },
     "requires": [
-      "SMCstylus_MainCore>=1.14.0"
+      "SMCstylus_MainCore>=1.30.5"
     ],
     "urls": {
       "repository": "https://github.com/smcstylus/magento2-cron-manager",
@@ -868,9 +868,9 @@
     "module": "SMCstylus_ProductFeed",
     "slug": "product-feed",
     "title": "Product Feed",
-    "version": "1.4.0",
+    "version": "1.5.0",
     "license": "MIT",
-    "release_date": "2026-11-11",
+    "release_date": "2026-11-14",
     "magento": {
       "min": "2.4.6",
       "maxTested": "2.4.6-p15",
@@ -884,7 +884,7 @@
       "maxTested": "8.1"
     },
     "requires": [
-      "SMCstylus_MainCore>=1.14.0"
+      "SMCstylus_MainCore>=1.30.5"
     ],
     "urls": {
       "repository": "https://github.com/smcstylus/magento2-product-feed",
@@ -905,9 +905,9 @@
     "module": "SMCstylus_ProductAttachments",
     "slug": "product-attachments",
     "title": "Product Attachments",
-    "version": "1.4.0",
+    "version": "1.5.0",
     "license": "MIT",
-    "release_date": "2026-11-01",
+    "release_date": "2026-11-14",
     "magento": {
       "min": "2.4.6",
       "maxTested": "2.4.6-p15",
@@ -921,7 +921,7 @@
       "maxTested": "8.1"
     },
     "requires": [
-      "SMCstylus_MainCore>=1.20.0"
+      "SMCstylus_MainCore>=1.30.5"
     ],
     "urls": {
       "repository": "https://github.com/smcstylus/magento2-product-attachments",
@@ -1053,12 +1053,12 @@
     "module": "SMCstylus_ProductAddons",
     "slug": "product-addons",
     "title": "Product Add-ons",
-    "version": "1.0.2",
+    "version": "1.1.0",
     "license": "MIT",
-    "release_date": "2026-11-04",
+    "release_date": "2026-11-14",
     "magento": {"min": "2.4.6", "maxTested": "2.4.6-p15", "edition": ["CE"]},
     "php": {"min": "8.1", "maxTested": "8.1"},
-    "requires": ["SMCstylus_MainCore>=1.12.0"],
+    "requires": ["SMCstylus_MainCore>=1.30.5"],
     "urls": {
       "repository": "https://github.com/smcstylus/magento2-product-addons",
       "docs": "https://github.com/smcstylus/magento2-product-addons#readme",
@@ -1073,12 +1073,12 @@
     "module": "SMCstylus_ProductIcons",
     "slug": "product-icons",
     "title": "Product Icons",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "license": "MIT",
-    "release_date": "2026-11-01",
+    "release_date": "2026-11-14",
     "magento": {"min": "2.4.6", "maxTested": "2.4.6-p15", "edition": ["CE"]},
     "php": {"min": "8.1", "maxTested": "8.1"},
-    "requires": ["SMCstylus_MainCore>=1.20.1"],
+    "requires": ["SMCstylus_MainCore>=1.30.5"],
     "urls": {
       "repository": "https://github.com/smcstylus/magento2-product-icons",
       "docs": "https://github.com/smcstylus/magento2-product-icons#readme",
@@ -1207,9 +1207,9 @@
     "module": "SMCstylus_Reviews",
     "slug": "reviews",
     "title": "Reviews",
-    "version": "1.0.1",
+    "version": "1.1.0",
     "license": "MIT",
-    "release_date": "2026-11-04",
+    "release_date": "2026-11-14",
     "magento": {
       "min": "2.4.6",
       "maxTested": "2.4.6-p15",
@@ -1223,7 +1223,7 @@
       "maxTested": "8.1"
     },
     "requires": [
-      "SMCstylus_MainCore>=1.14.0"
+      "SMCstylus_MainCore>=1.30.5"
     ],
     "urls": {
       "repository": "https://github.com/smcstylus/magento2-reviews",
