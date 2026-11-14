@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Registry: SMCstylus Gallery 1.1.0; SMCstylus SeoLite up to 1.7.1 (requires Main Core 1.30.2).
+
 - Registry: SMCstylus Gallery 1.0.0 (new, icon `ri-gallery-line`).
 
 - Registry: SMCstylus Mail Manager 1.0.0 (new, icon `ri-mail-settings-line`), then 1.0.1 and 1.0.2.
@@ -31,6 +33,16 @@
 - Registry: SMCstylus Dashboard 1.11.0 (requires Main Core 1.28.0).
 
 - Registry: SMCstylus SeoLite 1.2.0 (requires Main Core 1.28.0).
+
+## [1.30.4] - 2026-11-14
+
+### Added
+
+- Admin: file inputs on every SMCstylus page, settings section and form block look like the admin's own buttons (the chosen file name beside them, hover and keyboard focus states) instead of the browser's native control. Magento's own pages are unchanged; inputs a module already styles itself are left alone.
+
+### Changed
+
+- The HTTP client's User-Agent carries 1.30.4.
 
 ## [1.30.3] - 2026-11-14
 
