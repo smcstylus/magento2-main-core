@@ -30,6 +30,24 @@
 
 - Registry: SMCstylus SeoLite 1.2.0 (requires Main Core 1.28.0).
 
+## [1.30.1] - 2026-11-14
+
+### Added
+
+- AI: the ChatGPT subscription now also takes public `https` image URLs (the backend fetches them; a probe on 14.11 measured the same tokens as the same image sent as a data URI). `http` URLs, `localhost` / `*.localhost` hosts, private, loopback, link-local and reserved IP literals (IPv4-mapped IPv6 included) and numeric hosts that are not plain IPs are left out (`OpenAiResponses::chatGptImage()`).
+- AI: optional `image_fallback` for `AiService::generate()`: data URIs the caller already holds for its URL images. When the provider refuses a request with URL images (HTTP 400/413/415/422), it is sent once more with the data URIs instead of the URLs, then, if refused again, without images as before. Without `image_fallback` the refusal goes straight to text only, as before.
+- AI: `AiService::IMAGES_MAX` (15 000 000 characters): the total of all images of one request; the images that would pass it are dropped before the call. It keeps a request under 20 MB, the smallest provider cap (Gemini inline data).
+
+### Fixed
+
+- AI: `AiService` keeps only the images the driver can send (data URIs for Gemini; data URIs and the allowed `https` URLs for the ChatGPT subscription), so a 400 on a request that ends up without images is no longer sent a second time unchanged.
+- AI: `vision` is `true` only when every image the caller gave was sent; one dropped (invalid, too big, over the total, not usable by the driver) gives `false`.
+
+### Changed
+
+- The HTTP client's User-Agent carries 1.30.1.
+- Registry: SMCstylus Main Core 1.30.1.
+
 ## [1.30.0] - 2026-11-14
 
 ### Added

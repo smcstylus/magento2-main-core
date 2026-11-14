@@ -55,11 +55,11 @@ class OpenAiResponses extends OpenAiCompatible
         array $options
     ): array {
         // Images: Responses format, {"type":"input_image","image_url":...,"detail"?}, an https URL or a data URI. The
-        // ChatGPT path sends data URIs only, as Codex does for user images (protocol/src/models.rs
-        // local_image_content_items); a URL there would be fetched by the backend, which is not verified.
+        // ChatGPT path takes data URIs (as Codex sends user images, protocol/src/models.rs local_image_content_items)
+        // and public https URLs (the backend fetches them: probed 14.11, same tokens as the data URI).
         $images = (array)($options['images'] ?? []);
         if (!empty($auth['chatgpt'])) {
-            $images = array_values(array_filter($images, static fn($i): bool => is_string($i) && str_starts_with($i, 'data:image/')));
+            $images = array_values(array_filter($images, static fn($i): bool => is_string($i) && self::chatGptImage($i)));
             $payload = $this->chatGptPayload($model, $prompt, $images, $options);
         } else {
             $payload = $this->apiKeyPayload($model, $prompt, $images, $options);
@@ -79,7 +79,38 @@ class OpenAiResponses extends OpenAiCompatible
             [$e->tokensIn, $e->tokensOut] = [$in, $out]; // the tokens were spent all the same
             throw $e;
         }
-        return ['text' => $text, 'tokens_in' => $in, 'tokens_out' => $out, 'vision' => $images !== []];
+        // vision: every image given was sent (one left out = the answer did not see the whole set).
+        $vision = $images !== [] && count($images) === count((array)($options['images'] ?? []));
+        return ['text' => $text, 'tokens_in' => $in, 'tokens_out' => $out, 'vision' => $vision];
+    }
+
+    /**
+     * An image the ChatGPT path sends: a data:image/ URI, or an https URL whose host is a name (not localhost or
+     * *.localhost) or a public IP. Private, loopback, link-local and reserved IP literals, and numeric hosts that are
+     * not plain IPs (127.1, 2130706433, 0x7f.0.0.1), are refused, so the backend is never pointed at an internal
+     * address. ponytail: no DNS lookup; a public name that resolves to a private address still passes (the fetch
+     * happens on the provider's network, not ours).
+     */
+    public static function chatGptImage(string $image): bool
+    {
+        if (str_starts_with($image, 'data:image/')) {
+            return true;
+        }
+        $p = parse_url($image);
+        $host = strtolower(rtrim(trim((string)($p['host'] ?? ''), '[]'), '.'));
+        if (strtolower((string)($p['scheme'] ?? '')) !== 'https' || $host === '' || $host === 'localhost'
+            || str_ends_with($host, '.localhost')) {
+            return false;
+        }
+        if (filter_var($host, FILTER_VALIDATE_IP) !== false) {
+            // An IPv4-mapped IPv6 (::ffff:127.0.0.1, ::ffff:7f00:1) is checked as the IPv4 it carries.
+            $bin = (string)inet_pton($host);
+            if (strlen($bin) === 16 && str_starts_with($bin, str_repeat("\0", 10) . "\xff\xff")) {
+                $host = (string)inet_ntop(substr($bin, 12));
+            }
+            return filter_var($host, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE) !== false;
+        }
+        return !preg_match('/^(0x[0-9a-f]*|\d+)(\.(0x[0-9a-f]*|\d*))*$/i', $host);
     }
 
     /** API key: the request as before (input a string unless images are sent). */
