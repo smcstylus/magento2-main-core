@@ -536,3 +536,12 @@ li[data-ui-id="menu-smcstylus-maincore-section-about"] > .submenu::after {
     cursor: not-allowed;
     opacity: .5;
 }
+/* the tab bar and the page buttons (Add, Save…) share one row; on narrow screens the buttons wrap under */
+.page-main-actions:has(> .smc-module-nav) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 20px;
+}
+.page-main-actions:has(> .smc-module-nav) > .page-actions-placeholder:empty { display: none; }
+.page-main-actions:has(> .smc-module-nav) > .page-actions:not(._fixed) { float: none; margin-left: auto; }

@@ -34,6 +34,16 @@
 
 - Registry: SMCstylus SeoLite 1.2.0 (requires Main Core 1.28.0).
 
+## [1.30.5] - 2026-11-14
+
+### Fixed
+
+- Admin: on a module page with the tab bar, the page buttons (Add, Upload…) sat on a second row under the tabs. They now share one row, the buttons on the right; on a narrow screen the buttons wrap under the tabs.
+
+### Changed
+
+- The HTTP client's User-Agent carries 1.30.5.
+
 ## [1.30.4] - 2026-11-14
 
 ### Added
