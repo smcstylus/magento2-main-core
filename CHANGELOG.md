@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Registry: SMCstylus Cron Manager 1.1.2.
+
 - Registry: SMCstylus Gallery 1.1.0; SMCstylus SeoLite up to 1.7.1 (requires Main Core 1.30.2).
 
 - Registry: SMCstylus Gallery 1.0.0 (new, icon `ri-gallery-line`).
