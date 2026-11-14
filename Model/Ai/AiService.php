@@ -13,7 +13,7 @@ declare(strict_types=1);
 namespace SMCstylus\MainCore\Model\Ai;
 
 use SMCstylus\MainCore\Model\Ai\ChatGpt\TokenStore;
-use SMCstylus\MainCore\Model\Ai\Driver\OpenAiResponses;
+use SMCstylus\MainCore\Model\Ai\Driver\AbstractDriver;
 
 class AiService
 {
@@ -30,6 +30,9 @@ class AiService
     /** HTTP codes that mean "not with these images": the request is sent again with the next image set. */
     private const IMAGE_REFUSED = ['http_400', 'http_413', 'http_415', 'http_422'];
 
+    /** Request too large: the embedded fallbacks would be larger still, so the next try is text only. */
+    private const TOO_LARGE = 'http_413';
+
     public function __construct(
         private readonly Settings $settings,
         private readonly Connector $connector,
@@ -42,7 +45,7 @@ class AiService
     }
 
     /**
-     * @param array{system?:string,temperature?:float|int,max_tokens?:int,reasoning?:'off'|'low'|'default',images?:list<string>,image_fallback?:list<string>,image_detail?:'low'|'high'|'auto'} $options
+     * @param array{system?:string,temperature?:float|int,max_tokens?:int,reasoning?:'off'|'low'|'default',images?:list<string>,image_fallback?:list<string>,image_detail?:'low'|'high'|'auto'|'original'} $options
      *        reasoning is sent only to OpenRouter and Kilo Code; other providers ignore it. images, image_fallback: see generate()
      * @throws AiException every problem, with a code (see AiException)
      */
@@ -59,20 +62,24 @@ class AiService
     /**
      * generateText() that also says whether the model saw the images.
      *
-     * $options['images']: http(s) URLs and/or data:image/(png|jpeg|gif|webp);base64,... URIs; anything else is dropped.
-     * They are sent only when the provider is marked vision in Providers, the model list does not mark the model as
-     * text-only and the driver can use them: Gemini takes data URIs only; the ChatGPT subscription takes data URIs and
-     * public https URLs (see OpenAiResponses::chatGptImage(): no http, localhost or private/reserved IP literal).
-     * A data URI over DATA_URI_MAX bytes, and the images past IMAGES_MAX in all, are dropped before the call.
+     * $options['images']: https URLs (AbstractDriver::imageUrl(): an ASCII DNS name, no IP literal, userinfo,
+     * localhost, "\\" or "%" before the path) and/or data:image/(png|jpeg|gif|webp);base64,... URIs; anything else is
+     * dropped. They are sent only when the provider is marked vision in Providers, the model list does not mark the
+     * model as text-only and the driver can use them (Gemini takes data URIs only).
+     * $options['image_fallback']: data URIs matched to 'images' BY INDEX (fallback[i] is the embedded copy of
+     * images[i]). A URL dropped before the call (refused by the check above, or not usable by the driver) is replaced
+     * by its fallback. A data URI over DATA_URI_MAX bytes, and the images past IMAGES_MAX in all, are dropped.
      * When the provider rejects a request with images (HTTP 400/413/415/422):
-     *  - if it had URLs and $options['image_fallback'] lists data URIs (the caller's own copies of those URL images),
-     *    it is sent once more with the data URIs of 'images' plus those fallbacks instead of the URLs;
-     *  - then (or else) once more without images.
-     * vision=true only when every image the caller gave was sent and seen (one dropped = false), so vision=false
-     * tells the caller the answer did not see the whole set and it can fall back to a text-only prompt.
-     * $options['image_detail'] low|high|auto: the image detail, sent by the OpenAI driver only (low = fewer tokens).
+     *  - 400/415/422 and some URL sent has a fallback: once more with each URL replaced by its fallback (a URL
+     *    without one is left out);
+     *  - then, and straight away after a 413 (a larger request would fail again): once more without images.
+     * Each refused request is recorded in the call log as its own row (its HTTP status and image counts only).
+     * vision=true only when every image the caller gave was sent, as itself or as its fallback (one dropped = false),
+     * so vision=false tells the caller the answer did not see the whole set and it can use a text-only prompt.
+     * $options['image_detail'] low|high|auto|original: the image detail (Codex ImageDetail), sent by the OpenAI driver
+     * only (low = fewer tokens; original = the image as given, not resized).
      *
-     * @param array{system?:string,temperature?:float|int,max_tokens?:int,reasoning?:'off'|'low'|'default',images?:list<string>,image_fallback?:list<string>,image_detail?:'low'|'high'|'auto'} $options
+     * @param array{system?:string,temperature?:float|int,max_tokens?:int,reasoning?:'off'|'low'|'default',images?:list<string>,image_fallback?:list<string>,image_detail?:'low'|'high'|'auto'|'original'} $options
      * @return array{text:string,vision:bool}
      * @throws AiException every problem, with a code (see AiException)
      */
@@ -86,9 +93,8 @@ class AiService
         $start = hrtime(true);
         $p = $provider ?? $this->settings->defaultProvider() ?? '';
         $m = '';
-        $requested = count((array)($options['images'] ?? []));
-        $images = $this->images($options['images'] ?? []);
-        $fallback = array_filter($this->images($options['image_fallback'] ?? []), static fn(string $i): bool => str_starts_with($i, 'data:'));
+        $given = array_values((array)($options['images'] ?? []));
+        $backup = array_values((array)($options['image_fallback'] ?? []));
         unset($options['images'], $options['image_fallback']);
         try {
             $this->guard($caller);
@@ -110,24 +116,30 @@ class AiService
                 throw new AiException('not_configured', __('The API key of "%1" is missing.', $info['label']));
             }
             $entry = array_values(array_filter($known, static fn(array $k): bool => $k['id'] === $m))[0] ?? [];
-            if (!$info['vision'] || ($entry['vision'] ?? true) === false) {
-                $images = [];
+            // One slot per image given: what is sent first, and what replaces it when the provider refuses URLs.
+            $first = $later = [];
+            $swap = false; // some URL sent first has a fallback
+            if ($info['vision'] && ($entry['vision'] ?? true) !== false) {
+                foreach ($given as $k => $image) {
+                    $image = $this->image($image);
+                    $fb = $this->image($backup[$k] ?? null);
+                    $fb = $fb !== null && str_starts_with($fb, 'data:') ? $fb : null;
+                    if ($image === null || ($info['driver'] === 'google' && !str_starts_with($image, 'data:'))) {
+                        $image = $fb; // refused or unusable URL: its embedded copy, when the caller gave one
+                    }
+                    $isUrl = $image !== null && !str_starts_with($image, 'data:');
+                    $swap = $swap || ($isUrl && $fb !== null);
+                    $first[] = $image;
+                    $later[] = $isUrl ? $fb : $image;
+                }
             }
-            // Only what the driver can send, so a refusal never retries the same request and vision stays honest.
-            $chatGpt = $p === 'openai' && $this->settings->authMethod('openai') === 'chatgpt';
-            if ($chatGpt || $info['driver'] === 'google') {
-                $images = array_values(array_filter($images, static fn(string $i): bool
-                    => $chatGpt ? OpenAiResponses::chatGptImage($i) : str_starts_with($i, 'data:')));
-            }
-            // The image sets tried in turn while the provider refuses them: as given, the caller's data URI fallbacks
-            // instead of the URLs, then none.
-            $tries = [$images];
-            $urls = array_filter($images, static fn(string $i): bool => !str_starts_with($i, 'data:'));
-            $retry = $urls && $fallback ? $this->images(array_merge(array_diff($images, $urls), $fallback)) : [];
+            // The image sets tried in turn while the provider refuses them: first, the fallbacks for the URLs, none.
+            $tries = [$this->capped($first)];
+            $retry = $swap ? $this->capped($later) : [];
             if ($retry !== []) {
                 $tries[] = $retry;
             }
-            if ($images !== []) {
+            if ($tries[0] !== []) {
                 $tries[] = [];
             }
             if (isset($entry['efforts'])) {
@@ -162,11 +174,20 @@ class AiService
                     if (!isset($tries[$i + 1]) || !in_array($e->errorCode, self::IMAGE_REFUSED, true)) {
                         throw $e;
                     }
+                    $refused = count($tries[$i]);
+                    if ($e->errorCode === self::TOO_LARGE) {
+                        $i = count($tries) - 2; // the next try is the last one: no images
+                    }
+                    // The refused request gets its own row, counts only (no image data, no provider text).
+                    $next = count($tries[$i + 1]);
+                    $this->recorder->record($caller, $p, $m, $e->tokensIn, $e->tokensOut, $this->ms($start), $e->errorCode,
+                        sprintf('Images refused (%d sent); sent again %s.', $refused, $next ? "with $next image(s), URLs replaced by their fallbacks" : 'without images'));
+                    $start = hrtime(true);
                 }
             }
             $sent = $tries[$i];
             $this->recorder->record($caller, $p, $m, $r['tokens_in'], $r['tokens_out'], $this->ms($start), 'ok', null);
-            return ['text' => $r['text'], 'vision' => $sent !== [] && count($sent) === $requested && ($r['vision'] ?? false)];
+            return ['text' => $r['text'], 'vision' => $sent !== [] && count($sent) === count($given) && ($r['vision'] ?? false)];
         } catch (\Throwable $e) {
             if (!$e instanceof AiException) {
                 // The raw message can carry URLs with keys: store and show a fixed text only.
@@ -224,19 +245,22 @@ class AiService
         }
     }
 
-    /**
-     * @return list<string> the usable images; URLs up to 2048 characters, data URIs up to DATA_URI_MAX bytes, IMAGES_MAX
-     *         bytes in all (an image that would pass it is dropped, later smaller ones still fit)
-     */
-    private function images(mixed $images): array
+    /** The image if usable: an https URL that passes AbstractDriver::imageUrl(), or a data URI up to DATA_URI_MAX bytes. */
+    private function image(mixed $image): ?string
+    {
+        $image = is_string($image) ? trim($image) : '';
+        return AbstractDriver::imageUrl($image)
+            || (strlen($image) <= self::DATA_URI_MAX && preg_match('#^data:image/(png|jpeg|gif|webp);base64,[A-Za-z0-9+/]+={0,2}$#', $image))
+            ? $image : null;
+    }
+
+    /** @return list<string> the images without the empty slots, IMAGES_MAX bytes in all (one that would pass it is dropped, later smaller ones still fit) */
+    private function capped(array $images): array
     {
         $out = [];
         $total = 0;
-        foreach ((array)$images as $image) {
-            $image = is_string($image) ? trim($image) : '';
-            if (((strlen($image) <= 2048 && preg_match('#^https?://[^\s"<>]+$#i', $image))
-                || (strlen($image) <= self::DATA_URI_MAX && preg_match('#^data:image/(png|jpeg|gif|webp);base64,[A-Za-z0-9+/]+={0,2}$#', $image)))
-                && $total + strlen($image) <= self::IMAGES_MAX) {
+        foreach ($images as $image) {
+            if ($image !== null && $total + strlen($image) <= self::IMAGES_MAX) {
                 $out[] = $image;
                 $total += strlen($image);
             }

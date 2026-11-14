@@ -111,6 +111,26 @@ abstract class AbstractDriver implements DriverInterface
         return is_numeric($v) ? (int)$v : null;
     }
 
+    /**
+     * An image URL a provider may be pointed at: https, at most 2048 characters, the authority only an ASCII DNS name
+     * (letters, digits, hyphens, a TLD that starts with a letter, one trailing dot allowed) and an optional port. No
+     * IP literal of any kind, no userinfo, no localhost / *.localhost, no "%" or "\" before the path (URL parsers
+     * disagree on those: percent-encoded, IDN and fullwidth hosts, "\@" tricks), no backslash, whitespace, control
+     * character, quote or angle bracket anywhere. ponytail: no DNS lookup; a public name that resolves to a private
+     * address still passes (the provider fetches it from its own network, not ours).
+     */
+    public static function imageUrl(string $url): bool
+    {
+        if (strlen($url) > 2048
+            || !preg_match('~^https://([^/?#]*)(?:[/?#][^\s\x00-\x1f\x7f"<>\\\\]*)?$~i', $url, $m)
+            || !preg_match('~^([a-z0-9.-]+)(?::(\d{1,5}))?$~i', $m[1], $a) || (int)($a[2] ?? 443) > 65535) {
+            return false;
+        }
+        $host = strtolower($a[1]);
+        $host = str_ends_with($host, '.') ? substr($host, 0, -1) : $host;
+        return (bool)preg_match('~^[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z][a-z0-9-]*$~', $host) && !str_ends_with($host, '.localhost');
+    }
+
     /** Provider error message when the body is JSON with one, else the body as plain text; always short. */
     private function errorText(string $body): string
     {

@@ -30,6 +30,27 @@
 
 - Registry: SMCstylus SeoLite 1.2.0 (requires Main Core 1.28.0).
 
+## [1.30.2] - 2026-11-14
+
+### Security
+
+- AI: the image URL check is strict, for every provider (`AbstractDriver::imageUrl()`, used by `AiService` and `OpenAiResponses::chatGptImage()`). An image URL must be `https` and its host an ASCII DNS name (`^[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z][a-z0-9-]*$` after one trailing dot is removed, optional port up to 65535). IP literals of any kind (IPv4, IPv6, IPv6 carrying an IPv4, NAT64, 6to4, zone IDs), userinfo, `localhost` / `*.localhost`, `%` or `\` before the path, and a backslash, whitespace or control character anywhere are refused. This closes the 1.30.1 bypasses through percent-encoded, IDN or fullwidth hosts, `\@` and IPv6 forms. `http` URLs are no longer sent to any provider.
+
+### Fixed
+
+- AI: `image_fallback` is matched to `images` by index (fallback *i* is the embedded copy of image *i*). A URL dropped before the call (refused by the check, or not usable by the driver, as on Gemini) is replaced by its fallback straight away. After a refusal (HTTP 400/415/422), each URL is replaced by its own fallback in place, and a data-URI-only retry happens only when some URL has a fallback. `vision` counts what was actually sent.
+- AI: after HTTP 413 the fallback is skipped (a larger request would fail again); the next request is text only.
+- AI: every refused request is recorded in the AI call log as its own row (its HTTP status, plus "Images refused (N sent); sent again with M image(s) …" or "… without images": counts only, no image data, no provider text). Durations are per request.
+
+### Added
+
+- AI: `image_detail` also takes `original` (Codex `ImageDetail`), sent as `detail` by the OpenAI driver on both paths.
+
+### Changed
+
+- The HTTP client's User-Agent carries 1.30.2.
+- Registry: SMCstylus Main Core 1.30.2.
+
 ## [1.30.1] - 2026-11-14
 
 ### Added
