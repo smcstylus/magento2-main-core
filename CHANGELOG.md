@@ -30,6 +30,21 @@
 
 - Registry: SMCstylus SeoLite 1.2.0 (requires Main Core 1.28.0).
 
+## [1.30.3] - 2026-11-14
+
+### Security
+
+- AI: `AbstractDriver::imageUrl()` uses the `D` modifier on both URL patterns, so a URL ending in a newline (`https://cdn.example.com/a.jpg\n`) is refused; before, `$` also matched in front of a trailing newline and such a URL passed.
+
+### Fixed
+
+- Admin menu: the open "SMCstylus Tools" panel scrolls inside the window (`max-height: 100vh`, `overflow-y: auto`), in the submenu and tabs layouts. Before, a module opened near the bottom pushed the rest of the list below the window, and it could not be reached once the menu was fixed. Magento's own menus are unchanged.
+
+### Changed
+
+- The HTTP client's User-Agent carries 1.30.3.
+- Registry: SMCstylus Main Core 1.30.3.
+
 ## [1.30.2] - 2026-11-14
 
 ### Security

@@ -283,6 +283,16 @@ a[data-ui-id="menu-item-SMCstylus_MainCore::root"]::before {
  * (li.smc-native-module, set by menu-layout.js) share the submenu rules.
  * ============================================================ */
 
+/* The open panel scrolls inside the window: Magento's panel grows with its
+   content and the menu is fixed once the page scrolls, so a tall panel
+   (a module opened near the bottom) was cut off. Every layout. */
+#menu-smcstylus-maincore-root > .submenu {
+    box-sizing: border-box;
+    max-height: 100vh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
 #menu-smcstylus-maincore-root .submenu .level-1 .level-2.parent,
 .admin__menu .submenu .level-1 .level-2.smc-native-module {
     margin-bottom: 0;

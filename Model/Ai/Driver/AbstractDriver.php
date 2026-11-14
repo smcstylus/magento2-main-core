@@ -116,14 +116,15 @@ abstract class AbstractDriver implements DriverInterface
      * (letters, digits, hyphens, a TLD that starts with a letter, one trailing dot allowed) and an optional port. No
      * IP literal of any kind, no userinfo, no localhost / *.localhost, no "%" or "\" before the path (URL parsers
      * disagree on those: percent-encoded, IDN and fullwidth hosts, "\@" tricks), no backslash, whitespace, control
-     * character, quote or angle bracket anywhere. ponytail: no DNS lookup; a public name that resolves to a private
-     * address still passes (the provider fetches it from its own network, not ours).
+     * character, quote or angle bracket anywhere, no trailing newline (the D modifier: "$" is the true end).
+     * ponytail: no DNS lookup; a public name that resolves to a private address still passes (the provider fetches
+     * it from its own network, not ours).
      */
     public static function imageUrl(string $url): bool
     {
         if (strlen($url) > 2048
-            || !preg_match('~^https://([^/?#]*)(?:[/?#][^\s\x00-\x1f\x7f"<>\\\\]*)?$~i', $url, $m)
-            || !preg_match('~^([a-z0-9.-]+)(?::(\d{1,5}))?$~i', $m[1], $a) || (int)($a[2] ?? 443) > 65535) {
+            || !preg_match('~^https://([^/?#]*)(?:[/?#][^\s\x00-\x1f\x7f"<>\\\\]*)?$~iD', $url, $m)
+            || !preg_match('~^([a-z0-9.-]+)(?::(\d{1,5}))?$~iD', $m[1], $a) || (int)($a[2] ?? 443) > 65535) {
             return false;
         }
         $host = strtolower($a[1]);
