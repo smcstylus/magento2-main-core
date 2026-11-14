@@ -1534,5 +1534,43 @@
       "pgp_signature": null
     },
     "description": "Layered navigation for category and search pages: several values per filter, a cacheable AJAX product list, price slider, category tree, filters hidden per category and an AJAX wishlist, with every setting per store view. Replaces Mageplaza Layered Navigation."
+  },
+  {
+    "vendor": "SMCstylus",
+    "module": "SMCstylus_Gallery",
+    "slug": "gallery",
+    "title": "Gallery",
+    "version": "1.0.0",
+    "license": "MIT",
+    "release_date": "2026-11-14",
+    "magento": {
+      "min": "2.4.6",
+      "maxTested": "2.4.6-p15",
+      "edition": [
+        "CE",
+        "EE"
+      ]
+    },
+    "php": {
+      "min": "8.1",
+      "maxTested": "8.1"
+    },
+    "requires": [
+      "SMCstylus_MainCore>=1.30.3",
+      "SMCstylus_Slider>=1.0.2"
+    ],
+    "urls": {
+      "repository": "https://github.com/smcstylus/magento2-gallery",
+      "docs": "https://github.com/smcstylus/magento2-gallery#readme",
+      "changelog": "https://github.com/smcstylus/magento2-gallery/blob/main/CHANGELOG.md"
+    },
+    "assets": {
+      "icon_class": "ri-gallery-line"
+    },
+    "security": {
+      "checksum_sha256": null,
+      "pgp_signature": null
+    },
+    "description": "Localized image and video albums with one URL prefix and album URL key per Store View, a shared media library, SMCstylus Slider rendering and targeted Magento cache invalidation."
   }
 ]

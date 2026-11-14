@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Registry: SMCstylus Gallery 1.0.0 (new, icon `ri-gallery-line`).
+
 - Registry: SMCstylus Mail Manager 1.0.0 (new, icon `ri-mail-settings-line`), then 1.0.1 and 1.0.2.
 
 - Registry: SMCstylus Blog 3.53.0.
