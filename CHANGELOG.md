@@ -30,6 +30,18 @@
 
 - Registry: SMCstylus SeoLite 1.2.0 (requires Main Core 1.28.0).
 
+## [1.30.0] - 2026-11-14
+
+### Added
+
+- AI: images over the ChatGPT subscription. `AiService` now sends images to OpenAI when it is connected with the ChatGPT account too. They go as `input_image` parts after the text, the shape Codex uses for user images; this path sends data URIs only (URLs are left out). A model whose catalogue entry lists `input_modalities` without `image` gets the text alone; an entry without the field counts as image-capable, as in Codex. A request the backend refuses with images (HTTP 400/413/415/422) is still sent once more without them.
+- AI: optional `image_detail` (`low`, `high` or `auto`) for the OpenAI driver, sent as the image `detail` (low = fewer tokens), on both the subscription and the API-key path.
+
+### Changed
+
+- The HTTP client's User-Agent carries 1.30.0; the version assertions in `check-alert-mailer.php` and `check-static-asset.php` follow. `check-ai-chatgpt.php` covers the subscription request with images (data URI only, detail, refusal fallback, text-only catalogue entry) and `check-ai-drivers.php` the catalogue's `input_modalities`.
+- Registry: SMCstylus Main Core 1.30.0.
+
 ## [1.29.3] - 2026-11-13
 
 ### Fixed

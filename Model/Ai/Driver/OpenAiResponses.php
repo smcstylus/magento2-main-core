@@ -38,7 +38,10 @@ class OpenAiResponses extends OpenAiCompatible
                 static fn($l): string => is_array($l) && is_string($l['effort'] ?? null) ? $l['effort'] : '',
                 (array)($m['supported_reasoning_levels'] ?? [])
             )));
-            $out[] = ['id' => $m['slug'], 'label' => $label, 'free' => false] + ($efforts ? ['efforts' => $efforts] : []);
+            // input_modalities absent = text and image (Codex default_input_modalities, protocol/src/openai_models.rs),
+            // so vision is stored only when the entry lists its inputs.
+            $vision = is_array($m['input_modalities'] ?? null) ? ['vision' => in_array('image', $m['input_modalities'], true)] : [];
+            $out[] = ['id' => $m['slug'], 'label' => $label, 'free' => false] + $vision + ($efforts ? ['efforts' => $efforts] : []);
         }
         return $out;
     }
@@ -51,9 +54,12 @@ class OpenAiResponses extends OpenAiCompatible
         string $prompt,
         array $options
     ): array {
-        // Images: Responses format, {"type":"input_image","image_url":...}, an https URL or a data URI.
+        // Images: Responses format, {"type":"input_image","image_url":...,"detail"?}, an https URL or a data URI. The
+        // ChatGPT path sends data URIs only, as Codex does for user images (protocol/src/models.rs
+        // local_image_content_items); a URL there would be fetched by the backend, which is not verified.
         $images = (array)($options['images'] ?? []);
         if (!empty($auth['chatgpt'])) {
+            $images = array_values(array_filter($images, static fn($i): bool => is_string($i) && str_starts_with($i, 'data:image/')));
             $payload = $this->chatGptPayload($model, $prompt, $images, $options);
         } else {
             $payload = $this->apiKeyPayload($model, $prompt, $images, $options);
@@ -81,11 +87,7 @@ class OpenAiResponses extends OpenAiCompatible
     {
         $input = $prompt;
         if ($images) {
-            $parts = [['type' => 'input_text', 'text' => $prompt]];
-            foreach ($images as $image) {
-                $parts[] = ['type' => 'input_image', 'image_url' => $image];
-            }
-            $input = [['role' => 'user', 'content' => $parts]];
+            $input = [['role' => 'user', 'content' => $this->userParts($prompt, $images, $options)]];
         }
         $payload = ['model' => $model, 'input' => $input, 'store' => false];
         if (($options['system'] ?? '') !== '') {
@@ -118,11 +120,7 @@ class OpenAiResponses extends OpenAiCompatible
         if (($options['system'] ?? '') !== '') {
             $input[] = ['type' => 'message', 'role' => 'developer', 'content' => [['type' => 'input_text', 'text' => $options['system']]]];
         }
-        $parts = [['type' => 'input_text', 'text' => $prompt]];
-        foreach ($images as $image) {
-            $parts[] = ['type' => 'input_image', 'image_url' => $image];
-        }
-        $input[] = ['type' => 'message', 'role' => 'user', 'content' => $parts];
+        $input[] = ['type' => 'message', 'role' => 'user', 'content' => $this->userParts($prompt, $images, $options)];
         $payload = ['model' => $model, 'input' => $input, 'store' => false, 'stream' => true];
         if (isset($options['max_tokens'])) {
             $payload['max_output_tokens'] = $options['max_tokens'];
@@ -133,6 +131,20 @@ class OpenAiResponses extends OpenAiCompatible
             $payload['reasoning'] = ['effort' => $levels ? ($mode === 'off' ? $levels[0] : $this->nearest('low', $levels)) : 'low'];
         }
         return $payload;
+    }
+
+    /**
+     * input_text, then one input_image per image. options['image_detail'] low|high|auto is sent as "detail" (Codex
+     * ImageDetail; without it the backend picks); anything else is left out.
+     */
+    private function userParts(string $prompt, array $images, array $options): array
+    {
+        $detail = in_array($options['image_detail'] ?? null, ['low', 'high', 'auto'], true) ? ['detail' => $options['image_detail']] : [];
+        $parts = [['type' => 'input_text', 'text' => $prompt]];
+        foreach ($images as $image) {
+            $parts[] = ['type' => 'input_image', 'image_url' => $image] + $detail;
+        }
+        return $parts;
     }
 
     /** The listed level closest to $want on the EFFORTS scale; on a tie the lighter one. */

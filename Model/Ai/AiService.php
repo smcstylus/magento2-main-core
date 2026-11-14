@@ -31,7 +31,7 @@ class AiService
     }
 
     /**
-     * @param array{system?:string,temperature?:float|int,max_tokens?:int,reasoning?:'off'|'low'|'default',images?:list<string>} $options
+     * @param array{system?:string,temperature?:float|int,max_tokens?:int,reasoning?:'off'|'low'|'default',images?:list<string>,image_detail?:'low'|'high'|'auto'} $options
      *        reasoning is sent only to OpenRouter and Kilo Code; other providers ignore it. images: see generate()
      * @throws AiException every problem, with a code (see AiException)
      */
@@ -49,13 +49,14 @@ class AiService
      * generateText() that also says whether the model saw the images.
      *
      * $options['images']: http(s) URLs and/or data:image/(png|jpeg|gif|webp);base64,... URIs; anything else is dropped.
-     * They are sent only when the provider is marked vision in Providers (not over the ChatGPT subscription), the model
-     * list does not mark the model as text-only and the driver can use them (Gemini takes data URIs only). When the
+     * They are sent only when the provider is marked vision in Providers, the model list does not mark the model as
+     * text-only and the driver can use them (Gemini and the ChatGPT subscription take data URIs only). When the
      * provider rejects a request with images (HTTP 400/413/415/422), the prompt is sent once more without them. A data URI
      * over DATA_URI_MAX bytes is dropped before the call (providers cap the request size; 5 MB per image at Anthropic).
      * vision=false means the answer came from the text alone, so the caller can fall back to a text-only prompt.
+     * $options['image_detail'] low|high|auto: the image detail, sent by the OpenAI driver only (low = fewer tokens).
      *
-     * @param array{system?:string,temperature?:float|int,max_tokens?:int,reasoning?:'off'|'low'|'default',images?:list<string>} $options
+     * @param array{system?:string,temperature?:float|int,max_tokens?:int,reasoning?:'off'|'low'|'default',images?:list<string>,image_detail?:'low'|'high'|'auto'} $options
      * @return array{text:string,vision:bool}
      * @throws AiException every problem, with a code (see AiException)
      */
@@ -91,8 +92,7 @@ class AiService
                 throw new AiException('not_configured', __('The API key of "%1" is missing.', $info['label']));
             }
             $entry = array_values(array_filter($known, static fn(array $k): bool => $k['id'] === $m))[0] ?? [];
-            if (!$info['vision'] || ($entry['vision'] ?? true) === false
-                || ($p === 'openai' && $this->settings->authMethod('openai') === 'chatgpt')) {
+            if (!$info['vision'] || ($entry['vision'] ?? true) === false) {
                 $images = [];
             }
             if (isset($entry['efforts'])) {
