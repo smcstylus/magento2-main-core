@@ -73,7 +73,7 @@ class IconMarkup
     }
 
     /**
-     * The stored SVG with the color as its fill: a Remix shape as it is, any other SVG cleaned again by customSvg().
+     * The stored SVG with the color as its fill and stroke: a Remix shape as it is, any other SVG cleaned again by customSvg().
      * Null when the color is not #rrggbb or the SVG cannot be cleaned.
      */
     public function svgHtml(?string $stored, string $color): ?string
@@ -90,7 +90,8 @@ class IconMarkup
             }
         }
 
-        return str_replace('fill="currentColor"', 'fill="' . $color . '"', $svg);
+        // outline icons draw with stroke too: both take the color
+        return str_replace(['fill="currentColor"', 'stroke="currentColor"'], ['fill="' . $color . '"', 'stroke="' . $color . '"'], $svg);
     }
 
     /** An img tag for a stored image, relative media path in. */

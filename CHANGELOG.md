@@ -40,6 +40,16 @@
 
 - Registry: SMCstylus SeoLite 1.2.0 (requires Main Core 1.28.0).
 
+## [1.30.6] - 2026-11-16
+
+### Fixed
+
+- Icons: an SVG drawn with `stroke="currentColor"` (outline icons) now takes the chosen icon color on its strokes too, not only on its fills.
+
+### Changed
+
+- The HTTP client's User-Agent carries 1.30.6.
+
 ## [1.30.5] - 2026-11-14
 
 ### Fixed
