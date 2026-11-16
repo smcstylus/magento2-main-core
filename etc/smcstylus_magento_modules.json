@@ -1281,9 +1281,9 @@
     "module": "SMCstylus_SeoLite",
     "slug": "seo-lite",
     "title": "SEO Lite",
-    "version": "1.7.1",
+    "version": "1.8.0",
     "license": "MIT",
-    "release_date": "2026-11-14",
+    "release_date": "2026-11-16",
     "magento": {
       "min": "2.4.6",
       "maxTested": "2.4.6-p15",
