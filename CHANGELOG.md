@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Registry: Contact Subjects 1.1.0 (settings per Store View, Help and About pages).
+
 - Registry: Contact Subjects 1.0.1 (subject translation in the email template's store context).
 
 - Registry: Contact Subjects 1.0.0 (required contact subject and customer telephone); RMA 1.3.0 (native pagination of customer requests).

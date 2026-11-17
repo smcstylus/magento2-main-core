@@ -4,7 +4,7 @@
     "module": "SMCstylus_ContactSubjects",
     "slug": "contact-subjects",
     "title": "Contact Subjects",
-    "version": "1.0.1",
+    "version": "1.1.0",
     "license": "MIT",
     "release_date": "2026-11-17",
     "magento": {
@@ -30,7 +30,7 @@
     "assets": {
       "icon_class": "ri-mail-send-line"
     },
-    "description": "Required allowlisted contact subjects, included in the native contact email, and signed-in customer address telephone for integrated contact forms."
+    "description": "Required contact subjects from a configurable list per Store View, included in the native contact email, and signed-in customer address telephone for integrated contact forms."
   },
   {
     "vendor": "SMCstylus",
