@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Registry: Newsletter Coupon 1.8.0, Reviews 1.2.0, Contact Subjects 1.2.0 (storefront URL keys per store view; require Main Core 1.31.0), Product Attachments 1.5.1.
+
 - Registry: Contact Subjects 1.1.0 (settings per Store View, Help and About pages).
 
 - Registry: Contact Subjects 1.0.1 (subject translation in the email template's store context).
@@ -47,6 +49,16 @@
 - Registry: SMCstylus Dashboard 1.11.0 (requires Main Core 1.28.0).
 
 - Registry: SMCstylus SeoLite 1.2.0 (requires Main Core 1.28.0).
+
+## [1.31.0] - 2026-11-17
+
+### Added
+
+- Localized module pages. A module lists the pages it owns in its own `etc/di.xml` (`SMCstylus\MainCore\Model\Url\LocalizedPages`: the setting that holds the URL key, a default, the native route and optional query) and keeps the key of each page in its own settings, one value per store view. Links built with `getUrl()` for that route (global plugin, so emails too) then come out as `/<key>`, and the new router (frontend, order 24) sends `/<key>` to the native page. The native address keeps working; an empty or invalid key falls back to the module's default. Check: `Test/check-localized-pages.php`.
+
+### Changed
+
+- The HTTP client's User-Agent carries 1.31.0; the version assertions in `check-alert-mailer.php` and `check-static-asset.php` follow.
 
 ## [1.30.6] - 2026-11-16
 

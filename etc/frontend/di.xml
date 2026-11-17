@@ -12,6 +12,19 @@
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
 
+    <!-- /<key> of a module's localized page goes to the native page behind it; after the URL rewrite router (20) -->
+    <type name="Magento\Framework\App\RouterList">
+        <arguments>
+            <argument name="routerList" xsi:type="array">
+                <item name="smcstylus_maincore_pages" xsi:type="array">
+                    <item name="class" xsi:type="string">SMCstylus\MainCore\Controller\PageRouter</item>
+                    <item name="disable" xsi:type="boolean">false</item>
+                    <item name="sortOrder" xsi:type="string">24</item>
+                </item>
+            </argument>
+        </arguments>
+    </type>
+
     <!-- A browser that still asks for the section of a removed module gets an empty section, not a 400 -->
     <type name="Magento\Customer\CustomerData\SectionPoolInterface">
         <plugin name="smcstylus_maincore_skip_unknown_sections"
