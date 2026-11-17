@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Registry: Shop Filters 1.1.0 (wishlist hearts with their state on every page, AJAX add/remove), Newsletter Coupon 1.8.1 (no popup for signed-in customers already subscribed).
+
 - Registry: Newsletter Coupon 1.8.0, Reviews 1.2.0, Contact Subjects 1.2.0 (storefront URL keys per store view; require Main Core 1.31.0), Product Attachments 1.5.1.
 
 - Registry: Contact Subjects 1.1.0 (settings per Store View, Help and About pages).
