@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+- Registry: Contact Subjects 1.0.1 (subject translation in the email template's store context).
+
+- Registry: Contact Subjects 1.0.0 (required contact subject and customer telephone); RMA 1.3.0 (native pagination of customer requests).
+
 - Registry: SMCstylus Product Icons 1.2.0 (icon size setting; requires Main Core 1.30.6).
 
 - Registry: SMCstylus RMA 1.2.1 (storefront URLs in the language of each store view since 1.2.0, admin tab bar; requires Main Core 1.30.5).
