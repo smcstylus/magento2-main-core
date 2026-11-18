@@ -1671,5 +1671,38 @@
       "pgp_signature": null
     },
     "description": "Image and video albums for the storefront, with a title, address and texts per Store View, a shared image library with multiple upload, admin grids that show where each album is published, SMCstylus Slider album pages and targeted cache invalidation."
+  },
+  {
+    "vendor": "SMCstylus",
+    "module": "SMCstylus_AdminStudio",
+    "slug": "admin-studio",
+    "title": "Admin Studio",
+    "version": "1.0.1",
+    "license": "MIT",
+    "release_date": "2026-11-18",
+    "magento": {
+      "min": "2.4.6",
+      "maxTested": "2.4.6-p15",
+      "edition": [
+        "CE",
+        "EE"
+      ]
+    },
+    "php": {
+      "min": "8.1",
+      "maxTested": "8.1"
+    },
+    "requires": [
+      "SMCstylus_MainCore>=1.31.0"
+    ],
+    "urls": {
+      "repository": "https://github.com/smcstylus/magento2-admin-studio",
+      "docs": "https://github.com/smcstylus/magento2-admin-studio#readme",
+      "changelog": "https://github.com/smcstylus/magento2-admin-studio/blob/main/CHANGELOG.md"
+    },
+    "assets": {
+      "icon_class": "ri-palette-line"
+    },
+    "description": "Admin branding: login page logo and colors, sidebar logo, colors and collapse to icons, a reorderable first-level menu with icons, colors, hidden items and separators, and a top bar with quick links, indicators and the user menu."
   }
 ]
