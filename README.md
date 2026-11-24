@@ -233,7 +233,7 @@ its section under `SMCstylus_MainCore::root`, so it works with any Main Core ver
 "extra": { "smcstylus": { "menu_group": "catalog" } }
 ```
 
-Groups: `catalog`, `checkout`, `content`, `marketing`, `security`, `developer`, `other`. An unknown value is
+Groups: `catalog`, `checkout`, `content`, `marketing`, `security`, `redesign` (Admin Redesign), `developer`, `other`. An unknown value is
 ignored; modules released before the field have their group built in, anything else goes to `other`.
 
 ## Links

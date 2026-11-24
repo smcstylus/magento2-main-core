@@ -2,6 +2,20 @@
 
 ## [Unreleased]
 
+## [1.32.0] - 2026-11-24
+
+### Added
+
+- The "Admin Redesign" group in the SMCstylus Tools menu (`redesign`, between Security and Development). Admin Studio and Dashboard move there from "Other": both are in the built-in list, and a module that declares `menu_group: other` no longer overrides that list, so released versions of the two land in the new group too. Check: `Test/check-menu-groups.php`.
+
+### Changed
+
+- The HTTP client's User-Agent carries 1.32.0; the version assertions in `check-alert-mailer.php` and `check-static-asset.php` follow.
+
+### Registry
+
+- Registry: Dashboard 1.15.0 (customers to help alerts and the card redesign; requires Main Core 1.28.0).
+
 - Registry: Product Shortcodes 1.3.0 (a span with a fallback text, and shortcodes processed also in the description tab, the meta description and the structured data).
 
 - Registry: Shop Filters 1.1.0 (wishlist hearts with their state on every page, AJAX add/remove), Newsletter Coupon 1.8.1 (no popup for signed-in customers already subscribed).

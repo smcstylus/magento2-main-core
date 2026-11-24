@@ -199,6 +199,7 @@ Checkout & Customers,Checkout & Customers
 Navigation & Content,Navigation & Content
 Marketing & Traffic,Marketing & Traffic
 Security,Security
+Admin Redesign,Admin Redesign
 Development,Development
 Other,Other
 "`Security\VisitorIp::get()` returns the visitor's address: behind Cloudflare the CF-Connecting-IP header, believed only when the connection comes from Cloudflare's published networks, so a forged header sent straight to the server changes nothing; otherwise the connection's own address. `resolve()` and `isCloudflare()` are the pure checks behind it.","`Security\VisitorIp::get()` returns the visitor's address: behind Cloudflare the CF-Connecting-IP header, believed only when the connection comes from Cloudflare's published networks, so a forged header sent straight to the server changes nothing; otherwise the connection's own address. `resolve()` and `isCloudflare()` are the pure checks behind it."

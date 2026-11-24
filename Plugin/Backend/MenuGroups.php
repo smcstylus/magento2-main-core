@@ -7,7 +7,7 @@
  * Magento has built (and cached) the menu, so nothing in a module's menu.xml
  * points at a parent that an older Main Core would not have. A module picks
  * its group with composer.json extra.smcstylus.menu_group; the modules that
- * predate the field are listed here; anything else lands in "Other".
+ * predate the field (or still declare "other") are listed here; anything else lands in "Other".
  * Main Core's own section stays first, outside the groups. Inside a group the
  * modules are sorted alphabetically by their displayed (translated) title.
  *
@@ -52,11 +52,12 @@ class MenuGroups
         'content'   => [300, 'Navigation & Content'],
         'marketing' => [400, 'Marketing & Traffic'],
         'security'  => [500, 'Security'],
+        'redesign'  => [600, 'Admin Redesign'],
         'developer' => [900, 'Development'],
         'other'     => [950, 'Other'],
     ];
 
-    /** Modules released before extra.smcstylus.menu_group existed. */
+    /** Modules released before extra.smcstylus.menu_group existed, or whose released versions declare "other". */
     private const KNOWN = [
         'SMCstylus_NativeCsvUpdateFix'    => 'catalog',
         'SMCstylus_SyncStoreImages'       => 'catalog',
@@ -77,6 +78,8 @@ class MenuGroups
         'SMCstylus_GeoIPRedirect'         => 'marketing',
         'SMCstylus_CspManager'            => 'security',
         'SMCstylus_GoogleCaptcha'         => 'security',
+        'SMCstylus_AdminStudio'           => 'redesign',
+        'SMCstylus_Dashboard'             => 'redesign',
         'SMCstylus_StagingBridge'         => 'developer',
     ];
 
@@ -151,6 +154,7 @@ class MenuGroups
     {
         $declared = (string)($this->moduleMeta->getComposerMeta($module)['menu_group'] ?? '');
 
-        return isset(self::GROUPS[$declared]) ? $declared : (self::KNOWN[$module] ?? 'other');
+        // "other" is the fallback anyway, so declaring it does not override the built-in list.
+        return isset(self::GROUPS[$declared]) && $declared !== 'other' ? $declared : (self::KNOWN[$module] ?? 'other');
     }
 }
