@@ -1565,9 +1565,9 @@
     "module": "SMCstylus_MailManager",
     "slug": "mail-manager",
     "title": "Mail Manager",
-    "version": "1.0.2",
+    "version": "1.0.3",
     "license": "MIT",
-    "release_date": "2026-11-12",
+    "release_date": "2026-11-26",
     "magento": {
       "min": "2.4.6",
       "maxTested": "2.4.6-p15",

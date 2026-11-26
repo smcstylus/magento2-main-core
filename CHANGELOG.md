@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Registry
+
+- Registry: Mail Manager 1.0.3 (listed under Marketing & Traffic, every page also in Marketing > Communications).
+
 ## [1.32.0] - 2026-11-24
 
 ### Added
