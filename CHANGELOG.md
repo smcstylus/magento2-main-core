@@ -4,6 +4,7 @@
 
 ### Registry
 
+- Registry: Google Tag Manager 1.5.0 (the Product identifier setting: `item_id` as the numeric product ID or the SKU).
 - Registry: Mail Manager 1.0.3 (listed under Marketing & Traffic, every page also in Marketing > Communications).
 
 ## [1.32.0] - 2026-11-24
