@@ -6,6 +6,11 @@
 
 - Registry: Google Tag Manager 1.5.0 (the Product identifier setting: `item_id` as the numeric product ID or the SKU).
 - Registry: Mail Manager 1.0.3 (listed under Marketing & Traffic, every page also in Marketing > Communications).
+- Registry: Dashboard 1.16.2 (a Customers to help page with an automatic check of each alert, and an Unassigned tab in the Traffic card).
+
+### Fixed
+
+- `composer.json` gave 2026-11-16 (the date of 1.30.6) as the release date of 1.32.0; it now gives 2026-11-24, the date in this changelog, so the About page shows the right date.
 
 ## [1.32.0] - 2026-11-24
 
