@@ -4,6 +4,7 @@
 
 ### Registry
 
+- Registry: SEO Lite 1.11.0 (content template modes, dynamic values in AI templates, visible feedback on the AI result buttons) and Product Shortcodes 1.4.0 (`smc-sc--var_CODE` spans for Custom Variable values).
 - Registry: Google Tag Manager 1.5.0 (the Product identifier setting: `item_id` as the numeric product ID or the SKU).
 - Registry: Mail Manager 1.0.3 (listed under Marketing & Traffic, every page also in Marketing > Communications).
 - Registry: Dashboard 1.16.2 (a Customers to help page with an automatic check of each alert, and an Unassigned tab in the Traffic card).

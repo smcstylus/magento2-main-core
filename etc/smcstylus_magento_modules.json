@@ -223,9 +223,9 @@
     "module": "SMCstylus_ProductShortcodes",
     "slug": "product-shortcodes",
     "title": "Product Shortcodes",
-    "version": "1.3.0",
+    "version": "1.4.0",
     "license": "MIT",
-    "release_date": "2026-11-23",
+    "release_date": "2026-12-05",
     "magento": {
       "min": "2.4.5",
       "maxTested": "2.4.6-p15",
@@ -254,7 +254,7 @@
       "checksum_sha256": null,
       "pgp_signature": null
     },
-    "description": "Shortcodes in product descriptions and short descriptions: identity, prices (with VAT by Magento's tax rules), weights, storefront-visible attributes and conditional blocks, all HTML-escaped."
+    "description": "Shortcodes in product descriptions and short descriptions: identity, prices (with VAT by Magento's tax rules), weights, storefront-visible attributes, Custom Variable values and conditional blocks, all HTML-escaped."
   },
   {
     "vendor": "SMCstylus",
@@ -1380,9 +1380,9 @@
     "module": "SMCstylus_SeoLite",
     "slug": "seo-lite",
     "title": "SEO Lite",
-    "version": "1.10.0",
+    "version": "1.11.0",
     "license": "MIT",
-    "release_date": "2026-11-17",
+    "release_date": "2026-12-05",
     "magento": {
       "min": "2.4.6",
       "maxTested": "2.4.6-p15",
