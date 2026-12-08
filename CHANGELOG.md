@@ -4,6 +4,7 @@
 
 ### Registry
 
+- Registry: a module that is not public is no longer listed.
 - Registry: Product Search 1.2.0 (suggestions while typing with a limit on "Load more", "Search in" per field, word-start matching, restrictions by attribute or category, optional price, image and blog posts).
 - Registry: SEO Lite 1.11.0 (content template modes, dynamic values in AI templates, visible feedback on the AI result buttons) and Product Shortcodes 1.4.0 (`smc-sc--var_CODE` spans for Custom Variable values).
 - Registry: Google Tag Manager 1.5.0 (the Product identifier setting: `item_id` as the numeric product ID or the SKU).
@@ -775,7 +776,7 @@
 
 ### Changed
 
-- The module catalogue lists Main Core 1.8.1, Facade Calculator 1.4.2 and Tab Manager 2.6.2.
+- The module catalogue lists Main Core 1.8.1 and Tab Manager 2.6.2.
 
 ## [1.8.0] - 2026-10-18
 
@@ -797,7 +798,7 @@
 
 ### Changed
 
-- The module catalogue lists the logging releases of 2026-10-18: Main Core 1.7.5, Blog 3.49.4, Company Name Normalizer 1.1.1, Guest VAT Checkout 1.2.1, Staging Bridge 1.2.1, Product Type Attribute 1.1.2, Tab Manager 2.6.1, Facade Calculator 1.4.1, Product Filters 1.2.1.
+- The module catalogue lists the logging releases of 2026-10-18: Main Core 1.7.5, Blog 3.49.4, Company Name Normalizer 1.1.1, Guest VAT Checkout 1.2.1, Staging Bridge 1.2.1, Product Type Attribute 1.1.2, Tab Manager 2.6.1, Product Filters 1.2.1.
 
 ## [1.7.4] - 2026-10-18
 
@@ -828,7 +829,6 @@
 - The module catalogue lists Product Filters 1.2.0 (released 2026-10-18), described for what it does now.
 - The module catalogue lists Staging Bridge 1.2.0 (released 2026-10-18).
 - The module catalogue lists Product Type Attribute 1.1.0 (released 2026-10-18), described for what it does.
-- The module catalogue lists Facade Calculator 1.4.0 (released 2026-10-17).
 - The module catalogue lists Guest VAT Checkout 1.2.0 (released 2026-10-17).
 - The module catalogue lists Company Name Normalizer 1.1.0 (released 2026-10-17).
 - The module catalogue lists Admin Preview Link 1.4.0 (released 2026-10-17), with a description of what it does now.
@@ -844,7 +844,7 @@ Formatul urmează [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
-- The module catalogue lists Blog on Steroids 3.49.2 under MIT, and describes the facade calculator without naming a client.
+- The module catalogue lists Blog on Steroids 3.49.2 under MIT.
 - Two admin stylesheets said `@license Commercial` in their header; the module is MIT.
 
 ## [1.7.2] - 2026-09-30

@@ -372,44 +372,6 @@
   },
   {
     "vendor": "SMCstylus",
-    "module": "SMCstylus_FacadeCalculator",
-    "slug": "facade-calculator",
-    "title": "Facade Calculator",
-    "version": "1.4.6",
-    "license": "MIT",
-    "release_date": "2026-10-19",
-    "magento": {
-      "min": "2.4.5",
-      "maxTested": "2.4.6-p15",
-      "edition": [
-        "CE",
-        "EE"
-      ]
-    },
-    "php": {
-      "min": "8.1",
-      "maxTested": "8.2"
-    },
-    "requires": [
-      "SMCstylus_MainCore>=1.8.4"
-    ],
-    "urls": {
-      "repository": "https://github.com/smcstylus/magento2-facade-calculator",
-      "docs": "https://smcstylus.com/docs/magento/modules/facade-calculator",
-      "changelog": "https://smcstylus.com/changelog/magento/modules/facade-calculator"
-    },
-    "assets": {
-      "icon_svg": "https://raw.githubusercontent.com/smcstylus/magento2-main-core/main/view/adminhtml/web/images/smcstylus-m2-tools.svg",
-      "icon_class": "ri-calculator-line"
-    },
-    "security": {
-      "checksum_sha256": null,
-      "pgp_signature": null
-    },
-    "description": "Magento adapter for a facade material calculator API. Renders the calculator inside any CMS content while the API key never leaves the server."
-  },
-  {
-    "vendor": "SMCstylus",
     "module": "SMCstylus_GuestVatCheckout",
     "slug": "guest-vat-checkout",
     "title": "Guest VAT Checkout",
