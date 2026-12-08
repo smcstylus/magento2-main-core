@@ -4,6 +4,7 @@
 
 ### Registry
 
+- Registry: Product Search 1.2.0 (suggestions while typing with a limit on "Load more", "Search in" per field, word-start matching, restrictions by attribute or category, optional price, image and blog posts).
 - Registry: SEO Lite 1.11.0 (content template modes, dynamic values in AI templates, visible feedback on the AI result buttons) and Product Shortcodes 1.4.0 (`smc-sc--var_CODE` spans for Custom Variable values).
 - Registry: Google Tag Manager 1.5.0 (the Product identifier setting: `item_id` as the numeric product ID or the SKU).
 - Registry: Mail Manager 1.0.3 (listed under Marketing & Traffic, every page also in Marketing > Communications).

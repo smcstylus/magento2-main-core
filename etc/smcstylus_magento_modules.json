@@ -1704,5 +1704,38 @@
       "icon_class": "ri-palette-line"
     },
     "description": "Admin branding: login page logo and colors, sidebar logo, colors and collapse to icons, a reorderable first-level menu with icons, colors, hidden items and separators, and a top bar with quick links, indicators and the user menu."
+  },
+  {
+    "vendor": "SMCstylus",
+    "module": "SMCstylus_ProductSearch",
+    "slug": "product-search",
+    "title": "Product Search",
+    "version": "1.2.0",
+    "license": "MIT",
+    "release_date": "2026-12-08",
+    "magento": {
+      "min": "2.4.6",
+      "maxTested": "2.4.6-p15",
+      "edition": [
+        "CE",
+        "EE"
+      ]
+    },
+    "php": {
+      "min": "8.1",
+      "maxTested": "8.1"
+    },
+    "requires": [
+      "SMCstylus_MainCore>=1.30.5"
+    ],
+    "urls": {
+      "repository": "https://github.com/smcstylus/magento2-product-search",
+      "docs": "https://github.com/smcstylus/magento2-product-search#readme",
+      "changelog": "https://github.com/smcstylus/magento2-product-search/blob/main/CHANGELOG.md"
+    },
+    "assets": {
+      "icon_class": "ri-search-line"
+    },
+    "description": "Product-only search suggestions on the storefront with word-start matching, optional price and image, optional blog posts, and restrictions on what search may return."
   }
 ]
