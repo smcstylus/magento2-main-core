@@ -178,10 +178,21 @@ Click any screenshot to view it at full size.
 ## Install
 
 ```bash
+composer require smcstylus/module-main-core
 bin/magento module:enable SMCstylus_MainCore
 bin/magento setup:upgrade
 bin/magento cache:flush
 ```
+
+<details>
+<summary>Without Composer</summary>
+
+Copy the module to `app/code/SMCstylus/MainCore`, then run the `bin/magento` commands above from
+`module:enable` on.
+
+</details>
+
+**Update:** `composer update smcstylus/module-main-core`, then `setup:upgrade` and `cache:flush`.
 
 In the admin: **SMCstylus Tools → About SMCstylus → SMCstylus Modules** and **Help**.
 
@@ -241,6 +252,7 @@ ignored; modules released before the field have their group built in, anything e
 - Repository: <https://github.com/smcstylus/magento2-main-core>
 - Changelog: [CHANGELOG.md](CHANGELOG.md)
 - Issues: <https://github.com/smcstylus/magento2-main-core/issues>
+- Packagist: <https://packagist.org/packages/smcstylus/module-main-core>
 
 ## License
 
