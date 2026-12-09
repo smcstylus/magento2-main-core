@@ -5,8 +5,8 @@
  * One source for the SMCstylus Modules cards and the SMCstylus Tools menu: the module's own composer.json
  * extra.smcstylus.icon_class, else the built-in list below (modules that predate the field), else a neutral mark.
  *
- * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
- * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @author    Mihai-Călin SIMION <smcstylus@gmail.com> | https://www.smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai-Călin SIMION
  * @license   MIT, see the LICENSE file
  * @link      https://github.com/smcstylus/magento2-main-core
  */

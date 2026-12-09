@@ -5,14 +5,14 @@
  * Three groups: what is installed and running, what is installed but
  * switched off, and what the catalogue offers that this store does not
  * have yet. The catalogue is downloaded from the public repo-status
- * repository (or smcstylus.com) and cached; the last downloaded copy, then
+ * repository (or www.smcstylus.com) and cached; the last downloaded copy, then
  * the copy bundled in this module, are used whenever neither is reachable.
  *
  * @var \SMCstylus\MainCore\Block\Adminhtml\Modules $block
  * @var \Magento\Framework\Escaper $escaper
  *
- * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
- * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @author    Mihai-Călin SIMION <smcstylus@gmail.com> | https://www.smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai-Călin SIMION
  * @license   MIT, see the LICENSE file
  * @link      https://github.com/smcstylus/magento2-main-core
  */
@@ -202,12 +202,9 @@ $bound = static function ($range): string {
             <div>
                 <h4><?= $escaper->escapeHtml(__('Authors')) ?></h4>
                 <div class="smc-person">
-                    <b>Mihai Calin Simion</b>
-                    <a href="mailto:simion.mihai.calin@gmail.com">simion.mihai.calin@gmail.com</a>
-                </div>
-                <div class="smc-person">
-                    <b><?= $escaper->escapeHtml(__('SMCstylus Dev Team')) ?></b>
-                    <a href="https://www.smcstylus.com/" target="_blank" rel="noopener">www.smcstylus.com</a>
+                    <b>Mihai-Călin SIMION</b>
+                    <a href="mailto:smcstylus@gmail.com">smcstylus@gmail.com</a>
+                    <a href="https://www.smcstylus.com" target="_blank" rel="noopener">www.smcstylus.com</a>
                     <span>|</span>
                     <a href="https://github.com/smcstylus" target="_blank" rel="noopener">github.com/smcstylus</a>
                 </div>

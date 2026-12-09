@@ -5,8 +5,8 @@
  * A module declares it with "extra": {"smcstylus": {"ai": true}} in its composer.json. Only those modules are listed
  * under "Modules Allowed To Use AI", and only those may call AiService (when switched on there).
  *
- * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
- * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @author    Mihai-Călin SIMION <smcstylus@gmail.com> | https://www.smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai-Călin SIMION
  * @license   MIT, see the LICENSE file
  * @link      https://github.com/smcstylus/magento2-main-core
  */

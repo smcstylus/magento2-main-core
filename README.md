@@ -58,7 +58,7 @@ quick links to Help, About and Settings.
 <td width="33%" valign="top">
 
 ### 🛒 Available modules
-The module registry from the public repo-status repository (or smcstylus.com) lists the modules
+The module registry from the public repo-status repository (or www.smcstylus.com) lists the modules
 not installed yet, with a local copy for when neither can be reached.
 
 </td>
@@ -246,4 +246,4 @@ ignored; modules released before the field have their group built in, anything e
 
 MIT. See [LICENSE](LICENSE), and [NOTICE](NOTICE) for the parts that come from others.
 
-© Mihai Calin Simion · [simion.mihai.calin@gmail.com](mailto:simion.mihai.calin@gmail.com) · [smcstylus.com](https://smcstylus.com) · [github.com/smcstylus](https://github.com/smcstylus)
+© Mihai-Călin SIMION · smcstylus@gmail.com · [www.smcstylus.com](https://www.smcstylus.com) · [github.com/smcstylus](https://github.com/smcstylus)

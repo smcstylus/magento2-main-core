@@ -8,8 +8,8 @@
  * executable at the target. Nothing is executed except through the caller's self-test. Anything under pub/ or
  * vendor/ is never returned. Meant for CLI and cron, never for a storefront request.
  *
- * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
- * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @author    Mihai-Călin SIMION <smcstylus@gmail.com> | https://www.smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai-Călin SIMION
  * @license   MIT, see the LICENSE file
  * @link      https://github.com/smcstylus/magento2-main-core
  */

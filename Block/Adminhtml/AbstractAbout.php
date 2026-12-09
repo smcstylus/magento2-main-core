@@ -16,8 +16,8 @@
  *  → override getModuleSystemName() to return 'SMCstylus_ModuleName'
  *  → optionally override getDocUrl() for module-specific docs
  *
- * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
- * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @author    Mihai-Călin SIMION <smcstylus@gmail.com> | https://www.smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai-Călin SIMION
  * @license   MIT, see the LICENSE file
  * @link      https://github.com/smcstylus/magento2-main-core
  */
@@ -37,7 +37,7 @@ use SMCstylus\MainCore\Model\PluginFeed;
  */
 abstract class AbstractAbout extends Template
 {
-    /** Where support and documentation live while smcstylus.com has no site. */
+    /** Where support and documentation live while www.smcstylus.com has no site. */
     protected const GITHUB_URL = 'https://github.com/smcstylus';
 
     /**
@@ -302,8 +302,7 @@ abstract class AbstractAbout extends Template
     public function getAuthors(): array
     {
         return [
-            ['name' => 'Mihai Calin Simion', 'url' => 'mailto:simion.mihai.calin@gmail.com', 'label' => 'simion.mihai.calin@gmail.com'],
-            ['name' => (string)__('SMCstylus Dev Team'), 'url' => 'https://www.smcstylus.com/', 'label' => 'www.smcstylus.com'],
+            ['name' => 'Mihai-Călin SIMION', 'url' => 'mailto:smcstylus@gmail.com', 'label' => 'smcstylus@gmail.com'],
             ['name' => (string)__('Repositories'), 'url' => self::GITHUB_URL, 'label' => 'github.com/smcstylus'],
         ];
     }

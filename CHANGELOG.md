@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+## [1.32.1] - 2026-12-09
+
+### Changed
+
+- Author identity and contact details (name Mihai-Călin SIMION, smcstylus@gmail.com, www.smcstylus.com); single author.
+- The About pages and the SMCstylus Modules page show one author: the second card "SMCstylus Dev Team" is removed, together with its translation key in the ten `i18n` files.
+- The HTTP client's User-Agent carries 1.32.1; the version assertions in the module checks follow.
+
 ### Registry
 
 - Registry: a module that is not public is no longer listed.
@@ -10,6 +18,7 @@
 - Registry: Google Tag Manager 1.5.0 (the Product identifier setting: `item_id` as the numeric product ID or the SKU).
 - Registry: Mail Manager 1.0.3 (listed under Marketing & Traffic, every page also in Marketing > Communications).
 - Registry: Dashboard 1.16.2 (a Customers to help page with an automatic check of each alert, and an Unassigned tab in the Traffic card).
+- Registry: every public module is listed at its identity patch release (version and release date of each, MainCore 1.32.1 included).
 
 ### Fixed
 

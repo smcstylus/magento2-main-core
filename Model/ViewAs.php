@@ -2,7 +2,7 @@
 /**
  * SMCstylus_MainCore
  *
- * @author    Mihai Calin Simion
+ * @author    Mihai-Călin SIMION <smcstylus@gmail.com> | https://www.smcstylus.com
  * @copyright SMCstylus
  * @license   MIT, see the LICENSE file
  */

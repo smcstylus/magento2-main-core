@@ -5,7 +5,7 @@
  * Serves the “Available SMCstylus Modules” registry to the Admin UI and the CLI.
  * Read order:
  *   1) cache var/smcstylus/maincore/plugin_feed.json while younger than 15 min
- *   2) remote JSON (the public repo-status repository, then smcstylus.com), saved to the cache
+ *   2) remote JSON (the public repo-status repository, then www.smcstylus.com), saved to the cache
  *   3) the cache of any age (an offline install keeps the last list it downloaded),
  *      unless the bundled copy changed since the cache was written (its hash differs from the one noted
  *      next to the cache) or records a newer SMCstylus_MainCore version (fresh upgrade)
@@ -78,8 +78,8 @@
  *
  * Logging channel: smc_maincore → var/log/smcstylus_maincore.log
  *
- * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
- * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @author    Mihai-Călin SIMION <smcstylus@gmail.com> | https://www.smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai-Călin SIMION
  * @license   MIT, see the LICENSE file
  * @link      https://github.com/smcstylus/magento2-main-core
  */
@@ -97,7 +97,7 @@ use SMCstylus\MainCore\Logger\LoggerManager;
 
 class PluginFeed
 {
-    /** Remote JSON feeds, tried in this order: the public repo-status repository, then smcstylus.com. */
+    /** Remote JSON feeds, tried in this order: the public repo-status repository, then www.smcstylus.com. */
     public const REMOTE_URLS = [
         'https://raw.githubusercontent.com/smcstylus/repo-status/main/magento2/smcstylus_magento_modules.json',
         'https://smcstylus.com/dev/magento/smcstylus_magento_plugins.json',

@@ -6,8 +6,8 @@
  * content-addressed, publicly, as <dir>/<sha1>.<ext> under pub/media (dir must be smcstylus/...). Same bytes = same
  * file. A file is removed only when the caller says nothing uses it any more.
  *
- * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
- * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @author    Mihai-Călin SIMION <smcstylus@gmail.com> | https://www.smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai-Călin SIMION
  * @license   MIT, see the LICENSE file
  * @link      https://github.com/smcstylus/magento2-main-core
  */

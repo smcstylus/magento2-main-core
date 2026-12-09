@@ -16,8 +16,8 @@
  * Font Awesome aliases (fa-home, fa-gear...) have no symbol of their own: they resolve through the library
  * stylesheet's codepoint to the glyph name the sprite uses. Results, misses included, are cached in the Magento cache.
  *
- * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
- * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @author    Mihai-Călin SIMION <smcstylus@gmail.com> | https://www.smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai-Călin SIMION
  * @license   MIT, see the LICENSE file
  * @link      https://github.com/smcstylus/magento2-main-core
  */

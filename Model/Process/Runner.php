@@ -6,8 +6,8 @@
  * at the lowest priority (nice -n 19) when /usr/bin/nice exists, and each output stream is capped at 1 MB.
  * Meant for cron and CLI work (for example cwebp), never for a storefront request.
  *
- * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
- * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @author    Mihai-Călin SIMION <smcstylus@gmail.com> | https://www.smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai-Călin SIMION
  * @license   MIT, see the LICENSE file
  * @link      https://github.com/smcstylus/magento2-main-core
  */

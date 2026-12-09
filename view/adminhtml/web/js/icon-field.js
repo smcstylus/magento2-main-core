@@ -1,5 +1,5 @@
 /**
- * Copyright (c) 2026 Mihai Calin Simion, MIT, see the LICENSE file.
+ * Copyright (c) 2026 Mihai-Călin SIMION, MIT, see the LICENSE file.
  * SMCstylus_MainCore - icon picker field (templates/icon/field.phtml). Switches between a library icon, a custom
  * SVG and an image, keeps a live preview, and draws a PNG of the icon ("Generate PNG") into the image file input
  * so it travels with the form submit. iconField.rasterize / iconField.applyColor are reusable on their own.

@@ -6,8 +6,8 @@
  * (`SMCstylus_MainCore::help.phtml`) turns these sections into the
  * page, the same as it does for every other SMCstylus module.
  *
- * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
- * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @author    Mihai-Călin SIMION <smcstylus@gmail.com> | https://www.smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai-Călin SIMION
  * @license   MIT, see the LICENSE file
  * @link      https://github.com/smcstylus/magento2-main-core
  */
@@ -91,7 +91,7 @@ class Index extends AbstractHelp
                     ]],
                     ['type' => 'p', 'text' => (string)__('Every installed and enabled module links, after its repository, to its own **Help**, **About** and **Settings** pages: those it has, taken from its admin menu entries, and only those the current admin role may open.')],
                     ['type' => 'h3', 'text' => (string)__('Where the catalogue comes from')],
-                    ['type' => 'p', 'text' => (string)__('The "Available to install" group, the version/description/licence shown for every module and the icon of each card come from the **module registry**, a JSON list published in the public `repo-status` repository: `https://raw.githubusercontent.com/smcstylus/repo-status/main/magento2/smcstylus_magento_modules.json` (with `smcstylus.com` as the second source).')],
+                    ['type' => 'p', 'text' => (string)__('The "Available to install" group, the version/description/licence shown for every module and the icon of each card come from the **module registry**, a JSON list published in the public `repo-status` repository: `https://raw.githubusercontent.com/smcstylus/repo-status/main/magento2/smcstylus_magento_modules.json` (with `www.smcstylus.com` as the second source).')],
                     ['type' => 'p', 'text' => (string)__('`PluginFeed` keeps a local copy at `var/smcstylus/maincore/plugin_feed.json` and serves it for 15 minutes before asking the remote again. When neither source can be reached, that local copy is served whatever its age, unless the copy bundled with the module at `etc/smcstylus_magento_modules.json` is newer (it records a higher Main Core version, as after an upgrade) or there is no local copy at all: then the bundled copy is served.')],
                     ['type' => 'p', 'text' => (string)__('The local copy is downloaded at every `setup:upgrade` and by a cron job whose schedule is set in `Stores > Configuration > SMCstylus > SMCstylus Main Core > Module registry > Refresh Schedule`: daily (04:00, the default), weekly (Sunday 04:00) or off. Needs Magento\'s cron.')],
                     ['type' => 'h3', 'text' => (string)__('Module icons')],
@@ -257,7 +257,7 @@ class Index extends AbstractHelp
                     ['type' => 'table', 'head' => [(string)__('Symptom'), (string)__('Cause and fix')], 'rows' => [
                         [(string)__('A module is missing from the dashboard entirely'), (string)__('The dashboard only lists modules whose name starts with `SMCstylus_`. Confirm the module is actually registered (`bin/magento module:status`) and that its `registration.php` uses that vendor prefix.')],
                         [(string)__('A module shows as "Installed but disabled"'), (string)__('Its code is present but Magento has it switched off. Enable it with `bin/magento module:enable <Vendor_Module>` and run setup upgrade.')],
-                        [(string)__('The catalogue looks stale, or a module you know was just published is missing from "Available to install"'), (string)__('The feed is cached for 15 minutes; use **Refresh** on the dashboard to force a re-fetch. If neither GitHub nor `smcstylus.com` can be reached the page is silently serving the bundled `etc/smcstylus_magento_modules.json`, which is only as current as MainCore\'s own last release.')],
+                        [(string)__('The catalogue looks stale, or a module you know was just published is missing from "Available to install"'), (string)__('The feed is cached for 15 minutes; use **Refresh** on the dashboard to force a re-fetch. If neither GitHub nor `www.smcstylus.com` can be reached the page is silently serving the bundled `etc/smcstylus_magento_modules.json`, which is only as current as MainCore\'s own last release.')],
                         [(string)__('Icons are not rendering on an About, Help or Modules page'), (string)__('The page is missing the `smc_admin_page` layout handle, so the bundled Remix Icon stylesheet was never loaded. Add `<update handle="smc_admin_page"/>` to the page\'s layout XML.')],
                         [(string)__('A module\'s custom admin page renders unstyled, with no panels or spacing'), (string)__('Same cause as above: the layout is missing `<update handle="smc_admin_page"/>`, so `admin-pages.css` was never included.')],
                         [(string)__('The icon picker or attribute inserter does not appear on a form'), (string)__('`FormWidgets::getInserterItems()` returns an empty array by default, which tells the JS not to build the bar at all. A module must override it (and usually `getInserterDirective()`) to supply its own items.')],

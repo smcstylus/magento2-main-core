@@ -12,8 +12,8 @@
  *  • Limited retry count, exponential backoff
  *  • Throws LocalizedException on transport/JSON errors when requested
  *
- * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
- * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @author    Mihai-Călin SIMION <smcstylus@gmail.com> | https://www.smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai-Călin SIMION
  * @license   MIT, see the LICENSE file
  * @link      https://github.com/smcstylus/magento2-main-core
  */
@@ -43,7 +43,7 @@ class Http
     private const DEFAULT_BACKOFF_MS = 200;
 
     /** Module UA token. */
-    private const UA_TOKEN = 'SMCstylus-MainCore/1.32.0';
+    private const UA_TOKEN = 'SMCstylus-MainCore/1.32.1';
 
     private Curl $curl;
     private JsonHelper $json;
