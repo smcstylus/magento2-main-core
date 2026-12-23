@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [1.32.2] - 2026-12-23
+
+### Fixed
+
+- PDF invoices, credit memos and shipments: a discount label too wide for the page (a long cart rule label) is no longer cut off on the left; it wraps onto as many lines as it needs, with the amount on the last line. A label that fits stays on one line.
+- The HTTP client's User-Agent carries 1.32.2.
+
 ## [1.32.1] - 2026-12-09
 
 ### Changed

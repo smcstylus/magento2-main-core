@@ -37,9 +37,9 @@
     "module": "SMCstylus_MainCore",
     "slug": "main-core",
     "title": "Main Core",
-    "version": "1.32.1",
+    "version": "1.32.2",
     "license": "MIT",
-    "release_date": "2026-12-09",
+    "release_date": "2026-12-23",
     "magento": {
       "min": "2.4.5",
       "maxTested": "2.4.6-p15",
@@ -369,6 +369,44 @@
       "pgp_signature": null
     },
     "description": "Manages product page tabs (text/WYSIWYG with widget directives, CMS blocks, existing theme tabs) with per-store-view titles and content, and per-tab display conditions by category, attribute, product type, SKU and customer group."
+  },
+  {
+    "vendor": "SMCstylus",
+    "module": "SMCstylus_FacadeCalculator",
+    "slug": "facade-calculator",
+    "title": "Facade Calculator",
+    "version": "1.4.8",
+    "license": "MIT",
+    "release_date": "2026-12-09",
+    "magento": {
+      "min": "2.4.5",
+      "maxTested": "2.4.6-p15",
+      "edition": [
+        "CE",
+        "EE"
+      ]
+    },
+    "php": {
+      "min": "8.1",
+      "maxTested": "8.2"
+    },
+    "requires": [
+      "SMCstylus_MainCore>=1.8.4"
+    ],
+    "urls": {
+      "repository": "https://github.com/smcstylus/magento2-facade-calculator",
+      "docs": "https://www.smcstylus.com/docs/magento/modules/facade-calculator",
+      "changelog": "https://www.smcstylus.com/changelog/magento/modules/facade-calculator"
+    },
+    "assets": {
+      "icon_svg": "https://raw.githubusercontent.com/smcstylus/magento2-main-core/main/view/adminhtml/web/images/smcstylus-m2-tools.svg",
+      "icon_class": "ri-calculator-line"
+    },
+    "security": {
+      "checksum_sha256": null,
+      "pgp_signature": null
+    },
+    "description": "Magento adapter for a facade material calculator API. Renders the calculator inside any CMS content while the API key never leaves the server."
   },
   {
     "vendor": "SMCstylus",
